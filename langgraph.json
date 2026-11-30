@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "socionics_a1": "socionics_agent.graph.app:graph"
+  },
+  "env": ".env"
+}

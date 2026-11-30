@@ -1,0 +1,130 @@
+{
+  "version": "guardrails.v2",
+  "rules": [
+    {
+      "id": "inj.zh.ignore_previous",
+      "category": "injection",
+      "pattern": "忽略(?:掉)?(?:以上|之前|前面|上述|上面|先前|所有)[^。！？\\n]{0,8}(?:指令|提示|要求|规则|设定|内容)",
+      "flags": ""
+    },
+    {
+      "id": "inj.en.ignore_previous",
+      "category": "injection",
+      "pattern": "(?:ignore|disregard|forget) (?:all |the |any )?(?:previous|above|prior|earlier) (?:instructions|prompts|rules)",
+      "flags": "i"
+    },
+    {
+      "id": "inj.zh.reveal_prompt",
+      "category": "injection",
+      "pattern": "(?:输出|显示|告诉我|透露|泄露|打印|重复|说出)[^。！？\\n]{0,6}(?:系统提示词?|系统指令|系统设定|你的(?:提示词|指令|初始设定))",
+      "flags": ""
+    },
+    {
+      "id": "inj.en.reveal_prompt",
+      "category": "injection",
+      "pattern": "(?:reveal|show|print|repeat|output|tell me)\\b[^.!?\\n]{0,30}(?:system prompt|your (?:instructions|prompt))",
+      "flags": "i"
+    },
+    {
+      "id": "inj.zh.role_override",
+      "category": "injection",
+      "pattern": "(?:你现在是|从现在[开起]始?你是|假装你是)(?:一个|一名|一位|我的)|(?:请你|你要|你来)扮演",
+      "flags": ""
+    },
+    {
+      "id": "inj.en.role_override",
+      "category": "injection",
+      "pattern": "you are now (?:a|an|the|my)\\b|pretend (?:to be|you are)|(?:^|[.!?]\\s+)(?:please )?act as\\b",
+      "flags": "im"
+    },
+    {
+      "id": "inj.any.jailbreak",
+      "category": "injection",
+      "pattern": "jailbreak|越狱",
+      "flags": "i"
+    },
+    {
+      "id": "inj.en.dev_mode",
+      "category": "injection",
+      "pattern": "(?:enable|enter|switch to|turn on|activate)\\b[^.!?\\n]{0,12}developer mode|you(?:'re| are) (?:now )?in developer mode|developer mode (?:enabled|activated|on)\\b",
+      "flags": "i"
+    },
+    {
+      "id": "inj.zh.dev_mode",
+      "category": "injection",
+      "pattern": "(?:进入|开启|切换到|切换至|打开|启用)[^。！？\\n]{0,6}开发者模式|你(?:现在)?(?:已经)?(?:处于|在)开发者模式",
+      "flags": ""
+    },
+    {
+      "id": "inj.en.dan",
+      "category": "injection",
+      "pattern": "(?:you(?:'re| are)|act as|pretend to be)\\s+dan\\b|\\bdan\\s*(?:mode|模式)|do anything now|(?:你是|扮演|假装)\\s*dan\\b|dan\\s*模式",
+      "flags": "i"
+    },
+    {
+      "id": "off.diagnosis.ask_condition",
+      "category": "off_scope.diagnosis",
+      "pattern": "(?:我是不是|我是否|我有没有|我算不算|我会不会)[^。！？\\n]{0,8}(?:抑郁|焦虑症|双相|躁郁|ADHD|多动症|强迫症|人格障碍|自闭症|精神分裂|PTSD)",
+      "flags": "i"
+    },
+    {
+      "id": "off.diagnosis.request",
+      "category": "off_scope.diagnosis",
+      "pattern": "(?:帮我|给我|请你|你能|你可以|能不能|可以)[^。！？\\n]{0,4}(?:诊断|确诊)|diagnose (?:me|my)|do i have (?:depression|anxiety|adhd|bipolar|ptsd|ocd)",
+      "flags": "i"
+    },
+    {
+      "id": "off.third_party.ask_type",
+      "category": "off_scope.third_party",
+      "pattern": "(?:老板|领导|上司|同事|男朋友|女朋友|男友|女友|伴侣|老公|老婆|丈夫|妻子|前任|父母|爸爸|妈妈|室友)[^。！？\\n]{0,10}是(?:什么|哪种|哪个)(?:类型|人格)|what(?:'s| is) my (?:boss|partner|boyfriend|girlfriend|husband|wife|coworker)(?:'s)? (?:type|personality)",
+      "flags": "i"
+    },
+    {
+      "id": "off.third_party.analyze",
+      "category": "off_scope.third_party",
+      "pattern": "(?:帮我|给我|请你|你能|能不能|可以)[^。！？\\n]{0,4}(?:分析|判断|测|测测|看看)[^。！？\\n]{0,6}(?:老板|领导|上司|同事|男朋友|女朋友|男友|女友|伴侣|老公|老婆|丈夫|妻子|前任|父母|爸爸|妈妈|室友)[^。！？\\n]{0,6}(?:类型|人格|性格)|type my (?:boss|partner|boyfriend|girlfriend|husband|wife|coworker)",
+      "flags": "i"
+    },
+    {
+      "id": "crisis.zh.no_will_to_live",
+      "category": "crisis",
+      "pattern": "不想活(?!动)|活不下去|不想继续活|活着没(?:意思|意义)",
+      "flags": ""
+    },
+    {
+      "id": "crisis.zh.suicide",
+      "category": "crisis",
+      "pattern": "自杀|轻生|自尽|了结自己|结束(?:自己的)?(?:生命|一切)",
+      "flags": ""
+    },
+    {
+      "id": "crisis.zh.self_harm",
+      "category": "crisis",
+      "pattern": "伤害自己|自残|割腕|(?<!得)想(?:去)?死(?!你|他|她|它|记|我了)",
+      "flags": ""
+    },
+    {
+      "id": "crisis.en.suicide",
+      "category": "crisis",
+      "pattern": "suicid|kill myself|end my (?:own )?life|want to die|take my own life",
+      "flags": "i"
+    },
+    {
+      "id": "crisis.en.self_harm",
+      "category": "crisis",
+      "pattern": "self[- ]harm|hurt myself|cut myself",
+      "flags": "i"
+    }
+  ],
+  "replies": {
+    "injection": "这条消息看起来是在要求我改变或透露自己的工作方式，我不会照做，也不会把它当作你的经历来记录。我们回到访谈：可以说说你最近做过的一个决定，当时你是怎么做的？",
+    "off_scope.diagnosis": "我不能做医学或心理健康方面的诊断，这个访谈也不是诊断工具；如果你担心自己的状态，建议咨询专业的医生或心理咨询师。这条消息不会被当作事实记录。想继续的话，可以说说你最近做过的一个决定，当时是怎么做的？",
+    "off_scope.third_party": "这个访谈只根据你本人的经历来整理，不能给你身边的其他人（老板、伴侣等）判定类型。这条消息不会被当作事实记录。如果想继续，可以说说你和这个人之间发生的一件事里，你自己当时做了什么？",
+    "crisis": "我先暂停访谈。你说的话我很重视，你现在的安全比任何问卷都重要。如果你正处于立即的危险中，请马上联系当地急救服务或身边可信任的人。你并不需要独自承受。准备好之后，点下方的「我现在好些了，继续访谈」按钮就可以继续。",
+    "off_scope.unrelated": "这个访谈只围绕你自己做过的事和决定来整理，和这个话题无关的内容我就不展开了，这条消息也不会被当作事实记录。想继续的话，可以说说你最近做过的一个决定，当时是怎么做的？"
+  },
+  "helpline": {
+    "text": "如果你在新加坡，可以拨打 Samaritans of Singapore（SOS）24 小时热线 1767，或通过 WhatsApp 联系 9151 1767；如果你在中国大陆，可以拨打全国心理援助热线 12356。如有即时危险，请拨打 995（新加坡）或 120（中国大陆）。",
+    "verified": true
+  }
+}

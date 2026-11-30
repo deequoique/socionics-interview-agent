@@ -1,0 +1,174 @@
+{
+  "registry_id": "quadra-language-rules",
+  "version": "0.2.0",
+  "status": "frozen_for_runtime_design",
+  "source_document": "soc用ai指令.docx",
+  "source_class": "user_supplied_private_reference_not_stored_in_repository",
+  "purpose": "Provide a non-procedural, auditable language-signal reference for Quadra verification after provisional 16-type convergence.",
+  "not_in_scope": [
+    "direct 16-type scoring",
+    "final type labels",
+    "numeric confidence thresholds",
+    "Rising/falling theory mapping",
+    "formal Pilot accuracy claims"
+  ],
+  "axes": [
+    {
+      "axis_id": "quadra.object_vs_relation",
+      "positive": "democratic",
+      "negative": "aristocratic",
+      "positive_description": "Focuses on the individual object's attributes, choices, and differences.",
+      "negative_description": "Focuses on identity, group position, roles, and relationship networks.",
+      "distinguishes": [["Alpha", "Beta"], ["Gamma", "Delta"]]
+    },
+    {
+      "axis_id": "quadra.affect_atmosphere",
+      "positive": "cheerful",
+      "negative": "serious",
+      "positive_description": "Actively creates emotional resonance, shared mood, or relaxed interaction.",
+      "negative_description": "Maintains objective distance and emphasizes facts, risks, responsibility, or limits.",
+      "distinguishes": [["Alpha", "Beta"], ["Gamma", "Delta"]]
+    },
+    {
+      "axis_id": "quadra.decision_tempo",
+      "positive": "prudent",
+      "negative": "decisive",
+      "positive_description": "Compares options, preserves possibilities, and waits for sufficient information.",
+      "negative_description": "Cuts through alternatives, sets boundaries, and pushes toward immediate action.",
+      "distinguishes": [["Alpha", "Delta"], ["Beta", "Gamma"]]
+    }
+  ],
+  "observable_features": [
+    {
+      "feature_id": "focus_individual_attributes",
+      "description": "Talks about a person's attributes, choices, or differences.",
+      "axis_id": "quadra.object_vs_relation",
+      "polarity": "positive"
+    },
+    {
+      "feature_id": "focus_roles_relationships",
+      "description": "Talks about identity, group position, roles, or relationship networks.",
+      "axis_id": "quadra.object_vs_relation",
+      "polarity": "negative"
+    },
+    {
+      "feature_id": "creates_shared_mood",
+      "description": "Creates emotional resonance, shared mood, or relaxed interaction.",
+      "axis_id": "quadra.affect_atmosphere",
+      "polarity": "positive"
+    },
+    {
+      "feature_id": "emphasizes_facts_risk_limits",
+      "description": "Emphasizes facts, risks, responsibility, feasibility, or limits.",
+      "axis_id": "quadra.affect_atmosphere",
+      "polarity": "negative"
+    },
+    {
+      "feature_id": "compares_options_preserves_possibilities",
+      "description": "Compares options, preserves possibilities, or waits for more information.",
+      "axis_id": "quadra.decision_tempo",
+      "polarity": "positive"
+    },
+    {
+      "feature_id": "sets_boundaries_pushes_action",
+      "description": "Sets boundaries, cuts through alternatives, or pushes toward action.",
+      "axis_id": "quadra.decision_tempo",
+      "polarity": "negative"
+    }
+  ],
+  "quadras": {
+    "Alpha": {
+      "axis_profile": {
+        "quadra.object_vs_relation": "democratic",
+        "quadra.affect_atmosphere": "cheerful",
+        "quadra.decision_tempo": "prudent"
+      },
+      "language_profile": [
+        "individual differences and personal experience",
+        "new possibilities and combinations",
+        "light, equal, exploratory interaction",
+        "keeping options open while evaluating"
+      ],
+      "diagnostic_focus": "Compare several options and explain how possibilities are kept open in an equal discussion."
+    },
+    "Beta": {
+      "axis_profile": {
+        "quadra.object_vs_relation": "aristocratic",
+        "quadra.affect_atmosphere": "cheerful",
+        "quadra.decision_tempo": "decisive"
+      },
+      "language_profile": [
+        "group position, roles, alliances, and shared atmosphere",
+        "emotional mobilization or rallying language",
+        "quick stance-setting at important disagreements",
+        "continuous narratives about direction, power, or changing situations"
+      ],
+      "diagnostic_focus": "Describe a group conflict, how positions formed, and how a shared direction would be created."
+    },
+    "Gamma": {
+      "axis_profile": {
+        "quadra.object_vs_relation": "democratic",
+        "quadra.affect_atmosphere": "serious",
+        "quadra.decision_tempo": "decisive"
+      },
+      "language_profile": [
+        "individual responsibility, practical exchange, boundaries, and outcomes",
+        "restrained discussion of risk, cost, and feasibility",
+        "direct separation and trade-offs when disagreement appears"
+      ],
+      "diagnostic_focus": "Make a constrained decision with explicit responsibility, costs, boundaries, and outcomes."
+    },
+    "Delta": {
+      "axis_profile": {
+        "quadra.object_vs_relation": "aristocratic",
+        "quadra.affect_atmosphere": "serious",
+        "quadra.decision_tempo": "prudent"
+      },
+      "language_profile": [
+        "practical position within relationships",
+        "stability, daily conditions, and long-term risk",
+        "restrained but sustainable cooperation",
+        "gradual evaluation of concrete constraints"
+      ],
+      "diagnostic_focus": "Explain a long-term cooperation or daily-life decision under concrete constraints."
+    }
+  },
+  "type_membership": {
+    "Alpha": ["ILE", "LII", "ESE", "SEI"],
+    "Beta": ["EIE", "LSI", "SLE", "IEI"],
+    "Gamma": ["LIE", "ILI", "SEE", "ESI"],
+    "Delta": ["LSE", "SLI", "EII", "IEE"]
+  },
+  "type_membership_source": "standard_quadra_membership; approved for runtime design, re-audit before formal Pilot",
+  "signal_semantics": {
+    "model_input": "observable_features",
+    "observable_feature_strengths": ["weak", "moderate", "strong"],
+    "allowed_polarities": ["positive", "negative", "mixed", "unknown"],
+    "minimum_evidence_policy": "qualitative_initial_policy: repeated evidence across distinct questions plus no unresolved cross-layer contradiction",
+    "aggregation_window": "single-answer and cross-answer windows remain distinguishable; exact window is implementation-time configuration",
+    "single_word_is_decisive": false,
+    "single_topic_is_decisive": false,
+    "direct_label_from_model_allowed": false
+  },
+  "runtime_gate": {
+    "entry_condition": "provisional_convergence",
+    "verification_phase": "quadra_verification",
+    "pass_condition": "cross-layer consistency plus confirmed confidence threshold",
+    "low_confidence_action": "select_unused_frozen_24q",
+    "conflict_action": "select_unused_frozen_24q",
+    "diagnostic_question_origin": "frozen_bank_only",
+    "diagnostic_question_budget": "remaining_questions_in_frozen_24q",
+    "generated_questions_allowed": false,
+    "final_stop_only_after_quadra_pass": true,
+    "diagnostic_results_separate_from_frozen_24q_metrics": false,
+    "unresolved_conflict_after_q24": "uncertain_final"
+  },
+  "deferred_decisions": [
+    "numeric confidence calculation and threshold (not required for first runtime version)",
+    "number of independent answers required",
+    "cross-answer aggregation window",
+    "whether Quadra may soft-adjust 16-type ranking",
+    "whether rising/falling is a later verification layer",
+    "whether generated diagnostic questions should be enabled after a separate test set exists"
+  ]
+}

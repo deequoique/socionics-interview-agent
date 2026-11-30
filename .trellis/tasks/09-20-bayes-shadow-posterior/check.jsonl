@@ -1,0 +1,2 @@
+{"file": ".trellis/tasks/09-20-bayes-shadow-posterior/prd.md", "reason": "AC1-AC7 and the shadow-only constraint."}
+{"file": ".trellis/spec/backend/element-evidence-pipeline.md", "reason": "Invariants: no type codes in user text, planner/gate independence, safe summary without spans."}

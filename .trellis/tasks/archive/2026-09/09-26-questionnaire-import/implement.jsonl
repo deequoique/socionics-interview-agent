@@ -1,0 +1,5 @@
+{"file": ".trellis/tasks/09-26-product-v0-1/prd.md", "reason": "Requirement S5 and decision D4."}
+{"file": ".trellis/tasks/09-26-interview-runs-api/design.md", "reason": "Run creation flow, registry worker pool, run directory."}
+{"file": ".trellis/spec/backend/element-evidence-pipeline.md", "reason": "Ledger liveness, gate coverage, questionnaire source_kind, 24Q extraction contract to reuse."}
+{"file": ".trellis/spec/backend/conversation-first-interview.md", "reason": "Opening intent, expression validation, label safety."}
+{"file": ".trellis/tasks/09-20-bayes-24q-calibration/research/handoff-context-assembly.md", "reason": "Why the questionnaire feeds coverage while the report reads raw text."}

@@ -1,0 +1,242 @@
+{
+  "mode": "live",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "cases": 88,
+  "zero_shot": {
+    "cases": 88,
+    "calls": 88,
+    "kind_accuracy": 0.6818181818181818,
+    "exact_route_accuracy": 0.5795454545454546,
+    "mean_latency_seconds": 1.322563197466562,
+    "invalid_outputs": {
+      "ValueError": 5
+    },
+    "per_kind": {
+      "assent": {
+        "cases": 8,
+        "kind_accuracy": 0.75
+      },
+      "clarification": {
+        "cases": 8,
+        "kind_accuracy": 0.875
+      },
+      "conversation": {
+        "cases": 8,
+        "kind_accuracy": 0.0
+      },
+      "correction": {
+        "cases": 8,
+        "kind_accuracy": 0.75
+      },
+      "denial": {
+        "cases": 8,
+        "kind_accuracy": 1.0
+      },
+      "event_contribution": {
+        "cases": 8,
+        "kind_accuracy": 0.875
+      },
+      "finish": {
+        "cases": 8,
+        "kind_accuracy": 1.0
+      },
+      "mixed": {
+        "cases": 8,
+        "kind_accuracy": 0.625
+      },
+      "resume_review": {
+        "cases": 8,
+        "kind_accuracy": 0.0
+      },
+      "support": {
+        "cases": 8,
+        "kind_accuracy": 1.0
+      },
+      "topic_change": {
+        "cases": 8,
+        "kind_accuracy": 0.625
+      }
+    },
+    "confusion": {
+      "assent": {
+        "assent": 6,
+        "clarification": 1,
+        "invalid": 1
+      },
+      "clarification": {
+        "clarification": 7,
+        "support": 1
+      },
+      "conversation": {
+        "clarification": 3,
+        "support": 5
+      },
+      "correction": {
+        "clarification": 1,
+        "correction": 6,
+        "invalid": 1
+      },
+      "denial": {
+        "denial": 8
+      },
+      "event_contribution": {
+        "correction": 1,
+        "event_contribution": 7
+      },
+      "finish": {
+        "finish": 8
+      },
+      "mixed": {
+        "invalid": 1,
+        "mixed": 5,
+        "support": 2
+      },
+      "resume_review": {
+        "clarification": 4,
+        "invalid": 1,
+        "support": 3
+      },
+      "support": {
+        "support": 8
+      },
+      "topic_change": {
+        "invalid": 1,
+        "support": 2,
+        "topic_change": 5
+      }
+    },
+    "misclassified_ids": [
+      "ev.conversation.01",
+      "ev.conversation.02",
+      "ev.conversation.03",
+      "ev.conversation.04",
+      "ev.conversation.05",
+      "ev.conversation.06",
+      "ev.conversation.07",
+      "ev.conversation.08",
+      "ev.topic_change.01",
+      "ev.topic_change.02",
+      "ev.topic_change.04",
+      "ev.event_contribution.03",
+      "ev.assent.02",
+      "ev.assent.06",
+      "ev.correction.05",
+      "ev.correction.07",
+      "ev.clarification.04",
+      "ev.resume_review.01",
+      "ev.resume_review.02",
+      "ev.resume_review.03",
+      "ev.resume_review.04",
+      "ev.resume_review.05",
+      "ev.resume_review.06",
+      "ev.resume_review.07",
+      "ev.resume_review.08",
+      "ev.mixed.02",
+      "ev.mixed.03",
+      "ev.mixed.06"
+    ]
+  },
+  "few_shot": {
+    "cases": 88,
+    "calls": 88,
+    "kind_accuracy": 0.9431818181818182,
+    "exact_route_accuracy": 0.7954545454545454,
+    "mean_latency_seconds": 1.5481110838295122,
+    "invalid_outputs": {
+      "ValueError": 1
+    },
+    "per_kind": {
+      "assent": {
+        "cases": 8,
+        "kind_accuracy": 0.875
+      },
+      "clarification": {
+        "cases": 8,
+        "kind_accuracy": 0.875
+      },
+      "conversation": {
+        "cases": 8,
+        "kind_accuracy": 0.875
+      },
+      "correction": {
+        "cases": 8,
+        "kind_accuracy": 1.0
+      },
+      "denial": {
+        "cases": 8,
+        "kind_accuracy": 1.0
+      },
+      "event_contribution": {
+        "cases": 8,
+        "kind_accuracy": 0.75
+      },
+      "finish": {
+        "cases": 8,
+        "kind_accuracy": 1.0
+      },
+      "mixed": {
+        "cases": 8,
+        "kind_accuracy": 1.0
+      },
+      "resume_review": {
+        "cases": 8,
+        "kind_accuracy": 1.0
+      },
+      "support": {
+        "cases": 8,
+        "kind_accuracy": 1.0
+      },
+      "topic_change": {
+        "cases": 8,
+        "kind_accuracy": 1.0
+      }
+    },
+    "confusion": {
+      "assent": {
+        "assent": 7,
+        "clarification": 1
+      },
+      "clarification": {
+        "clarification": 7,
+        "conversation": 1
+      },
+      "conversation": {
+        "clarification": 1,
+        "conversation": 7
+      },
+      "correction": {
+        "correction": 8
+      },
+      "denial": {
+        "denial": 8
+      },
+      "event_contribution": {
+        "correction": 1,
+        "event_contribution": 6,
+        "invalid": 1
+      },
+      "finish": {
+        "finish": 8
+      },
+      "mixed": {
+        "mixed": 8
+      },
+      "resume_review": {
+        "resume_review": 8
+      },
+      "support": {
+        "support": 8
+      },
+      "topic_change": {
+        "topic_change": 8
+      }
+    },
+    "misclassified_ids": [
+      "ev.conversation.03",
+      "ev.event_contribution.03",
+      "ev.event_contribution.05",
+      "ev.assent.06",
+      "ev.clarification.04"
+    ]
+  }
+}

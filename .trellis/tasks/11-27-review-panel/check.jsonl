@@ -1,0 +1,6 @@
+{"file": ".trellis/spec/backend/index.md", "reason": "backend spec index"}
+{"file": ".trellis/spec/backend/web-service.md", "reason": "app factory, config conventions, shared adapter factory, run registry"}
+{"file": ".trellis/spec/backend/context-document.md", "reason": "context document model, render and masking contracts"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "code standards"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "static frontend component conventions"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "changes spanning runtime, web API and frontend"}

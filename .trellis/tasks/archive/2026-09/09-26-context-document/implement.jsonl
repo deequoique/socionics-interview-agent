@@ -1,0 +1,5 @@
+{"file": ".trellis/tasks/09-26-product-v0-1/prd.md", "reason": "Requirements S4, S7 and decision D7."}
+{"file": ".trellis/tasks/09-20-bayes-24q-calibration/research/handoff-context-assembly.md", "reason": "Origin and intent of the document view."}
+{"file": ".trellis/tasks/09-20-bayes-24q-calibration/research/text-marker-vocabularies.md", "reason": "Why per-question metadata (elements, EX/NR/ST/TM) is attached to each segment."}
+{"file": ".trellis/spec/backend/element-evidence-pipeline.md", "reason": "Question metadata sidecar, probe bank fields, questionnaire source_kind, corpus reader."}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "Data and script placement; git-ignored derived artifacts."}

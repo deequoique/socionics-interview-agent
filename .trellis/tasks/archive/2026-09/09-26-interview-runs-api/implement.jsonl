@@ -1,0 +1,5 @@
+{"file": ".trellis/tasks/09-26-product-v0-1/prd.md", "reason": "Source requirements S3, S4, S6 and cross-child criteria A1, A2."}
+{"file": ".trellis/tasks/09-26-web-foundation/design.md", "reason": "App factory, db, error contract."}
+{"file": ".trellis/tasks/09-26-auth-and-users/design.md", "reason": "current_user and require_consented_user dependencies."}
+{"file": ".trellis/spec/backend/conversation-first-interview.md", "reason": "Runtime rules: present-and-continue, :finish, resume, private store."}
+{"file": ".trellis/spec/backend/element-evidence-pipeline.md", "reason": "Background judge/observation runners the registry must keep alive and close."}

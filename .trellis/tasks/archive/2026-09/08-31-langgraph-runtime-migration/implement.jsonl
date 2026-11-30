@@ -1,0 +1,4 @@
+{"_example": "Fill with {\"file\": \"<path>\", \"reason\": \"<why>\"}. Put spec/research files only — no code paths. Run `python3 .trellis/scripts/get_context.py --mode packages` to list available specs. Delete this line once real entries are added."}
+{"file": ".trellis/spec/backend/assessment-policy-runtime.md", "reason": "Preserve policy, transaction, checkpoint, and tool-schema invariants while extracting graph nodes"}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "Follow repository package and data placement conventions"}
+{"file": ".trellis/tasks/08-31-langgraph-runtime-migration/design.md", "reason": "Authoritative LangGraph architecture, persistence, server, CLI, and rollout design"}

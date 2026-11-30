@@ -1,0 +1,4 @@
+{"file": ".trellis/spec/backend/element-evidence-pipeline.md", "reason": "Observation contracts, verbatim-span rule, calibration corpus status and known gaps."}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "Where rules, calibration code, scripts and git-ignored data live; naming and privacy rules."}
+{"file": ".trellis/tasks/10-06-element-signal-probe/prd.md", "reason": "Parent: Model A bit decomposition, shared constraints C1-C5, pre-registered decision table."}
+{"file": ".trellis/tasks/09-20-bayes-24q-calibration/research/text-marker-vocabularies.md", "reason": "SSS dimensionality markers and element semantics behind the rubric anchors."}

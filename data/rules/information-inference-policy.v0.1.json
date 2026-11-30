@@ -1,0 +1,44 @@
+{
+  "registry_id": "information-inference-policy",
+  "version": "0.1.0",
+  "status": "reference_only_not_frozen_for_runtime",
+  "purpose": "Describe the permitted handoff from observations to structural hypotheses and Model A comparison.",
+  "stages": [
+    {
+      "stage": "answer_observation",
+      "input": ["question_metadata", "question_id", "answer_text"],
+      "output": ["element_content", "parameter_indicator", "stated_importance"],
+      "prohibited_output": ["function_position", "candidate_type", "candidate_score"]
+    },
+    {
+      "stage": "cross_question_aggregation",
+      "input": ["answer_observations"],
+      "output": ["element_profile", "structural_tension", "observation_gap"],
+      "prohibited_output": ["candidate_type", "candidate_score"]
+    },
+    {
+      "stage": "model_a_comparison",
+      "input": ["structural_hypothesis", "model_a_position_properties"],
+      "output": ["position_hypotheses", "alternative_explanations", "unresolved_conflicts"],
+      "prohibited_output": ["single_observation_type_decision", "automatic_score_application"]
+    },
+    {
+      "stage": "type_structure_comparison",
+      "input": ["confirmed_structural_hypotheses", "versioned_type_function_mapping"],
+      "output": ["type_support_or_counterevidence"],
+      "prohibited_output": ["element_count_lookup", "isolated_indicator_lookup"]
+    }
+  ],
+  "example_pattern": {
+    "observations": [
+      "stated_importance(Fi)=high",
+      "personal_example(Fi)=not_observed across multiple eliciting questions",
+      "operational_standard(Fi)=not_observed across multiple eliciting questions"
+    ],
+    "allowed_hypothesis": "high stated importance with low operational access; retain privacy, prompt mismatch, memory, and abstract-style alternatives",
+    "forbidden_shortcut": "Fi is function 4 because one answer lacked an example"
+  },
+  "tm_rule": "A temporal mention is not TM. TM-candidate material requires at least one explicit prior understanding or prediction, new information, and a resulting revision; repeated revision strengthens but is not mandatory for candidate status.",
+  "routing_rule": "Observation gaps may influence which unused frozen 24Q question is selected, never candidate scoring or stopping.",
+  "probe_rule": "Do not create a new probe merely to fill an empty element-by-parameter cell; require a reproducible structural-observation blockage in real runs."
+}

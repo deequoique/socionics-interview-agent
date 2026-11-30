@@ -1,0 +1,56 @@
+{
+  "registry_id": "information-theory-rules",
+  "version": "0.1.0",
+  "status": "frozen_for_runtime_design",
+  "purpose": "Describe observable information-element and dimensional evidence without directly assigning a type.",
+  "elements": {
+    "Ti": {"description": "Definitions, categories, formal relations, and consistency."},
+    "Te": {"description": "Facts, methods, measurable effects, and practical effectiveness."},
+    "Fi": {"description": "Personal valuation, ethical legitimacy, affinity, and relational boundaries."},
+    "Fe": {"description": "Emotional atmosphere, shared mood, and visible emotional influence."},
+    "Ni": {"description": "Change over time, trajectories, timing, and likely development."},
+    "Ne": {"description": "Possibilities, alternatives, combinations, and latent potential."},
+    "Si": {"description": "Comfort, bodily experience, concrete detail, and sustainable routine."},
+    "Se": {"description": "Pressure, force, boundaries, resource control, and decisive action."}
+  },
+  "dimensions": {
+    "1D": {"name": "personal_experience", "description": "Relies mainly on personal experience or an idiosyncratic standard."},
+    "2D": {"name": "shared_norms", "description": "Can state familiar norms, common criteria, or learned rules."},
+    "3D": {"name": "contextual_adaptation", "description": "Adjusts the element to context, exceptions, trade-offs, or multiple cases."},
+    "4D": {"name": "temporal_systemic", "description": "Tracks broad patterns across time, systems, and changing conditions."}
+  },
+  "observable_features": [
+    {"feature_id": "defines_categories_or_boundaries", "description": "Explains definitions, categories, relations, or consistency checks.", "elements": ["Ti"], "dimension_observation": "requires_question_context_and_followup"},
+    {"feature_id": "uses_practical_effectiveness", "description": "Evaluates work, goods, or decisions by observable effect, method, or result.", "elements": ["Te"], "dimension_observation": "requires_question_context_and_followup"},
+    {"feature_id": "evaluates_personal_ethics_or_legitimacy", "description": "Explains what is acceptable, ethical, legitimate, or worth doing personally.", "elements": ["Fi"], "dimension_observation": "requires_question_context_and_followup"},
+    {"feature_id": "maps_affect_and_shared_mood", "description": "Describes emotional states, atmosphere, or changing other people's feelings.", "elements": ["Fe"], "dimension_observation": "requires_question_context_and_followup"},
+    {"feature_id": "tracks_change_and_timing", "description": "Describes development, turning points, timing, or trajectories.", "elements": ["Ni"], "dimension_observation": "requires_question_context_and_followup"},
+    {"feature_id": "expands_possibilities", "description": "Generates alternatives, combinations, opportunities, or potential.", "elements": ["Ne"], "dimension_observation": "requires_question_context_and_followup"},
+    {"feature_id": "describes_comfort_and_concrete_experience", "description": "Gives concrete sensory, comfort, routine, or bodily detail.", "elements": ["Si"], "dimension_observation": "requires_question_context_and_followup"},
+    {"feature_id": "sets_force_or_action_boundaries", "description": "Describes pressure, leverage, resource control, or pushing action.", "elements": ["Se"], "dimension_observation": "requires_question_context_and_followup"}
+  ],
+  "question_routes": {
+    "logic_abstract": ["q14", "q19", "q21"],
+    "ethics_relation": ["q01", "q02", "q03", "q10", "q11", "q12"],
+    "sensory_concrete": ["q04", "q05", "q06"],
+    "emotion_atmosphere": ["q07", "q08", "q09"],
+    "intuition_possibility": ["q13", "q15", "q16", "q17", "q18"],
+    "practical_effect": ["q22", "q23", "q24"]
+  },
+  "adaptive_routing": {
+    "low_information_after_consecutive_answers": 2,
+    "meaningful_information_gain": 1,
+    "switch_order": ["ethics_relation", "emotion_atmosphere", "sensory_concrete", "intuition_possibility", "practical_effect", "logic_abstract"],
+    "low_information_is_not_negative_evidence": true,
+    "element_conclusion_requires_cross_route_confirmation": true,
+    "dimension_conclusion_requires_question_context": true,
+    "dimension_conclusion_requires_followup_feedback": true
+  },
+  "constraints": [
+    "A short answer is not evidence against an element.",
+    "A value orientation is separate from demonstrated dimensional strength.",
+    "A feature observation never establishes a dimension by itself.",
+    "Dimension judgments must account for the question's demand, answer coverage, and follow-up feedback.",
+    "No single question, topic, word, or occupation determines an element or type."
+  ]
+}

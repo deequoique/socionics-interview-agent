@@ -1,0 +1,88 @@
+{
+  "registry_id": "type-display",
+  "version": "0.1.0",
+  "status": "draft_for_owner_review",
+  "note": "Draft Chinese display names + one-line descriptions for the 16 Socionics types (09-26-report-generation PRD R6/D8). Mechanically derived from each type's Model A leading+creative function pair (data/rules/model-a-structure.v0.2.json), not any established nickname set -- deliberately avoids literary/celebrity nicknames (e.g. Jack London, Dostoevsky, Don Quixote). See docs/theory/type-display-reference.md for the construction rule and sources. The owner must review this content before it ships in a real report card.",
+  "types": [
+    {
+      "code": "EIE",
+      "name_zh": "感染洞察型",
+      "one_line_zh": "以外倾情感（Fe）调动现场氛围为主导表现，辅以内倾直觉（Ni）把握局势走向与长期趋势。"
+    },
+    {
+      "code": "EII",
+      "name_zh": "知心构想型",
+      "one_line_zh": "以内倾伦理（Fi）判断关系与是非为主导表现，辅以外倾直觉（Ne）发散新的可能性。"
+    },
+    {
+      "code": "ESE",
+      "name_zh": "感染安顿型",
+      "one_line_zh": "以外倾情感（Fe）调动周围氛围为主导表现，辅以内倾感觉（Si）安排舒适稳定的日常细节。"
+    },
+    {
+      "code": "ESI",
+      "name_zh": "知心行动型",
+      "one_line_zh": "以内倾伦理（Fi）判断人际是非为主导表现，辅以外倾感觉（Se）果断行动、维护边界。"
+    },
+    {
+      "code": "IEE",
+      "name_zh": "构想知心型",
+      "one_line_zh": "以外倾直觉（Ne）发现新的可能性为主导表现，辅以内倾伦理（Fi）体察人际关系与情感。"
+    },
+    {
+      "code": "IEI",
+      "name_zh": "洞察感染型",
+      "one_line_zh": "以内倾直觉（Ni）把握趋势与意象为主导表现，辅以外倾情感（Fe）传递情绪与氛围。"
+    },
+    {
+      "code": "ILE",
+      "name_zh": "构想推理型",
+      "one_line_zh": "以外倾直觉（Ne）提出新想法为主导表现，辅以内倾逻辑（Ti）搭建分析框架。"
+    },
+    {
+      "code": "ILI",
+      "name_zh": "洞察统筹型",
+      "one_line_zh": "以内倾直觉（Ni）预见趋势为主导表现，辅以外倾逻辑（Te）评估事实与效率。"
+    },
+    {
+      "code": "LIE",
+      "name_zh": "统筹洞察型",
+      "one_line_zh": "以外倾逻辑（Te）组织事实与效率为主导表现，辅以内倾直觉（Ni）判断长期趋势。"
+    },
+    {
+      "code": "LII",
+      "name_zh": "推理构想型",
+      "one_line_zh": "以内倾逻辑（Ti）搭建结构与原理为主导表现，辅以外倾直觉（Ne）探索新的可能性。"
+    },
+    {
+      "code": "LSE",
+      "name_zh": "统筹安顿型",
+      "one_line_zh": "以外倾逻辑（Te）组织事实与流程为主导表现，辅以内倾感觉（Si）维持稳定与舒适。"
+    },
+    {
+      "code": "LSI",
+      "name_zh": "推理行动型",
+      "one_line_zh": "以内倾逻辑（Ti）判断结构与规则为主导表现，辅以外倾感觉（Se）落实执行。"
+    },
+    {
+      "code": "SEE",
+      "name_zh": "行动知心型",
+      "one_line_zh": "以外倾感觉（Se）主动介入现实为主导表现，辅以内倾伦理（Fi）权衡人际关系。"
+    },
+    {
+      "code": "SEI",
+      "name_zh": "安顿感染型",
+      "one_line_zh": "以内倾感觉（Si）营造舒适稳定为主导表现，辅以外倾情感（Fe）调动周围氛围。"
+    },
+    {
+      "code": "SLE",
+      "name_zh": "行动推理型",
+      "one_line_zh": "以外倾感觉（Se）主导现实行动为主导表现，辅以内倾逻辑（Ti）搭建判断依据。"
+    },
+    {
+      "code": "SLI",
+      "name_zh": "安顿统筹型",
+      "one_line_zh": "以内倾感觉（Si）维护稳定舒适为主导表现，辅以外倾逻辑（Te）安排事务效率。"
+    }
+  ]
+}

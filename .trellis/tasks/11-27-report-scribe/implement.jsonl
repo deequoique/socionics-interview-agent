@@ -1,0 +1,8 @@
+{"file": ".trellis/spec/backend/index.md", "reason": "backend spec index"}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "where new modules belong"}
+{"file": ".trellis/spec/backend/web-service.md", "reason": "app factory, config conventions, structured-output modes"}
+{"file": ".trellis/spec/backend/review-panel.md", "reason": "review panel slots, client, moderator, verdict, runner seams"}
+{"file": ".trellis/spec/backend/theory-knowledge-mcp.md", "reason": "theory corpus, tools and mcp 2.x API"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "static frontend component conventions"}
+{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "reuse existing helpers"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "changes spanning runtime, web API and frontend"}

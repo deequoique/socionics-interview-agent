@@ -1,0 +1,85 @@
+{
+  "registry_id": "bayes-confusion",
+  "version": "0.1.0",
+  "status": "theory_prior_uncalibrated",
+  "purpose": "Theory-set Dirichlet priors for the Bayesian shadow posterior (interview/bayes.py). Never used by the planner, gate, or convergence -- shadow only until calibrated against labelled interviews.",
+  "tau": 0.7,
+  "reflective_weight": 0.5,
+  "questionnaire_weight": 1.0,
+  "substitution_weight": 0.5,
+  "attitude_given_block": {
+    "ego": {
+      "acted_with": 12,
+      "sought_from_others": 2,
+      "avoided": 1,
+      "silent_competent": 3,
+      "unclear": 4,
+      "rationale": "Ego elements (leading, creative) are exercised openly and confidently; the respondent acts with them far more than any other attitude. The flat unclear residual keeps an uninformative observation from moving the posterior much."
+    },
+    "super_ego": {
+      "acted_with": 3,
+      "sought_from_others": 3,
+      "avoided": 8,
+      "silent_competent": 2,
+      "unclear": 4,
+      "rationale": "Role/vulnerable positions are consciously avoided or handled with visible discomfort; avoidance dominates this block's attitude distribution."
+    },
+    "super_id": {
+      "acted_with": 2,
+      "sought_from_others": 10,
+      "avoided": 3,
+      "silent_competent": 1,
+      "unclear": 4,
+      "rationale": "Suggestive/mobilising positions are passively sought from others rather than self-initiated; this is the block practitioners read as 'wants it done for them'."
+    },
+    "id": {
+      "acted_with": 5,
+      "sought_from_others": 1,
+      "avoided": 2,
+      "silent_competent": 9,
+      "unclear": 4,
+      "rationale": "Ignoring/demonstrative positions run silently and competently in the background without being discussed or asked about."
+    }
+  },
+  "dimension_given_level": {
+    "1D": {
+      "precedent_only": 8,
+      "cites_norms": 2,
+      "situational_adaptation": 1,
+      "temporal_framing": 1,
+      "unknown": 6,
+      "rationale": "1D positions rely only on personal precedent; norm-citing or adaptive/temporal reasoning is rarely visible."
+    },
+    "2D": {
+      "precedent_only": 3,
+      "cites_norms": 8,
+      "situational_adaptation": 2,
+      "temporal_framing": 1,
+      "unknown": 6,
+      "rationale": "2D positions cite external norms or templates rather than adapting them to the specific case."
+    },
+    "3D": {
+      "precedent_only": 2,
+      "cites_norms": 3,
+      "situational_adaptation": 8,
+      "temporal_framing": 3,
+      "unknown": 6,
+      "rationale": "3D positions adapt an approach to the specific situation, recombining experience across contexts."
+    },
+    "4D": {
+      "precedent_only": 1,
+      "cites_norms": 2,
+      "situational_adaptation": 4,
+      "temporal_framing": 8,
+      "unknown": 6,
+      "rationale": "4D positions frame the situation within a developing sequence over time, forecasting how it changes."
+    }
+  },
+  "hint_given_block": {
+    "ego": 1,
+    "super_ego": 4,
+    "super_id": 4,
+    "id": 1,
+    "rationale": "A probed element answered by substitution (avoidance of the target, evidence on other elements instead) most often indicates a weak Super-Ego/Super-Id position rather than a strong Ego/Id one -- the respondent steers away from where they are least comfortable."
+  }
+}

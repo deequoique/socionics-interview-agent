@@ -1,0 +1,238 @@
+{
+  "registry_id": "model-a-structure",
+  "version": "0.2.0",
+  "status": "type_function_mapping_frozen_for_runtime",
+  "purpose": "Keep Model A position properties separate from question metadata and answer observations.",
+  "position_dimensions": {
+    "1": {
+      "dimension": "4D",
+      "valued": true,
+      "ring": "mental",
+      "role": "leading"
+    },
+    "2": {
+      "dimension": "3D",
+      "valued": true,
+      "ring": "mental",
+      "role": "creative"
+    },
+    "3": {
+      "dimension": "2D",
+      "valued": false,
+      "ring": "mental",
+      "role": "role"
+    },
+    "4": {
+      "dimension": "1D",
+      "valued": false,
+      "ring": "mental",
+      "role": "vulnerable"
+    },
+    "5": {
+      "dimension": "1D",
+      "valued": true,
+      "ring": "vital",
+      "role": "suggestive"
+    },
+    "6": {
+      "dimension": "2D",
+      "valued": true,
+      "ring": "vital",
+      "role": "mobilising"
+    },
+    "7": {
+      "dimension": "3D",
+      "valued": false,
+      "ring": "vital",
+      "role": "ignoring"
+    },
+    "8": {
+      "dimension": "4D",
+      "valued": false,
+      "ring": "vital",
+      "role": "demonstrative"
+    }
+  },
+  "type_function_mapping": {
+    "status": "frozen_for_runtime",
+    "versioning_note": "v0.1 kept type_function_mapping.status = not_frozen and shipped no stacks: type-to-element function stacks required separate source and school verification before runtime use. This v0.2 registry freezes the standard Model A function stacks below for the 16 Socionics types (position order 1 leading .. 8 demonstrative). v0.1 is untouched and remains reference_only; legacy callers keep loading it. Any future change to these stacks requires a new registry version, a source audit, and a compatibility strategy -- this mapping is not schema-extensible in place.",
+    "sources": [
+      "Ausra Augustinaviciute, Model A (original 8-function-position formulation)",
+      "Standard Model A position semantics: leading, creative, role, vulnerable, suggestive, mobilising, ignoring, demonstrative (see position_dimensions above and socionics_agent/theory_vocab.py POSITIONS)",
+      "Stacks constructed from each type's Ego block (leading, creative, derived from the type code letters) via the standard Model A dual/flip relations and verified against the quadra-value invariant (each type's valued positions -- leading, creative, suggestive, mobilising -- equal exactly its quadra's valued element set); see socionics_agent/model_a.py module docstring for the construction and tests/test_model_a.py for the cross-check"
+    ],
+    "stacks": {
+      "EIE": [
+        "Fe",
+        "Ni",
+        "Te",
+        "Si",
+        "Ti",
+        "Se",
+        "Fi",
+        "Ne"
+      ],
+      "EII": [
+        "Fi",
+        "Ne",
+        "Ti",
+        "Se",
+        "Te",
+        "Si",
+        "Fe",
+        "Ni"
+      ],
+      "ESE": [
+        "Fe",
+        "Si",
+        "Te",
+        "Ni",
+        "Ti",
+        "Ne",
+        "Fi",
+        "Se"
+      ],
+      "ESI": [
+        "Fi",
+        "Se",
+        "Ti",
+        "Ne",
+        "Te",
+        "Ni",
+        "Fe",
+        "Si"
+      ],
+      "IEE": [
+        "Ne",
+        "Fi",
+        "Se",
+        "Ti",
+        "Si",
+        "Te",
+        "Ni",
+        "Fe"
+      ],
+      "IEI": [
+        "Ni",
+        "Fe",
+        "Si",
+        "Te",
+        "Se",
+        "Ti",
+        "Ne",
+        "Fi"
+      ],
+      "ILE": [
+        "Ne",
+        "Ti",
+        "Se",
+        "Fi",
+        "Si",
+        "Fe",
+        "Ni",
+        "Te"
+      ],
+      "ILI": [
+        "Ni",
+        "Te",
+        "Si",
+        "Fe",
+        "Se",
+        "Fi",
+        "Ne",
+        "Ti"
+      ],
+      "LIE": [
+        "Te",
+        "Ni",
+        "Fe",
+        "Si",
+        "Fi",
+        "Se",
+        "Ti",
+        "Ne"
+      ],
+      "LII": [
+        "Ti",
+        "Ne",
+        "Fi",
+        "Se",
+        "Fe",
+        "Si",
+        "Te",
+        "Ni"
+      ],
+      "LSE": [
+        "Te",
+        "Si",
+        "Fe",
+        "Ni",
+        "Fi",
+        "Ne",
+        "Ti",
+        "Se"
+      ],
+      "LSI": [
+        "Ti",
+        "Se",
+        "Fi",
+        "Ne",
+        "Fe",
+        "Ni",
+        "Te",
+        "Si"
+      ],
+      "SEE": [
+        "Se",
+        "Fi",
+        "Ne",
+        "Ti",
+        "Ni",
+        "Te",
+        "Si",
+        "Fe"
+      ],
+      "SEI": [
+        "Si",
+        "Fe",
+        "Ni",
+        "Te",
+        "Ne",
+        "Ti",
+        "Se",
+        "Fi"
+      ],
+      "SLE": [
+        "Se",
+        "Ti",
+        "Ne",
+        "Fi",
+        "Ni",
+        "Fe",
+        "Si",
+        "Te"
+      ],
+      "SLI": [
+        "Si",
+        "Te",
+        "Ni",
+        "Fe",
+        "Ne",
+        "Fi",
+        "Se",
+        "Ti"
+      ]
+    }
+  },
+  "interpretation_rules": [
+    "A respondent's everyday statement that an element is important is not the same as Model A valued=true.",
+    "Failure to give an example does not by itself identify a 1D position or any function position.",
+    "A possible position is considered only after cross-question structural hypotheses are formed.",
+    "No single observation may emit a function_position, type, candidate score, or exclusion."
+  ],
+  "constraints": [
+    "This registry is a reference layer, not a typing engine.",
+    "Position properties must not be copied into question-level metadata.",
+    "Any future type-function mapping requires a new version, source audit, and compatibility strategy."
+  ]
+}

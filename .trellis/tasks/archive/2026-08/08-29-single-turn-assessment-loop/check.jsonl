@@ -1,0 +1,2 @@
+{"file":".trellis/spec/backend/assessment-policy-runtime.md","reason":"Review transaction rollback, threshold-stop latch, checkpoint isolation, evidence dedup and trace correctness against the established contract."}
+{"file":".trellis/tasks/08-29-single-turn-assessment-loop/research/current-runtime-bottleneck.md","reason":"Verify the implementation actually removes the measured redundant calls and reports model turns versus HTTP attempts."}

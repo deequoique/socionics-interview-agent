@@ -1,0 +1,6 @@
+{"file": ".trellis/spec/backend/index.md", "reason": "backend spec index"}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "where new modules belong"}
+{"file": ".trellis/spec/backend/context-document.md", "reason": "context document and panel render contracts"}
+{"file": ".trellis/spec/backend/review-panel.md", "reason": "review panel slots, client, moderator, verdict, runner seams"}
+{"file": ".trellis/spec/backend/web-service.md", "reason": "app factory, config conventions, structured-output modes"}
+{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "reuse existing helpers"}

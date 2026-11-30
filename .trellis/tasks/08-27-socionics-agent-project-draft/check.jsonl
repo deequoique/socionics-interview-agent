@@ -1,0 +1,4 @@
+{"file":".trellis/tasks/08-27-socionics-agent-project-draft/research/full-16-type-dataset-inventory.md","reason":"Verify file counts, format handling, question mapping, deduplication, and core/stress partitioning."}
+{"file":".trellis/tasks/08-27-socionics-agent-project-draft/research/iee-dataset-quality-audit.md","reason":"Provides concrete quality and privacy edge cases to use when checking the generalized pipeline."}
+{"file":".trellis/tasks/08-27-socionics-agent-project-draft/research/human-typing-protocol.md","reason":"Verify candidate updates remain reversible, evidence-grounded, and non-mechanical."}
+{"file":".trellis/tasks/08-27-socionics-agent-project-draft/research/pilot-benchmark-suitability.md","reason":"Verify scoring, grouping, freezing, and claims match the small-sample evaluation contract."}

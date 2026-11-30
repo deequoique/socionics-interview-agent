@@ -1,0 +1,6 @@
+{"file": ".trellis/spec/backend/index.md", "reason": "backend spec index"}
+{"file": ".trellis/spec/backend/conversation-first-interview.md", "reason": "routing, natural flow, turn kinds and private resume boundaries"}
+{"file": ".trellis/spec/backend/context-document.md", "reason": "context document model, render and masking contracts"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "code standards"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "static frontend component conventions"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "changes spanning runtime, web API and frontend"}

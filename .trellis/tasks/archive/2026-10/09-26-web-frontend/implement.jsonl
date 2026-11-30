@@ -1,0 +1,6 @@
+{"file": ".trellis/tasks/09-26-product-v0-1/prd.md", "reason": "Requirements S3, S5, S6, S7, S8 and decisions D3, D4, D6."}
+{"file": ".trellis/tasks/09-26-interview-runs-api/prd.md", "reason": "Endpoint contracts: runs, transcript long-poll, turns, finish, history."}
+{"file": ".trellis/tasks/09-26-turn-trace/prd.md", "reason": "Trace endpoint shape and visibility modes for the thinking panel."}
+{"file": ".trellis/tasks/09-26-report-generation/prd.md", "reason": "Report model rendered by the history page."}
+{"file": ".trellis/tasks/09-26-auth-and-users/prd.md", "reason": "Auth endpoints, consent flow, CSRF header."}
+{"file": ".trellis/tasks/09-26-questionnaire-import/prd.md", "reason": "Import fields on run creation."}

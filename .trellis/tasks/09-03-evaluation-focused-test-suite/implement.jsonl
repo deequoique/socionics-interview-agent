@@ -1,0 +1,7 @@
+{"file":".trellis/spec/backend/index.md","reason":"Defines the active backend specification entry points and project documentation conventions."}
+{"file":".trellis/spec/backend/assessment-policy-runtime.md","reason":"Defines the supported compiled-LangGraph, privacy, checkpoint, single-turn, and paired-evaluation contracts that the refactor must preserve."}
+{"file":".trellis/spec/backend/directory-structure.md","reason":"Defines placement and privacy rules for runtime code, tests, frozen inputs, and derived evaluation artifacts."}
+{"file":".trellis/tasks/09-03-evaluation-focused-test-suite/research/current-test-baseline.md","reason":"Records the verified 247-test baseline, timings, data split, and current Pilot execution mismatch."}
+{"file":".trellis/tasks/09-03-evaluation-focused-test-suite/research/test-suite-classification.md","reason":"Provides the exact immediate deletion cohort and replacement/consolidation boundaries."}
+{"file":".trellis/tasks/09-03-evaluation-focused-test-suite/research/test-deletion-risk-review.md","reason":"Lists non-negotiable safety contracts and evaluation integrity risks that must be addressed before deletion."}
+{"file":".trellis/tasks/09-03-evaluation-focused-test-suite/research/whole-agent-evaluation-design.md","reason":"Defines the graph-native evaluation layers, metric set, privacy canary, artifacts, and provider-evaluation ladder."}

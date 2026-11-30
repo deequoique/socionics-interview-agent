@@ -1,0 +1,3 @@
+{"file": ".trellis/spec/backend/conversation-first-interview.md", "reason": "Current runtime boundaries for drafts, routing, natural verification and resume; several rules are revised by this task and the rest must be preserved."}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "Module cohesion and file-splitting conventions for the interview package."}
+{"file": ".trellis/tasks/09-19-natural-interview-flow/design.md", "reason": "Technical design: present-and-continue acceptance, ExpressionIntent composer, inference failure handling, final review."}

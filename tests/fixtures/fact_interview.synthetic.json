@@ -1,0 +1,125 @@
+{
+  "schema_version": "fact-interview-evaluation.v1",
+  "source": "tests/fixtures/fact_interview.synthetic.json",
+  "synthetic": true,
+  "claims": {
+    "real_model_fact_accuracy": "not_measured",
+    "full_24q_confirmation_data": "not_claimed"
+  },
+  "records": [
+    {
+      "case_id": "fixture-variants",
+      "synthetic": true,
+      "agent_input": {
+        "conversation_id": "fixture-conversation",
+        "turns": [
+          {"turn_id": "turn-1", "text": "Synthetic narrative."}
+        ]
+      },
+      "available_source_turn_ids": ["turn-1"],
+      "gold_facts": [
+        {
+          "fact_id": "fact-1",
+          "fields": {
+            "situation": "A deadline moved.",
+            "actual_action": "I renegotiated scope.",
+            "decision_factors": ["feasibility"],
+            "outcome": "The project shipped later."
+          },
+          "source_turn_ids": ["turn-1"]
+        }
+      ],
+      "predicted_facts": [
+        {
+          "fact_id": "fact-1",
+          "fields": {
+            "situation": "A deadline moved.",
+            "actual_action": "I renegotiated scope.",
+            "decision_factors": ["feasibility"],
+            "outcome": "The project shipped later."
+          },
+          "source_turn_ids": ["turn-1"],
+          "verification_status": "user_confirmed"
+        }
+      ],
+      "inference": {
+        "confirmed_fact_versions": {"fact-1": 1},
+        "rules": {"version": "rules.fixture.v1", "digest": "fixture-rules-digest"},
+        "ranking": ["EII", "LII", "IEE"],
+        "variant": {"expression": "neutral", "emotion": "calm"}
+      },
+      "expression": {
+        "ratings": [
+          {
+            "score": 4,
+            "rater_type": "human",
+            "source": "fixture-human-annotation"
+          }
+        ],
+        "contracts": {
+          "intent_preserved": true,
+          "personality_labels_disabled": true,
+          "pressure_before": 3,
+          "pressure_after": 2
+        }
+      }
+    },
+    {
+      "case_id": "fixture-variants",
+      "synthetic": true,
+      "agent_input": {
+        "conversation_id": "fixture-conversation",
+        "turns": [
+          {"turn_id": "turn-1", "text": "Synthetic narrative."}
+        ]
+      },
+      "available_source_turn_ids": ["turn-1"],
+      "gold_facts": [
+        {
+          "fact_id": "fact-1",
+          "fields": {
+            "situation": "A deadline moved.",
+            "actual_action": "I renegotiated scope.",
+            "decision_factors": ["feasibility"],
+            "outcome": "The project shipped later."
+          },
+          "source_turn_ids": ["turn-1"]
+        }
+      ],
+      "predicted_facts": [
+        {
+          "fact_id": "fact-1",
+          "fields": {
+            "situation": "A deadline moved.",
+            "actual_action": "I renegotiated scope.",
+            "decision_factors": ["feasibility"],
+            "outcome": "The project shipped later."
+          },
+          "source_turn_ids": ["turn-1"],
+          "verification_status": "user_confirmed"
+        }
+      ],
+      "inference": {
+        "confirmed_fact_versions": {"fact-1": 1},
+        "rules": {"version": "rules.fixture.v1", "digest": "fixture-rules-digest"},
+        "ranking": ["EII", "LII", "IEE"],
+        "variant": {"expression": "gentle", "emotion": "tense"}
+      },
+      "expression": {
+        "ratings": [
+          {
+            "score": 5,
+            "rater_type": "independent_judge",
+            "source": "fixture-judge-v1",
+            "independence_declared": true
+          }
+        ],
+        "contracts": {
+          "intent_preserved": true,
+          "personality_labels_disabled": true,
+          "pressure_reduced": true
+        }
+      }
+    }
+  ]
+}

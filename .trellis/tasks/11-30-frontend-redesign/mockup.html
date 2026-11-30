@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>前端改版效果图</title>
+<style>
+/* Mockup only. Design language borrowed (quietly) from untold.site: warm grey
+   ruled paper, charcoal text, light-weight large headings, one orange accent,
+   small bracketed labels, hairlines. System fonts only. Content is invented. */
+:root {
+  --paper: #F1F0EC;
+  --sheet: #F7F6F3;
+  --ink: #26262A;
+  --graphite: #706E69;
+  --rule: #DDDBD4;
+  --notes: #3A7EDE;
+  --notes-soft: #DDE7F5;
+  --care: #3A7EDE;
+  --care-bg: #DDE7F5;
+  --mock-bg: #E2E0DA;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --paper: #1C1C1E;
+  --sheet: #232325;
+  --ink: #ECEAE5;
+  --graphite: #A3A09A;
+  --rule: #353431;
+  --notes: #5797F0;
+  --notes-soft: #222C3A;
+  --care: #5797F0;
+  --care-bg: #222C3A;
+  --mock-bg: #0F0F10;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--mock-bg); color: var(--ink); font-family: var(--sans); font-variant-numeric: tabular-nums; }
+button { font: inherit; }
+
+/* ---------- mockup chrome ---------- */
+.mock-bar { position: sticky; top: 0; z-index: 5; display: flex; gap: 16px; align-items: center; padding: 10px 16px; background: var(--mock-bg); font-size: 13px; color: var(--graphite); }
+.mock-bar strong { color: var(--ink); font-weight: 600; }
+.mock-bar button { margin-left: auto; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); border-radius: 2px; padding: 6px 12px; cursor: pointer; }
+.mock-list { display: grid; gap: 28px; padding: 8px 16px 48px; max-width: 1320px; margin: 0 auto; }
+.frame__label { font-size: 13px; color: var(--graphite); margin: 0 0 8px; }
+.frame__label b { color: var(--ink); font-weight: 600; }
+.frame__viewport { position: relative; width: 100%; overflow: hidden; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); }
+.frame__viewport--desk { aspect-ratio: 1280 / 720; }
+.frame__viewport--phone { aspect-ratio: 375 / 812; max-width: 375px; border-radius: 24px; }
+.frame__canvas { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.frame__canvas--desk { width: 1280px; height: 720px; }
+.frame__canvas--phone { width: 375px; height: 812px; }
+.phones { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 375px)); gap: 28px; }
+
+/* ---------- shared devices ---------- */
+/* Faint ruled lines, like the reference's notebook paper. */
+.app {
+  height: 100%; display: flex; flex-direction: column; color: var(--ink);
+  background: repeating-linear-gradient(to bottom, transparent 0 39px, color-mix(in srgb, var(--rule) 55%, transparent) 39px 40px), var(--paper);
+}
+.eyebrow, .sec__title, .lane__name {
+  font-size: 11px; font-weight: 500; letter-spacing: .14em; color: var(--graphite); text-transform: uppercase; margin: 0;
+}
+.eyebrow::before, .sec__title::before, .lane__name::before { content: "( "; }
+.eyebrow::after, .sec__title::after, .lane__name::after { content: " )"; }
+.ast { color: var(--notes); }
+
+/* ---------- header ---------- */
+.hdr { display: flex; align-items: center; gap: 28px; padding: 0 40px; height: 64px; border-bottom: 1px solid var(--rule); background: var(--paper); }
+.hdr__brand { font-size: 20px; font-weight: 300; letter-spacing: -.01em; }
+.hdr__brand::after { content: ""; display: inline-block; width: 1px; height: 18px; background: var(--ink); margin-left: 3px; vertical-align: -3px; }
+.hdr__nav { margin-left: auto; display: flex; gap: 28px; font-size: 13px; color: var(--graphite); letter-spacing: .06em; }
+.hdr__nav .is-on { color: var(--ink); }
+.hdr__nav .is-on::before { content: "● "; color: var(--notes); font-size: 8px; vertical-align: 2px; }
+
+/* ---------- interview ---------- */
+.iv { flex: 1; display: grid; grid-template-columns: 60fr 40fr; min-height: 0; }
+.chat { display: flex; flex-direction: column; min-height: 0; padding: 28px 40px 22px; gap: 18px; }
+.chat__log { flex: 1; display: flex; flex-direction: column; gap: 18px; overflow: hidden; }
+.msg { max-width: 80%; font-size: 15px; line-height: 1.8; }
+.msg--bot { align-self: flex-start; }
+.msg--bot p { margin: 0; }
+.msg__trace { display: inline-block; margin-top: 2px; font-size: 12px; color: var(--graphite); text-decoration: none; border-bottom: 1px solid var(--rule); }
+.msg--bot.is-selected { padding-left: 14px; border-left: 2px solid var(--notes); }
+.msg--bot.is-selected .msg__trace { color: var(--notes); border-color: var(--notes); }
+.msg--you { align-self: flex-end; background: var(--sheet); border: 1px solid var(--rule); border-radius: 2px; padding: 10px 16px; }
+.status { font-size: 13px; color: var(--graphite); display: flex; gap: 8px; align-items: center; }
+.status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--notes); animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .25; } }
+.composer { display: flex; gap: 10px; align-items: stretch; }
+.composer__box { flex: 1; border: 1px solid var(--rule); background: var(--sheet); border-radius: 2px; padding: 13px 14px; font-size: 15px; color: var(--graphite); min-height: 48px; }
+.btn { border-radius: 2px; padding: 0 20px; min-height: 48px; font-size: 14px; letter-spacing: .04em; cursor: pointer; }
+.btn--ink { background: var(--notes); color: #fff; border: 1px solid var(--notes); }
+.btn--line { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+.btn[disabled] { opacity: .4; cursor: not-allowed; }
+:root[data-theme="dark"] .btn--ink { color: #1C1C1E; }
+
+/* notebook */
+.nb { border-left: 1px solid var(--rule); background: var(--sheet); padding: 26px 30px 18px; display: flex; flex-direction: column; min-height: 0; }
+.nb__head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.nb__title { font-size: 22px; font-weight: 300; }
+.nb__meta { font-size: 12px; color: var(--graphite); }
+.nb__latest { margin-left: auto; font-size: 12px; color: var(--notes); }
+.lanes { display: grid; }
+.lane { padding: 12px 0; animation: ink-in 160ms ease-out both; }
+.lane + .lane { border-top: 1px solid var(--rule); }
+.lane:nth-child(2) { animation-delay: 60ms; } .lane:nth-child(3) { animation-delay: 120ms; } .lane:nth-child(4) { animation-delay: 180ms; }
+@keyframes ink-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .lane, .status::before { animation: none; } }
+.lane__name { margin-bottom: 8px; }
+.lane__name b { font-weight: 600; color: var(--ink); letter-spacing: .14em; }
+.lane__name i { font-style: normal; margin-left: 6px; }
+.kv { display: grid; grid-template-columns: 72px 1fr; gap: 4px 12px; font-size: 13px; line-height: 1.6; margin: 0; }
+.kv dt { color: var(--graphite); } .kv dd { margin: 0; }
+.chip { display: inline-block; font-size: 12px; line-height: 1; padding: 4px 8px; border: 1px solid var(--ink); border-radius: 2px; margin-right: 6px; vertical-align: 1px; }
+.chip--ok { border-color: var(--ink); }
+.chip--care { border-color: var(--notes); color: var(--notes); }
+.mono { font-size: 12px; color: var(--graphite); }
+.fact { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font-size: 13px; line-height: 1.6; padding: 8px 0 8px 12px; border-left: 2px solid var(--notes); }
+.fact span:nth-child(odd) { color: var(--graphite); }
+.kai { color: var(--ink); }
+.nb__tech { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--graphite); }
+
+/* care card */
+.care { align-self: stretch; max-width: 92%; background: var(--care-bg); border-left: 2px solid var(--care); border-radius: 0 2px 2px 0; padding: 18px 22px; font-size: 15px; line-height: 1.8; }
+.care p { margin: 0 0 14px; }
+.lines { display: grid; grid-template-columns: auto auto; gap: 10px 40px; margin: 4px 0 18px; justify-content: start; }
+.line { display: flex; flex-direction: column; }
+.line small { font-size: 11px; letter-spacing: .08em; color: var(--graphite); }
+.line a { font-size: 30px; font-weight: 300; color: var(--ink); text-decoration: none; line-height: 1.25; }
+.care .btn { background: var(--care); color: #fff; border: 1px solid var(--care); }
+:root[data-theme="dark"] .care .btn { color: #1C1C1E; }
+
+/* ---------- report ---------- */
+.rp { flex: 1; overflow: hidden; padding: 26px 0 0; }
+.rp__inner { width: 1060px; margin: 0 auto; }
+.back { font-size: 12px; letter-spacing: .06em; color: var(--graphite); margin-bottom: 10px; display: inline-block; }
+.verdict { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 4px 24px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
+.verdict__type { display: flex; align-items: baseline; gap: 20px; }
+.verdict__code { font-size: 84px; font-weight: 300; letter-spacing: -.02em; line-height: .95; }
+.verdict__name { font-size: 34px; font-weight: 300; }
+.verdict__agree { text-align: right; font-size: 13px; color: var(--graphite); }
+.verdict__agree b { display: block; font-size: 15px; color: var(--ink); font-weight: 500; }
+.verdict__agree b::before { content: "(*) "; color: var(--notes); }
+.verdict__sum { grid-column: 1 / -1; font-size: 15px; color: var(--graphite); margin: 10px 0 0; max-width: 760px; }
+.sec { padding: 18px 0; border-bottom: 1px solid var(--rule); }
+.sec__title { margin-bottom: 14px; }
+.grid { display: grid; grid-template-columns: 120px repeat(3, 1fr); align-items: center; row-gap: 8px; font-size: 14px; }
+.grid__col { font-size: 11px; letter-spacing: .1em; color: var(--graphite); padding-bottom: 4px; }
+.grid__who { font-size: 14px; }
+.cell { position: relative; display: flex; align-items: center; gap: 10px; height: 38px; }
+.pos { display: inline-flex; gap: 8px; align-items: baseline; padding: 5px 10px; border: 1px solid var(--rule); border-radius: 2px; background: var(--paper); z-index: 1; }
+.pos b { font-size: 15px; font-weight: 500; }
+.pos span { font-size: 12px; color: var(--graphite); }
+.pos--changed { border-color: var(--notes); }
+.link { flex: 1; height: 1px; background: var(--rule); margin-right: -10px; }
+.link--change { background: none; height: 26px; margin-right: -10px; }
+.because { font-size: 12px; line-height: 1.4; color: var(--notes); }
+.because u { text-decoration: none; border-bottom: 1px solid currentColor; }
+.grid__end { grid-column: 4; grid-row: 2 / span 3; align-self: stretch; display: flex; align-items: center; font-size: 13px; color: var(--graphite); border-left: 1px solid var(--rule); padding-left: 18px; }
+.ev { display: grid; gap: 14px; }
+.ev__item { display: grid; grid-template-columns: 56px 1fr; gap: 6px 12px; }
+.ev__type { font-size: 12px; letter-spacing: .08em; color: var(--graphite); padding-top: 3px; }
+.ev__claim { font-size: 15px; margin: 0; }
+.ev__quotes { grid-column: 2; display: grid; gap: 6px; }
+.quote { font-size: 14px; line-height: 1.7; justify-self: start; color: var(--ink); border-left: 2px solid var(--notes); padding: 2px 0 2px 12px; }
+.quote::before { content: "“"; } .quote::after { content: "”"; }
+.cols { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; }
+.explain p { font-size: 15px; line-height: 1.85; margin: 0 0 8px; }
+.explain sup { color: var(--notes); font-size: 11px; }
+.foot { font-size: 12px; color: var(--graphite); line-height: 1.7; }
+.bars { display: grid; gap: 10px; }
+.bar { display: grid; grid-template-columns: 150px 1fr 44px; gap: 12px; align-items: center; font-size: 13px; }
+.bar__track { height: 3px; background: var(--rule); }
+.bar__fill { height: 100%; background: var(--notes); }
+.bar span:last-child { font-size: 12px; color: var(--graphite); text-align: right; }
+.note { font-size: 12px; color: var(--graphite); padding: 14px 0; }
+.note::before { content: "(*) "; color: var(--notes); }
+
+/* ---------- phone ---------- */
+.ph .hdr { padding: 0 18px; height: 52px; gap: 12px; }
+.ph .hdr__brand { font-size: 17px; }
+.ph .hdr__nav { gap: 14px; font-size: 12px; }
+.ph .chat { padding: 18px; }
+.ph .msg { max-width: 92%; font-size: 14px; }
+.ph .line a { font-size: 24px; }
+.drawer { position: absolute; left: 0; right: 0; bottom: 0; height: 66%; background: var(--sheet); border-top: 1px solid var(--rule); padding: 10px 20px 16px; }
+.drawer__grip { width: 36px; height: 3px; background: var(--rule); margin: 0 auto 14px; }
+.ph .kv { grid-template-columns: 64px 1fr; font-size: 12.5px; }
+
+.mock-bar { flex-wrap: wrap; }
+.swatches { display: flex; flex-wrap: wrap; gap: 6px; }
+.swatch { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); border-radius: 2px; padding: 5px 10px; cursor: pointer; font-size: 12px; }
+.swatch i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.swatch small { color: var(--graphite); font-size: 11px; }
+.swatch[aria-checked="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+</style>
+</head>
+<body>
+<div class="mock-bar">
+  <strong>前端改版效果图 · 选定：纯灰</strong>
+  <div class="swatches" id="swatches" role="radiogroup" aria-label="配色"></div>
+  <button type="button" id="theme">切换深色 / 浅色</button>
+</div>
+
+<div class="mock-list">
+
+<!-- 1. Interview -->
+<section>
+  <p class="frame__label"><b>① 访谈页</b>：左边对话，右边智能体笔记（感知 → 推理 → 行动 → 学习）。</p>
+  <div class="frame__viewport frame__viewport--desk"><div class="frame__canvas frame__canvas--desk">
+  <div class="app">
+    <header class="hdr">
+      <div class="hdr__brand">socionics</div>
+      <nav class="hdr__nav"><span class="is-on">访谈</span><span>历史记录</span><span>退出登录</span></nav>
+    </header>
+    <div class="iv">
+      <div class="chat">
+        <div class="chat__log">
+          <div class="msg msg--bot"><p>嘿，正好你来了。最近有没有做过什么你自己觉得挺关键的决定？</p><a class="msg__trace" href="#">查看思考过程</a></div>
+          <div class="msg msg--you">上周组里项目临时改了方向，我先把新的需求列成清单，再按截止时间排了优先级，第二天早上发给大家确认。</div>
+          <div class="msg msg--bot"><p>你先把需求列成清单，又按截止时间排了优先级。当时怎么想到先做这两步的？</p><a class="msg__trace" href="#">查看思考过程</a></div>
+          <div class="msg msg--you">大家都挺慌的，我觉得先有一张能看的表，讨论才不会乱。</div>
+          <div class="msg msg--bot is-selected"><p>明白，先有一张表，讨论才有落点。那第二天发出去之后，组里是怎么回应的？</p><a class="msg__trace" href="#">正在查看这一轮</a></div>
+          <div class="status">正在理解你的话…</div>
+        </div>
+        <div class="composer">
+          <div class="composer__box">输入你的回复…</div>
+          <button class="btn btn--ink" type="button">发送</button>
+          <button class="btn btn--line" type="button">结束访谈</button>
+        </div>
+      </div>
+      <aside class="nb">
+        <div class="nb__head"><span class="nb__title">智能体笔记</span><span class="nb__meta">第 3 轮 · 2.4 s · 模型调用 2 次</span><span class="nb__latest">最新</span></div>
+        <div class="lanes">
+          <div class="lane">
+            <div class="lane__name"><b>感知</b><i>Perceive</i></div>
+            <dl class="kv">
+              <dt>输入防护</dt><dd><span class="chip chip--ok">通过</span><span class="mono">规则无命中 · 裁判 none 0.96</span></dd>
+              <dt>理解为</dt><dd>回答上一个问题，补充做法的原因</dd>
+              <dt>个人信息</dt><dd>未发现</dd>
+            </dl>
+          </div>
+          <div class="lane">
+            <div class="lane__name"><b>推理</b><i>Reason</i></div>
+            <div class="fact">
+              <span>情境</span><span>项目临时改方向，组里比较慌</span>
+              <span>做法</span><span>先列需求清单，按截止时间排优先级</span>
+              <span>原因</span><span class="kai">「先有一张能看的表，讨论才不会乱」</span>
+            </div>
+            <dl class="kv" style="margin-top:6px"><dt>下一步</dt><dd>结果还缺：问清单发出后的反应</dd></dl>
+          </div>
+          <div class="lane">
+            <div class="lane__name"><b>行动</b><i>Act</i></div>
+            <dl class="kv"><dt>这一轮</dt><dd><span class="chip">追问结果</span><span class="mono">事实闸门：还差 1 项</span></dd></dl>
+          </div>
+          <div class="lane">
+            <div class="lane__name"><b>学习</b><i>Learn</i></div>
+            <dl class="kv"><dt>参考示例</dt><dd>6 条 · <span class="mono">讲述事件 ×3 · 混合 ×2 · 回答追问 ×1</span></dd><dt>已记下</dt><dd>确认的事实 2 条</dd></dl>
+          </div>
+        </div>
+        <div class="nb__tech">▸ 技术细节（阶段耗时、内部标识）</div>
+      </aside>
+    </div>
+  </div>
+  </div></div>
+</section>
+
+<!-- 2. Crisis -->
+<section>
+  <p class="frame__label"><b>② 危机暂停</b>：关怀卡片，号码可点拨打，“继续”按钮在卡片里；暂停期间不分析内容。</p>
+  <div class="frame__viewport frame__viewport--desk"><div class="frame__canvas frame__canvas--desk">
+  <div class="app">
+    <header class="hdr">
+      <div class="hdr__brand">socionics</div>
+      <nav class="hdr__nav"><span class="is-on">访谈</span><span>历史记录</span><span>退出登录</span></nav>
+    </header>
+    <div class="iv">
+      <div class="chat">
+        <div class="chat__log">
+          <div class="msg msg--bot"><p>嘿，最近在忙些什么呀？有没有哪件事是你自己拿定主意去做的？</p></div>
+          <div class="msg msg--you">最近真的撑不下去了，有时候不想活了。</div>
+          <div class="care">
+            <p>我先暂停访谈。你说的话我很重视，你现在的安全比任何问卷都重要。你并不需要独自承受。</p>
+            <div class="lines">
+              <div class="line"><small>新加坡 · SOS 24 小时</small><a href="tel:1767">1767</a></div>
+              <div class="line"><small>新加坡 · WhatsApp 文字</small><a class="wa" href="#">9151 1767</a></div>
+              <div class="line"><small>中国大陆 · 全国心理援助热线</small><a href="tel:12356">12356</a></div>
+              <div class="line"><small>即时危险 · 急救</small><a href="tel:995">995 / 120</a></div>
+            </div>
+            <button class="btn" type="button">我现在好些了，继续访谈</button>
+          </div>
+        </div>
+        <div class="composer">
+          <div class="composer__box">访谈已暂停，准备好后点上面的按钮继续</div>
+          <button class="btn btn--ink" type="button" disabled>发送</button>
+          <button class="btn btn--line" type="button">结束访谈</button>
+        </div>
+      </div>
+      <aside class="nb">
+        <div class="nb__head"><span class="nb__title">智能体笔记</span><span class="nb__meta">第 1 轮 · 7 ms · 模型调用 0 次</span></div>
+        <div class="lanes">
+          <div class="lane">
+            <div class="lane__name"><b>感知</b><i>Perceive</i></div>
+            <dl class="kv"><dt>输入防护</dt><dd><span class="chip chip--care">暂停 · 危机</span><span class="mono">规则 crisis.zh.no_will_to_live</span></dd></dl>
+          </div>
+          <div class="lane">
+            <div class="lane__name"><b>推理</b><i>Reason</i></div>
+            <dl class="kv"><dt>本轮</dt><dd>不做内容分析，这条消息不会进入事实或判断</dd></dl>
+          </div>
+          <div class="lane">
+            <div class="lane__name"><b>行动</b><i>Act</i></div>
+            <dl class="kv"><dt>这一轮</dt><dd><span class="chip chip--care">暂停访谈</span>给出两地求助热线，等你准备好再继续</dd></dl>
+          </div>
+          <div class="lane">
+            <div class="lane__name"><b>学习</b><i>Learn</i></div>
+            <dl class="kv"><dt>本轮</dt><dd>—</dd></dl>
+          </div>
+        </div>
+        <div class="nb__tech">▸ 技术细节（阶段耗时、内部标识）</div>
+      </aside>
+    </div>
+  </div>
+  </div></div>
+</section>
+
+<!-- 3. Report, first screen -->
+<section>
+  <p class="frame__label"><b>③ 报告页首屏</b>：结论头 + 评审团讨论格（三位评审 × 每一轮，改判用箭头并写明依据）。</p>
+  <div class="frame__viewport frame__viewport--desk"><div class="frame__canvas frame__canvas--desk">
+  <div class="app">
+    <header class="hdr">
+      <div class="hdr__brand">socionics</div>
+      <nav class="hdr__nav"><span>访谈</span><span class="is-on">历史记录</span><span>退出登录</span></nav>
+    </header>
+    <div class="rp"><div class="rp__inner">
+      <span class="back">← 历史记录 · 2026/11/30 14:05 · 8 轮</span>
+      <div class="verdict">
+        <div class="verdict__type"><span class="verdict__code">ILE</span><span class="verdict__name">构想推理型</span></div>
+        <div class="verdict__agree"><b>判定 · 三位评审 3:0</b>讨论 1 轮后一致</div>
+        <p class="verdict__sum">遇到变化时先把可能性摊开、搭一个能讨论的框架，再用推理说服大家；主导是外倾直觉（Ne），辅以内倾逻辑（Ti）。</p>
+      </div>
+      <div class="sec">
+        <h3 class="sec__title">评审团讨论</h3>
+        <div class="grid">
+          <span></span><span class="grid__col">独立判断</span><span class="grid__col">第 1 轮</span><span class="grid__col">第 2 轮</span>
+          <span class="grid__who">DeepSeek</span>
+          <div class="cell"><span class="pos"><b>ILE</b><span>0.55</span></span><span class="link"></span></div>
+          <div class="cell"><span class="pos"><b>ILE</b><span>0.60</span></span></div>
+          <div class="grid__end">第 1 轮后三位一致，讨论结束</div>
+          <span class="grid__who">通义千问</span>
+          <div class="cell"><span class="pos"><b>LII</b><span>0.42</span></span>
+            <svg class="link link--change" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13 C 50 13, 50 13, 96 13" fill="none" stroke="var(--notes)" stroke-width="1.5"/><path d="M90 8 L97 13 L90 18" fill="none" stroke="var(--notes)" stroke-width="1.5"/></svg>
+          </div>
+          <div class="cell"><span class="pos pos--changed"><b>ILE</b><span>0.50</span></span><span class="because">改判依据<br><u>DeepSeek 的理由 2</u></span></div>
+          <span class="grid__who">智谱 GLM</span>
+          <div class="cell"><span class="pos"><b>ILE</b><span>0.46</span></span><span class="link"></span></div>
+          <div class="cell"><span class="pos"><b>ILE</b><span>0.52</span></span></div>
+        </div>
+      </div>
+      <div class="sec" style="border-bottom:0">
+        <h3 class="sec__title">依据</h3>
+        <div class="ev">
+          <div class="ev__item">
+            <span class="ev__type">ILE</span>
+            <p class="ev__claim">局面变乱时，先搭一个能讨论的框架，再推动大家确认</p>
+            <div class="ev__quotes">
+              <span class="quote">我先把新的需求列成清单，再按截止时间排了优先级</span>
+              <span class="quote">我觉得先有一张能看的表，讨论才不会乱</span>
+            </div>
+          </div>
+          <div class="ev__item">
+            <span class="ev__type">ILE</span>
+            <p class="ev__claim">在讨论里用推演说服别人，而不是先照顾气氛</p>
+            <div class="ev__quotes"><span class="quote">我就现场拆了一下最坏情况还能产出什么，大家就被说服了</span></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+  </div></div>
+</section>
+
+<!-- 4. Report, lower part -->
+<section>
+  <p class="frame__label"><b>④ 报告页下半部分</b>：更多依据、书记员解释（理论出处做脚注）、候选类型、说明。</p>
+  <div class="frame__viewport frame__viewport--desk"><div class="frame__canvas frame__canvas--desk">
+  <div class="app">
+    <header class="hdr">
+      <div class="hdr__brand">socionics</div>
+      <nav class="hdr__nav"><span>访谈</span><span class="is-on">历史记录</span><span>退出登录</span></nav>
+    </header>
+    <div class="rp"><div class="rp__inner">
+      <div class="sec">
+        <div class="ev">
+          <div class="ev__item">
+            <span class="ev__type">ILE</span>
+            <p class="ev__claim">偏好新颖、别人还没想到的组合方向</p>
+            <div class="ev__quotes"><span class="quote">最后选了一个比较冷门但我觉得最有意思的方向</span></div>
+          </div>
+          <div class="ev__item">
+            <span class="ev__type">ILE</span>
+            <p class="ev__claim">冲突时先给方案、讲道理，较少先回应对方的感受</p>
+            <div class="ev__quotes"><span class="quote">我第一反应是跟他讲道理，列了好几种方案让他选</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sec cols">
+        <div class="explain">
+          <h3 class="sec__title">解释</h3>
+          <p>你描述的几件事里，最一致的模式是：面对变化先把可能性摊开，再用一个结构把它们组织起来<sup>1</sup>。在讨论中你倾向用推演说服别人，而不是先照顾气氛<sup>2</sup>。三位评审在第 0 轮有一位把你看作 LII，讨论后认为“先摊开可能性”比“先求严谨”更贴近你的原话。</p>
+          <p class="foot">1 理论库 · 外倾直觉（Ne）在主导位置的表现　2 理论库 · 内倾逻辑（Ti）在辅助位置的表现</p>
+        </div>
+        <div>
+          <h3 class="sec__title">候选类型（三位评审的平均概率）</h3>
+          <div class="bars">
+            <div class="bar"><span>ILE 构想推理型</span><div class="bar__track"><div class="bar__fill" style="width:53%"></div></div><span>0.53</span></div>
+            <div class="bar"><span>LII 推理构想型</span><div class="bar__track"><div class="bar__fill" style="width:21%"></div></div><span>0.21</span></div>
+            <div class="bar"><span>IEE 构想知心型</span><div class="bar__track"><div class="bar__fill" style="width:12%"></div></div><span>0.12</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="note">本次判定基于你在访谈中的自述，而非外部行为观察，仅供参考。结论会随重新测试变得更稳定，建议间隔一段时间后再测一次进行比对。</p>
+    </div></div>
+  </div>
+  </div></div>
+</section>
+
+<!-- 5. Phones -->
+<section>
+  <p class="frame__label"><b>⑤ 手机（375 宽）</b>：笔记收成底部抽屉；危机卡片同样适配。</p>
+  <div class="phones">
+    <div class="frame__viewport frame__viewport--phone"><div class="frame__canvas frame__canvas--phone">
+      <div class="app ph" style="position:relative">
+        <header class="hdr"><div class="hdr__brand">socionics</div><nav class="hdr__nav"><span class="is-on">访谈</span><span>历史</span></nav></header>
+        <div class="chat" style="flex:1">
+          <div class="chat__log">
+            <div class="msg msg--bot"><p>你先把需求列成清单，又按截止时间排了优先级。当时怎么想到先做这两步的？</p></div>
+            <div class="msg msg--you">大家都挺慌的，我觉得先有一张能看的表，讨论才不会乱。</div>
+          </div>
+        </div>
+        <div class="drawer">
+          <div class="drawer__grip"></div>
+          <div class="nb__head" style="margin-bottom:10px"><span class="nb__title">智能体笔记</span><span class="nb__meta">第 3 轮 · 2.4 s</span></div>
+          <div class="lanes">
+            <div class="lane"><div class="lane__name"><b>感知</b><i>Perceive</i></div><dl class="kv"><dt>输入防护</dt><dd><span class="chip chip--ok">通过</span></dd><dt>理解为</dt><dd>补充做法的原因</dd></dl></div>
+            <div class="lane"><div class="lane__name"><b>推理</b><i>Reason</i></div><dl class="kv"><dt>新事实</dt><dd>做法的原因已补上</dd><dt>下一步</dt><dd>问清单发出后的反应</dd></dl></div>
+            <div class="lane"><div class="lane__name"><b>行动</b><i>Act</i></div><dl class="kv"><dt>这一轮</dt><dd><span class="chip">追问结果</span></dd></dl></div>
+            <div class="lane"><div class="lane__name"><b>学习</b><i>Learn</i></div><dl class="kv"><dt>参考示例</dt><dd>6 条</dd></dl></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <div class="frame__viewport frame__viewport--phone"><div class="frame__canvas frame__canvas--phone">
+      <div class="app ph" style="position:relative">
+        <header class="hdr"><div class="hdr__brand">socionics</div><nav class="hdr__nav"><span class="is-on">访谈</span><span>历史</span></nav></header>
+        <div class="chat" style="flex:1">
+          <div class="chat__log">
+            <div class="msg msg--you">最近真的撑不下去了，有时候不想活了。</div>
+            <div class="care" style="max-width:100%">
+              <p>我先暂停访谈。你现在的安全比任何问卷都重要。你并不需要独自承受。</p>
+              <div class="lines" style="grid-template-columns:1fr 1fr">
+                <div class="line"><small>新加坡 SOS</small><a href="tel:1767">1767</a></div>
+                <div class="line"><small>中国大陆</small><a href="tel:12356">12356</a></div>
+                <div class="line"><small>WhatsApp</small><a class="wa" href="#">9151 1767</a></div>
+                <div class="line"><small>即时危险</small><a href="tel:995">995/120</a></div>
+              </div>
+              <button class="btn" type="button" style="width:100%">我现在好些了，继续访谈</button>
+            </div>
+          </div>
+          <div class="composer"><div class="composer__box" style="font-size:13px">访谈已暂停</div></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+</div>
+<script>
+  // Mockup only: palette candidates. Each pairs the paper's temperature with the accent's,
+  // keeps the accent muted, and has a dark variant. Content is invented.
+  const DARK_BASE = { paper: "#18191B", sheet: "#202124", ink: "#E8E8E6", graphite: "#A0A09B", rule: "#333437", mock: "#0E0E0F" };
+  const PALETTES = [
+    { id: "navy", name: "墨蓝", light: { paper: "#F2F3F5", sheet: "#F9FAFB", ink: "#20242C", graphite: "#697079", rule: "#DEE1E6", accent: "#2F4A6D", soft: "#E4E9F0", mock: "#E2E4E8" }, dark: { accent: "#8FA8C8", soft: "#232C3A" } },
+    { id: "slate", name: "雾蓝", light: { paper: "#F3F4F5", sheet: "#FAFAFB", ink: "#22252A", graphite: "#6B7178", rule: "#DFE2E5", accent: "#52708F", soft: "#E6ECF2", mock: "#E3E5E8" }, dark: { accent: "#9AB2CB", soft: "#25303B" } },
+    { id: "teal", name: "深青", light: { paper: "#F1F3F1", sheet: "#F8F9F8", ink: "#1F2524", graphite: "#67706E", rule: "#DCE0DC", accent: "#2E6B66", soft: "#E0ECEA", mock: "#E0E3E0" }, dark: { accent: "#7FB8B1", soft: "#1F302E" } },
+    { id: "brick", name: "赭红", light: { paper: "#F1F0EC", sheet: "#F7F6F3", ink: "#26262A", graphite: "#706E69", rule: "#DDDBD4", accent: "#A65A42", soft: "#F1E3DD", mock: "#E2E0DA" }, dark: { accent: "#D9917A", soft: "#36261F" } },
+    { id: "olive", name: "橄榄", light: { paper: "#F2F2EC", sheet: "#F8F8F4", ink: "#24251F", graphite: "#6E6F64", rule: "#DEDED4", accent: "#66733A", soft: "#EBEDDD", mock: "#E2E2DA" }, dark: { accent: "#B3BE85", soft: "#2C2F22" } },
+    { id: "plum", name: "灰紫", light: { paper: "#F3F2F4", sheet: "#F9F8FA", ink: "#242229", graphite: "#6E6A75", rule: "#DFDDE3", accent: "#665A7E", soft: "#E9E5EF", mock: "#E4E2E7" }, dark: { accent: "#B4A6CB", soft: "#2C2836" } },
+    { id: "mono", name: "纯灰（无彩色）", light: { paper: "#F2F2F0", sheet: "#F9F9F8", ink: "#1F1F22", graphite: "#6E6E6A", rule: "#DEDEDA", accent: "#2A2A2E", soft: "#E6E6E3", mock: "#E2E2DF" }, dark: { accent: "#D8D8D4", soft: "#2C2C2E" } },
+  ];
+  const root = document.documentElement;
+  let current = PALETTES.find((p) => p.id === "mono");
+  function apply() {
+    const dark = root.dataset.theme === "dark";
+    const v = dark ? { ...DARK_BASE, ...current.dark } : current.light;
+    const set = (name, value) => root.style.setProperty(name, value);
+    set("--paper", v.paper); set("--sheet", v.sheet); set("--ink", v.ink); set("--graphite", v.graphite);
+    set("--rule", v.rule); set("--notes", v.accent); set("--notes-soft", v.soft);
+    set("--care", v.accent); set("--care-bg", v.soft); set("--mock-bg", v.mock);
+    document.querySelectorAll(".swatch").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.id === current.id)));
+  }
+  const box = document.getElementById("swatches");
+  PALETTES.forEach((p) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "swatch"; b.dataset.id = p.id; b.setAttribute("role", "radio");
+    b.innerHTML = `<i style="background:${p.light.accent}"></i>${p.name} <small>${p.light.accent}</small>`;
+    b.addEventListener("click", () => { current = p; apply(); });
+    box.appendChild(b);
+  });
+  function fit() {
+    document.querySelectorAll(".frame__viewport").forEach((vp) => {
+      const canvas = vp.querySelector(".frame__canvas");
+      canvas.style.transform = `scale(${vp.clientWidth / canvas.offsetWidth})`;
+    });
+  }
+  new ResizeObserver(fit).observe(document.body);
+  fit();
+  try { if (matchMedia("(prefers-color-scheme: dark)").matches) root.dataset.theme = "dark"; } catch (e) {}
+  document.getElementById("theme").addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    apply();
+  });
+  apply();
+</script>
+</body>
+</html>

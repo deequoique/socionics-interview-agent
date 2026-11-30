@@ -1,0 +1,4 @@
+{"file": ".trellis/spec/backend/element-evidence-pipeline.md", "reason": "Pipeline contracts the shadow layer must not violate (gate/convergence/planner independence, safe summary rules)."}
+{"file": ".trellis/spec/backend/conversation-first-interview.md", "reason": "Interview runtime rules for B1 and the :label command."}
+{"file": ".trellis/tasks/09-20-bayes-shadow-posterior/design.md", "reason": "Model, prior tables, modules, shadow guarantee, bug notes."}
+{"file": ".trellis/tasks/archive/2026-09/09-19-element-evidence-typing/research/element-evidence-typing/external-methods.md", "reason": "Tempered posterior, entropy and EIG formulas (section 3)."}

@@ -1,0 +1,3 @@
+{"file": ".trellis/tasks/08-27-socionics-agent-project-draft/research/current-implementation-status.md", "reason": "Check the child against the recorded known defects, checkpoint state, and no-real-replay constraint."}
+{"file": ".trellis/tasks/08-27-socionics-agent-project-draft/research/openai-adapter-smoke.md", "reason": "Verify the stabilized adapter preserves prior provider contract findings without depending on a real request."}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "Use the backend quality layer as the location for test and review conventions captured by this task."}

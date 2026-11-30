@@ -1,0 +1,4 @@
+{"file": ".trellis/tasks/09-19-element-evidence-typing/design.md", "reason": "Shared contracts (vocabulary, registry v0.2, ledger, bank, judge v2, convergence) that every child must follow."}
+{"file": ".trellis/tasks/09-19-element-evidence-typing/research/element-evidence-typing/repo-inventory.md", "reason": "Anchored inventory of existing artifacts to reuse (InformationObservation, staged policy JSON, diagnostics)."}
+{"file": ".trellis/tasks/09-19-element-evidence-typing/research/element-evidence-typing/external-methods.md", "reason": "Marker catalogue for attitudes/dimensions, confusable relations, stopping rules, latency techniques."}
+{"file": ".trellis/spec/backend/conversation-first-interview.md", "reason": "Interview runtime boundaries the pipeline plugs into (acceptance, expression, finish)."}

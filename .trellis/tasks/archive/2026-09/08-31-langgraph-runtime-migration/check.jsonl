@@ -1,0 +1,4 @@
+{"_example": "Fill with {\"file\": \"<path>\", \"reason\": \"<why>\"}. Put spec/research files only — no code paths. Run `python3 .trellis/scripts/get_context.py --mode packages` to list available specs. Delete this line once real entries are added."}
+{"file": ".trellis/spec/backend/assessment-policy-runtime.md", "reason": "Regression checks must cover state transitions, identity-bound checkpoints, rollback, and privacy"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "Apply backend test and quality gate expectations"}
+{"file": ".trellis/tasks/08-31-langgraph-runtime-migration/prd.md", "reason": "Verify every acceptance criterion including CLI retention and HTTP/SSE readiness"}

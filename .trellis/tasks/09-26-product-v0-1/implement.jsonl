@@ -1,0 +1,4 @@
+{"file": ".trellis/tasks/09-26-product-v0-1/prd.md", "reason": "Source requirements, decisions, child map, cross-child acceptance criteria."}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "Where code, data and docs live."}
+{"file": ".trellis/spec/backend/conversation-first-interview.md", "reason": "Interview runtime rules the web layer must not break."}
+{"file": ".trellis/spec/backend/element-evidence-pipeline.md", "reason": "Ledger, gate, judge, probe and calibration contracts."}

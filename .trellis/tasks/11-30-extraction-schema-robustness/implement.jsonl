@@ -1,0 +1,3 @@
+{"file": ".trellis/spec/backend/index.md", "reason": "backend spec index"}
+{"file": ".trellis/spec/backend/conversation-first-interview.md", "reason": "routing, conversation replies, fact gate, extraction contracts, prompt roles"}
+{"file": ".trellis/spec/backend/web-service.md", "reason": "client factory on SiliconFlow (chat mode, thinking off)"}

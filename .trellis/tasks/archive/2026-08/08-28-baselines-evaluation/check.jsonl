@@ -1,0 +1,3 @@
+{"file": ".trellis/spec/backend/assessment-policy-runtime.md", "reason": "Verify the harness measures rather than alters current threshold and Quadra semantics."}
+{"file": ".trellis/tasks/08-28-baselines-evaluation/prd.md", "reason": "Verify B1 is excluded and all paired metrics/privacy criteria are covered."}
+{"file": ".trellis/tasks/archive/2026-08/08-28-dataset-normalization-freeze/prd.md", "reason": "Verify evaluator labels remain isolated from both model arms."}

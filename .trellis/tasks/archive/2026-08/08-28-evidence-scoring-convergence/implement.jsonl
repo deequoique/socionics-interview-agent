@@ -1,0 +1,5 @@
+{"file":".trellis/spec/backend/assessment-policy-runtime.md","reason":"Defines the existing policy/runtime ownership, durable batch state, checkpoint identity, safe errors, and BaseFullReplay compatibility boundary that scoring policies must extend."}
+{"file":".trellis/spec/guides/cross-layer-thinking-guide.md","reason":"Scoring changes cross schema, tool, policy, loop, protocol, checkpoint, CLI, and log boundaries; use the cross-layer contract checklist during implementation."}
+{"file":".trellis/spec/guides/code-reuse-thinking-guide.md","reason":"Scored full replay and threshold stop must share one scoring/convergence implementation rather than duplicate validation and derived-state logic."}
+{"file":".trellis/tasks/archive/2026-08/08-28-assessment-policy-full-replay/design.md","reason":"Records the completed AssessmentPolicy seam and the intended ThresholdStopPolicy extension boundary."}
+{"file":".trellis/tasks/08-27-socionics-agent-project-draft/research/current-implementation-status.md","reason":"Inventories existing experimental scoring code and the unresolved safety findings this child must address."}

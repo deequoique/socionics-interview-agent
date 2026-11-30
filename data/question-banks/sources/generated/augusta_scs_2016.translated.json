@@ -1,0 +1,1282 @@
+[
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Te",
+    "expected_observations": {
+      "markers": [
+        "会比较产出与投入的关系",
+        "会主动寻找影响效率的因素",
+        "会用具体结果衡量成效"
+      ]
+    },
+    "item_id": "probe_augusta_te_a",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你认为什么样的工作算有成效？会怎么衡量？哪些因素会影响一个人或一件事的效率？举例说说。",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Te-A",
+      "original_lang": "en",
+      "original_text_en": "What would you consider to be productive work? How would you measure this? What are some factors that may affect someone or something’s efficiency? Provide some examples."
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Te",
+    "expected_observations": {
+      "markers": [
+        "会先拆分任务和安排步骤",
+        "会根据进展调整工作流程",
+        "会比较不同做法的实际效果"
+      ]
+    },
+    "item_id": "probe_augusta_te_b",
+    "prompt_style": "situational_open",
+    "prompt_zh": "想一次你需要完成困难任务的经历：你当时怎样安排步骤和进度？为什么？你怎么判断一种做法是否顺畅、合理？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Te-B",
+      "original_lang": "en",
+      "original_text_en": "Think of a time where you needed to complete a difficult task. How did you approach managing the workflow? Why? How can you tell apart logical and illogical workflows or methods of action?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Te",
+    "expected_observations": {
+      "markers": [
+        "会把要求整理成清楚的步骤",
+        "会观察他人是否真正理解要求",
+        "会在必要时及时纠正偏差"
+      ]
+    },
+    "item_id": "probe_augusta_te_c",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "怎样制定一套让人容易照做的规则或说明？别人没按流程做时，你会怎么纠正？什么时候该纠正？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Te-C",
+      "original_lang": "en",
+      "original_text_en": "How can someone make a set of rules or instructions easy to follow? When people aren’t properly following directions or procedures, how do you correct them? When should you?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Te",
+    "expected_observations": {
+      "markers": [
+        "会区分合适的投入强度",
+        "会留意过劳或用力不足的迹象",
+        "不会把持续忙碌当成唯一标准"
+      ]
+    },
+    "item_id": "probe_augusta_te_d",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你认为什么算正常的活动量？是否总要维持这个水平？你怎么判断一个人是太勉强自己，还是投入得不够？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Te-D",
+      "original_lang": "en",
+      "original_text_en": "What would you consider a normal level of activity? Is it always necessary to maintain this? Why or why not? How can you tell if someone is overexerting or underexerting themselves?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Te",
+    "expected_observations": {
+      "markers": [
+        "会关注动作方法是否省力有效",
+        "会比较熟练与生疏表现的差异",
+        "能具体觉察自己的表现"
+      ]
+    },
+    "item_id": "probe_augusta_te_e",
+    "prompt_style": "situational_open",
+    "prompt_zh": "想一项你感兴趣、需要身体或操作技巧的活动：你怎么区分做得好和做得差？什么让一种方法有效或无效？你多留意自己的表现？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Te-E",
+      "original_lang": "en",
+      "original_text_en": "Think of an activity you’re interested in which requires certain physical or mechanical skills. How would you differentiate a good and bad technique? What makes these techniques effective or ineffective? How aware of you of your own performance?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Fe",
+    "expected_observations": {
+      "markers": [
+        "会观察情绪对日常状态的影响",
+        "能区分内心状态与外在表现",
+        "会留意情绪变化带来的行为差异"
+      ]
+    },
+    "item_id": "probe_augusta_fe_a",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "一个人的情绪状态会在多大程度上影响他？你的情绪会怎样影响日常生活？什么时候你心里真实的状态不会直接表现出来？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Fe-A",
+      "original_lang": "en",
+      "original_text_en": "To what extent does someone’s emotional state affect a person’s being? How does your emotional state affect your everyday life? When does your true emotional state differ from what you express?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Fe",
+    "expected_observations": {
+      "markers": [
+        "会重视做事时的投入感",
+        "能通过表达调动他人的积极性",
+        "会主动营造有感染力的氛围"
+      ]
+    },
+    "item_id": "probe_augusta_fe_b",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "做一件事时有动力、兴奋和投入感有多重要？为什么？人可以怎样主动带动别人的热情？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Fe-B",
+      "original_lang": "en",
+      "original_text_en": "How important is it for someone to be inspired and excited about what they’re doing? Why? How can people actively inspire others?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Fe",
+    "expected_observations": {
+      "markers": [
+        "会分析负面情绪产生的原因",
+        "能把情绪看作有信息价值的信号",
+        "会从冲突和愤怒中总结经验"
+      ]
+    },
+    "item_id": "probe_augusta_fe_c",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "愤怒等负面情绪在人们的生活中有什么作用？它们通常因何产生？这些情绪本身有价值吗？我们能从中学到什么？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Fe-C",
+      "original_lang": "en",
+      "original_text_en": "What role do negative emotions, including anger, play in people’s lives? What causes them? Are they intrinsically valuable? Why or why not? What can be learned from negative emotions?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Fe",
+    "expected_observations": {
+      "markers": [
+        "会把平静理解为可维持的状态",
+        "会主动降低周围的紧张程度",
+        "能判断何时需要缓和气氛"
+      ]
+    },
+    "item_id": "probe_augusta_fe_d",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "在你看来，平静意味着什么？怎样减少周围人的情绪起伏？什么时候适合这样做，什么时候不适合？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Fe-D",
+      "original_lang": "en",
+      "original_text_en": "In your view, what does it mean to be calm? How can someone reduce the amount of emotionality happening in others around them? When would it be appropriate to adjust this?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Fe",
+    "expected_observations": {
+      "markers": [
+        "会从语气和动作判断情绪",
+        "会留意表达前后的不一致",
+        "能识别被掩饰的内在状态"
+      ]
+    },
+    "item_id": "probe_augusta_fe_e",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你怎么判断一个人当下的情绪？会看哪些迹象？有哪些表现能说明他心里的状态和表面表达不一样？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Fe-E",
+      "original_lang": "en",
+      "original_text_en": "How can you tell how someone is feeling? Describe some signs to look for. What are some giveaways that someone’s internal state is different from what they’re expressing on the outside?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Se",
+    "expected_observations": {
+      "markers": [
+        "会留意外表对他人印象的影响",
+        "能觉察自己给人的整体感觉",
+        "会根据场合调整外在呈现"
+      ]
+    },
+    "item_id": "probe_augusta_se_a",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "一个人的外表和呈现方式会怎样影响他自己？你多在意自己给人的印象？人是否总该考虑外表？为什么？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Se-A",
+      "original_lang": "en",
+      "original_text_en": "To what extent does an individual’s appearance and external presentation affect them? How aware are you of the way you come off? Should people always consider how they look? Why or why not?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Se",
+    "expected_observations": {
+      "markers": [
+        "会把金钱看作资源和行动条件",
+        "会评估获得收益所承担的风险",
+        "能比较不同经济选择的代价"
+      ]
+    },
+    "item_id": "probe_augusta_se_b",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你怎么看钱？钱能为一个人带来什么，拥有或缺少它会怎样影响生活？你怎么看高风险投资或违法获利这类做法？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Se-B",
+      "original_lang": "en",
+      "original_text_en": "Describe your view on money. What can it do for someone, and how does access to it affect people? What are your thoughts on riskier approaches to attaining it, such as risky investments or criminal activity?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Se",
+    "expected_observations": {
+      "markers": [
+        "会区分近期与长期的物质目标",
+        "会比较目标与现实条件是否匹配",
+        "会评估目标是否值得持续投入"
+      ]
+    },
+    "item_id": "probe_augusta_se_c",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你近期和长期有哪些物质方面的目标？和别人相比有什么不同？你怎么判断一个人努力追求的目标是否合适？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Se-C",
+      "original_lang": "en",
+      "original_text_en": "What would you consider your short and long term material goals? How do they compare to the goals of others? How can you tell if someone is striving for the right goals?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Se",
+    "expected_observations": {
+      "markers": [
+        "会关注形象、秩序和执行力",
+        "会观察谁能推动事情落地",
+        "能组织自己和他人的行动"
+      ]
+    },
+    "item_id": "probe_augusta_se_d",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "什么会让一个人或组织显得利落、有条理、可靠？这样的人或团队更容易推动别人按自己的方向行动吗？为什么？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Se-D",
+      "original_lang": "en",
+      "original_text_en": "What makes a person or organization look “put-together”? Are these people and groups more able to exert their will over others? Why or why not? What makes a person good at organizing and directing the will of themselves and others?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Se",
+    "expected_observations": {
+      "markers": [
+        "会区分意愿与实际行动能力",
+        "遇到阻碍时会寻找替代办法",
+        "会用结果检验坚持是否有效"
+      ]
+    },
+    "item_id": "probe_augusta_se_e",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "“只要有决心，就能找到办法”这句话你同意吗？一个人的决心在多大程度上会影响目标能否实现？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Se-E",
+      "original_lang": "en",
+      "original_text_en": "One famous English adage is that “If there is a will, there is a way.” Do you agree? Why or why not? To what extent an individual’s will affect their ability to accomplish their goals?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Ne",
+    "expected_observations": {
+      "markers": [
+        "会思考生活背后的根本意义",
+        "能比较个人意义与共同目标",
+        "会把抽象想法联系到现实生活"
+      ]
+    },
+    "item_id": "probe_augusta_ne_a",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你认为活着最根本的意义是什么？人生意义应该由个人决定，还是应该由人类共同建立？为什么？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Ne-A",
+      "original_lang": "en",
+      "original_text_en": "What would you consider to be the essence – or meaning – of existence? Should life’s meaning be personal or collectively shared by humanity? Why?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Ne",
+    "expected_observations": {
+      "markers": [
+        "会从潜力和条件判断发展空间",
+        "能区分当前能力与长期可能性",
+        "不会轻易把人判定为无可救药"
+      ]
+    },
+    "item_id": "probe_augusta_ne_b",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "什么会让一个人显得有潜力？为什么有人在某件事上比别人更有能力？什么时候该考虑这些差异？一个人真的可能彻底没有希望吗？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Ne-B",
+      "original_lang": "en",
+      "original_text_en": "What makes someone have potential? What makes an individual more capable at something than others? When is it important to consider these capabilities? Can a person be truly hopeless? Why or why not?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Ne",
+    "expected_observations": {
+      "markers": [
+        "会同时关注成长条件与限制",
+        "能从不足中寻找改进方向",
+        "也会识别并利用已有优势"
+      ]
+    },
+    "item_id": "probe_augusta_ne_c",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "一个人要在身心上成长，需要先明白什么？认识自己的不足和发现自己的长处，哪个更重要？为什么？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Ne-C",
+      "original_lang": "en",
+      "original_text_en": "What must an individual understand to physically and spiritually develop themselves? Is it more important to recognize the flaws or the strengths that people are given? Why?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Ne",
+    "expected_observations": {
+      "markers": [
+        "会评估想法的价值和发展空间",
+        "能区分可尝试的机会与空想",
+        "不会只用现实难度否定新想法"
+      ]
+    },
+    "item_id": "probe_augusta_ne_d",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你会怎么判断一个想法好不好？想法一定要现实可行才值得考虑吗？你怎么区分有前景的机会和走不通的方向？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Ne-D",
+      "original_lang": "en",
+      "original_text_en": "How would you determine how good an idea is? Do these ideas need to be realistic to be worthwhile? How would you differentiate a promising opportunity from a dead end?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Ne",
+    "expected_observations": {
+      "markers": [
+        "会抓住事物背后的核心特征",
+        "能从整体框架理解具体现象",
+        "会据此调整学习和行动方式"
+      ]
+    },
+    "item_id": "probe_augusta_ne_e",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你说“理解一件事的本质”时，具体指什么？什么时候应该优先弄清核心特征？选一个你熟悉的领域，说说它最核心的东西是什么，以及这对学习它有什么启发。",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Ne-E",
+      "original_lang": "en",
+      "original_text_en": "What does it mean for someone to understand the “essence” of something? When should someone prioritize understanding the core characteristics of a phenomenon? Think of a topic or field of interest you are knowledgeable in. What do you think lies at the essence of it? What does this suggest about the way people should approach it?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Ti",
+    "expected_observations": {
+      "markers": [
+        "会区分基本需要与个人偏好",
+        "会评估依赖他人的合理程度",
+        "能识别支持不足或依赖过度"
+      ]
+    },
+    "item_id": "probe_augusta_ti_a",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你认为一个人的基本需要有哪些？每个人都一样吗？人需要在多大程度上依靠别人来满足这些需要？什么时候算依赖过多或过少？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Ti-A",
+      "original_lang": "en",
+      "original_text_en": "What would you understand as an individual’s basic needs? Are these the same for everyone? To what extent do people rely on others to get their needs met? At what points does this become overreliance or underreliance?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Ti",
+    "expected_observations": {
+      "markers": [
+        "会分析影响力和地位如何形成",
+        "会权衡强硬手段的代价",
+        "更关注长期信任与实际效果"
+      ]
+    },
+    "item_id": "probe_augusta_ti_b",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "人怎样才能获得别人的影响力、权力和尊重？有时是否必须靠威胁、恐惧或惩罚来做到？为什么？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Ti-B",
+      "original_lang": "en",
+      "original_text_en": "How do people gain leverage, power, and respect from others? Is it sometimes necessary to use threats, fear, and punishment to accomplish this? Why or why not?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Ti",
+    "expected_observations": {
+      "markers": [
+        "会通过位置和分工建立秩序",
+        "会说明安排背后的关系",
+        "不把整齐有序等同于一成不变"
+      ]
+    },
+    "item_id": "probe_augusta_ti_c",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "“每样东西都有自己的位置”对你来说是什么意思？各就各位怎样帮助事情保持秩序？你同意这句话吗？为什么？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Ti-C",
+      "original_lang": "en",
+      "original_text_en": "One commonly used idiom is that “Everything has its place.” What does this mean to you? How do things being “in their place” contribute to orderliness? Do you agree with the idiom? Why or why not?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Ti",
+    "expected_observations": {
+      "markers": [
+        "会说明层级如何分配责任和权限",
+        "会判断何时需要明确上下级",
+        "会关注制度是否兼顾公正"
+      ]
+    },
+    "item_id": "probe_augusta_ti_d",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "什么样的层级安排能正常运作？什么时候适合采用层级？它能为人们提供什么？层级是否总该追求平等和公正？为什么？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Ti-D",
+      "original_lang": "en",
+      "original_text_en": "What makes hierarchies work? When are they appropriate to use, and what do they provide to people? Should they always strive for equality and justice? Why or why not?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Ti",
+    "expected_observations": {
+      "markers": [
+        "会用前后一致来判断说法",
+        "能拆解结论与依据的关系",
+        "会比较合理与不合理的案例"
+      ]
+    },
+    "item_id": "probe_augusta_ti_e",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你认为什么叫合理？这是否通常符合大家的习惯？举一个合理和一个不合理的例子，比较它们差在哪里。",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Ti-E",
+      "original_lang": "en",
+      "original_text_en": "What does it mean for something to be logical? Is this the norm? Provide an example of something logical and illogical, and compare what makes the first logical and the second not."
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Fi",
+    "expected_observations": {
+      "markers": [
+        "会区分亲近、疏远和礼貌距离",
+        "会根据关系调整相处方式",
+        "能说明调整距离的具体原因"
+      ]
+    },
+    "item_id": "probe_augusta_fi_a",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "和一个人情感上亲近或疏远，分别是什么状态？你会怎样调整和对方相处的距离？通常因为什么而调整？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Fi-A",
+      "original_lang": "en",
+      "original_text_en": "What does it mean to be emotionally close to or distant from someone? In what ways can you adjust your “emotional distance” to someone else? For what reasons would you decide to do this?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Fi",
+    "expected_observations": {
+      "markers": [
+        "会区分喜欢、吸引与长期相处",
+        "会说明个人偏好的形成原因",
+        "能讨论公平与个人欲望的冲突"
+      ]
+    },
+    "item_id": "probe_augusta_fi_b",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你怎么看爱与欲望？什么会让一个人有吸引力？这种标准普遍吗？有些人是否比别人更值得被爱或被渴望？为什么？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Fi-B",
+      "original_lang": "en",
+      "original_text_en": "Share some thoughts on how you view love and desire. What makes a person desirable? Is this the norm? Are some people more deserving of these than others? Why or why not?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Fi",
+    "expected_observations": {
+      "markers": [
+        "会说明判断对错的依据",
+        "能区分行为后果与改过可能",
+        "会考虑哪些情况难以挽回"
+      ]
+    },
+    "item_id": "probe_augusta_fi_c",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "道德对你来说意味着什么？怎样判断一件事或一个人是好是坏？坏事要经过什么才可能变好？有没有真正无法挽回的事？为什么？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Fi-C",
+      "original_lang": "en",
+      "original_text_en": "Describe what morality means to you. What does it mean for something or someone to be good or bad? What does it take for something bad to become good? Are some things truly irredeemable? Why or why not?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Fi",
+    "expected_observations": {
+      "markers": [
+        "会关注关系如何塑造个人选择",
+        "能区分亲情友情与恋爱关系",
+        "会比较不同关系的长期价值"
+      ]
+    },
+    "item_id": "probe_augusta_fi_d",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "朋友和家人会怎样塑造一个人？这些关系和恋爱关系有什么不同？非恋爱关系是否比恋爱关系更重要？为什么？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Fi-D",
+      "original_lang": "en",
+      "original_text_en": "How are people shaped by their relationships with their friends and family? How do these differ from romantic ones? Are non-romantic relationships more important than romantic ones? Why or why not?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Fi",
+    "expected_observations": {
+      "markers": [
+        "会评估新关系带来的机会与影响",
+        "会在拓展圈子和加深关系间取舍",
+        "能说明经营关系的优先顺序"
+      ]
+    },
+    "item_id": "probe_augusta_fi_e",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "建立新关系能为一个人带来什么？认识更多人和加深已有关系一样重要吗？为什么？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Fi-E",
+      "original_lang": "en",
+      "original_text_en": "What can establishing new relationships with people do for someone? Is making new contacts with others as important as deepening the ones people already have? Why or why not?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Si",
+    "expected_observations": {
+      "markers": [
+        "会观察环境对习惯的持续影响",
+        "会通过改变场景辅助改变行为",
+        "能举出环境塑造生活的例子"
+      ]
+    },
+    "item_id": "probe_augusta_si_a",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "有人认为，周围环境是影响生活方式的最大潜在因素之一。你同意吗？改变一个人的环境，可能怎样改变他的生活？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Si-A",
+      "original_lang": "en",
+      "original_text_en": "One of the key themes in the bestselling book Atomic Habits is that what people have in their surrounding environment is the greatest subconscious driver of how they live their life. Do you agree? Why or why not? How can changing the environment around someone impact the way they live their life?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Si",
+    "expected_observations": {
+      "markers": [
+        "会把健康管理落实到日常安排",
+        "能说明自己照顾身心的方式",
+        "会根据风险及时调整生活节奏"
+      ]
+    },
+    "item_id": "probe_augusta_si_b",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "人应该怎样管理自己的健康和身心状态？这和你照顾自己的方式有什么不同？人在什么时候需要特别把健康纳入考虑？为什么？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Si-B",
+      "original_lang": "en",
+      "original_text_en": "How should people approach managing their health and well-being? How does this compare to the way you approach your own? When should people be taking their health and well-being into account? Why?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Si",
+    "expected_observations": {
+      "markers": [
+        "会区分舒适体验与过度追求",
+        "会观察不适如何影响选择",
+        "能说明享受与克制的边界"
+      ]
+    },
+    "item_id": "probe_augusta_si_c",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "各种身体和情绪上的体验会怎样塑造生活？愉快的体验有多重要？追求它们是否应该有限度？不舒服的体验又有什么作用？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Si-C",
+      "original_lang": "en",
+      "original_text_en": "Think about the way sensations, both good and bad, shape the way people live and experience their lives. How important are experiencing good sensations in one’s life? Is there a limit to how much one should chase these? What role do negative sensations play in our lives?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Si",
+    "expected_observations": {
+      "markers": [
+        "会关注整体呈现是否协调",
+        "能说明细节如何共同形成体验",
+        "会比较美观、实用与表达效果"
+      ]
+    },
+    "item_id": "probe_augusta_si_d",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "从艺术、服装、摄影、平面设计中选一个：什么会让作品设计得好？各个部分怎样配合，才会形成完整的体验？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Si-D",
+      "original_lang": "en",
+      "original_text_en": "Choose one of the following: art, clothing, photography, graphic design. What makes something well-designed in that area? How do the individual components work together to generate the experience?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Si",
+    "expected_observations": {
+      "markers": [
+        "会描述环境中的具体条件",
+        "能联系环境与专注、放松等状态",
+        "会提出可执行的改善方案"
+      ]
+    },
+    "item_id": "probe_augusta_si_e",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "说说你的居住和工作环境是什么样的。它们怎样影响你？换成别人也会有同样的反应吗？你会做哪些改变来改善环境？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Si-E",
+      "original_lang": "en",
+      "original_text_en": "Describe what your living & working environments are like. How do they affect you? Would other people be similarly affected in the same environment? Why or why not? What changes could you make to improve it? How would these be beneficial?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Ni",
+    "expected_observations": {
+      "markers": [
+        "会把过去经验联系到当前选择",
+        "会考虑未来预期对行动的影响",
+        "能说明时间视角如何塑造生活"
+      ]
+    },
+    "item_id": "probe_augusta_ni_a",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "人和过去、现在、未来的关系，会怎样影响当下的生活？影响有多大？这些时间视角又怎样影响你自己的生活？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Ni-A",
+      "original_lang": "en",
+      "original_text_en": "How do people’s relationship to the past, present, and future influence the way they currently live their lives? To what extent does this affect them? How does this influence your own life?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Ni",
+    "expected_observations": {
+      "markers": [
+        "会用阶段性视角理解人生处境",
+        "会关注转折和积累如何带来变化",
+        "能说明阶段感如何影响选择"
+      ]
+    },
+    "item_id": "probe_augusta_ni_b",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "一个人处在人生某个阶段，具体意味着什么？哪些经历或条件把人带到当前阶段？这会怎样影响他安排和应对生活？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Ni-B",
+      "original_lang": "en",
+      "original_text_en": "What does it mean for a person to be at a certain “phase” of their life? What puts people into the phases they’re currently in? How does this affect the way people navigate their lives?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Ni",
+    "expected_observations": {
+      "markers": [
+        "会根据迹象推测事情走向",
+        "会持续观察变化而非只看结果",
+        "能随发展调整计划和投入"
+      ]
+    },
+    "item_id": "probe_augusta_ni_c",
+    "prompt_style": "situational_open",
+    "prompt_zh": "想一次你需要预判事情走向的经历：你当时根据什么观察变化？事情发展后，你怎样调整自己的计划或做法？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Ni-C",
+      "original_lang": "en",
+      "original_text_en": "How do you anticipate events unfolding? How can you observe them unfolding in your environment? How do you adjust yourself towards the way things are developing? Provide some examples."
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Ni",
+    "expected_observations": {
+      "markers": [
+        "会觉察生活节奏的快慢变化",
+        "会联系活动密度与时间体验",
+        "能解释不同人的时间感差异"
+      ]
+    },
+    "item_id": "probe_augusta_ni_d",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你平时怎样体验生活的速度和节奏？什么会让你觉得时间过得快或慢？为什么不同的人会觉得时间流逝得不一样？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Ni-D",
+      "original_lang": "en",
+      "original_text_en": "Think about the way you experience the pace and rhythm of your life. What dictates the speed in which time flies? Why do you think people experience time passing at different rates?"
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Ni",
+    "expected_observations": {
+      "markers": [
+        "会分析焦虑和匆忙的来源",
+        "能区分积极预期与消极预期",
+        "会评估这些状态何时有帮助"
+      ]
+    },
+    "item_id": "probe_augusta_ni_e",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "人为什么会感到匆忙、焦虑、乐观或悲观？这些状态在生活中起什么作用？它们在多大程度上能带来帮助？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "needs_review"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": true,
+      "licence": "unstated",
+      "origin": "augusta_scs_2016",
+      "original_id": "Ni-E",
+      "original_lang": "en",
+      "original_text_en": "Consider each of the following feelings people have about time: hurriedness, anxiety, optimism/pessimism. What causes people to experience these feelings? What role do they play in our lives? To what extent are these feelings beneficial?"
+    },
+    "targets_relations": []
+  }
+]

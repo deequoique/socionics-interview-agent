@@ -1,0 +1,5 @@
+{"_example": "Fill with {\"file\": \"<path>\", \"reason\": \"<why>\"}. Put spec/research files only — no code paths. Run `python3 .trellis/scripts/get_context.py --mode packages` to list available specs. Delete this line once real entries are added."}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "Project data/document placement and privacy rules."}
+{"file": "socionics_agent/data.py", "reason": "Existing normalized schema, grouping, freeze, and export contracts."}
+{"file": "scripts/normalize_questionnaires.py", "reason": "Existing read-only corpus parser and artifact generator."}
+{"file": "tests/test_data.py", "reason": "Current dataset contract baseline tests."}

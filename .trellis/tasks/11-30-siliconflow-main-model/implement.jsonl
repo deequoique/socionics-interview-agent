@@ -1,0 +1,4 @@
+{"file": ".trellis/spec/backend/index.md", "reason": "backend spec index"}
+{"file": ".trellis/spec/backend/web-service.md", "reason": "provider client factory and structured-output modes"}
+{"file": ".trellis/spec/backend/review-panel.md", "reason": "panel slots, preference order, consent"}
+{"file": ".trellis/spec/backend/conversation-first-interview.md", "reason": "route/expression calls that must stay byte-identical off SiliconFlow"}

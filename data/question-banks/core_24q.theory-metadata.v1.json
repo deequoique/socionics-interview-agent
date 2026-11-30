@@ -1,0 +1,256 @@
+{
+  "registry_id": "core_24q_theory_metadata",
+  "version": "core_24q.theory-metadata.v1",
+  "status": "draft_for_human_review",
+  "purpose": "Describe question-level information domains and observation boundaries without assigning type evidence.",
+  "question_bank_version": "core_24q.v1",
+  "question_bank_sha256": "c4b00ed3fa8e7a0af5d5533833f334f3431e8924dcddfdb439d9a860e764b01e",
+  "parameter_definitions": {
+    "EX": "可定位的亲历事件、具体个人经验或实际例子；我觉得、我通常和假设例子本身不够。",
+    "NR": "明确的外部规范、社会标准、权威、规则来源，或个人标准与外部规范的关系；个人偏好不自动算 NR。",
+    "ST": "至少两个有意义的条件，并说明判断、标准或做法如何随条件变化；列出多个场景不够。",
+    "TM": "多次新信息进入后，对理解、预测或标准持续修正；过去/现在不同、成长、熟练、时机或变化故事本身不够。"
+  },
+  "questions": [
+    {
+      "question_id": "q01",
+      "primary_elements": ["Se"],
+      "element_content": ["空间边界", "侵占识别", "双方视角"],
+      "explicit_demands": ["NR"],
+      "natural_observation_opportunities": ["ST"],
+      "not_explicitly_demanded": ["EX", "TM"],
+      "confounds": ["空间是元素内生内容", "是否可以可能只是个人价值判断", "双向视角由题面直接要求"],
+      "observation_note": "可观察边界判断和部分条件差异；不能从空间主题或以前—现在变化直接推 ST/TM。"
+    },
+    {
+      "question_id": "q02",
+      "primary_elements": ["Se"],
+      "element_content": ["获取目标", "冲突", "竞争", "行动方式"],
+      "explicit_demands": [],
+      "natural_observation_opportunities": ["EX"],
+      "not_explicitly_demanded": ["NR", "TM"],
+      "confounds": ["题面已设置冲突场景", "对规则的态度不自动是 NR", "行动过程变化不自动是 TM"],
+      "observation_note": "目标重要性、风险或规则阻碍经常带出策略调整；亲历经验和规范来源需看回答是否具体。"
+    },
+    {
+      "question_id": "q03",
+      "primary_elements": ["Se"],
+      "element_content": ["反对意见", "利益维护", "对抗方式"],
+      "explicit_demands": [],
+      "natural_observation_opportunities": ["EX", "ST"],
+      "not_explicitly_demanded": ["NR", "TM"],
+      "confounds": ["列出多个方法不等于条件调整", "法律或层级手段不自动是 NR", "过去吃亏后换策略只算 EX+ST"],
+      "observation_note": "能自然产生合理性、冲突程度和力量对比下的应对差异；不为形式对称补时间题。"
+    },
+    {
+      "question_id": "q04",
+      "primary_elements": ["Si"],
+      "element_content": ["身体感官", "身体偏好", "感官体验"],
+      "explicit_demands": ["EX"],
+      "natural_observation_opportunities": ["ST"],
+      "not_explicitly_demanded": ["NR", "TM"],
+      "confounds": ["感官偏好是元素内容", "环境对比不自动是 ST", "丰富描述不自动是维度证据"],
+      "observation_note": "通常能取得具体身体经验；条件调整只在回答明确比较环境或状态并改变做法时记录。"
+    },
+    {
+      "question_id": "q05",
+      "primary_elements": ["Si"],
+      "element_content": ["舒适定义", "身体状态", "放松方式"],
+      "explicit_demands": [],
+      "natural_observation_opportunities": ["EX", "ST"],
+      "not_explicitly_demanded": ["NR", "TM"],
+      "confounds": ["舒适状态不是 TM", "单一放松方法不等于 ST", "无法回答不是负面证据"],
+      "observation_note": "适合作为舒适内容入口；若要记录 ST，需看到不同状态或资源下的做法变化。"
+    },
+    {
+      "question_id": "q06",
+      "primary_elements": ["Si", "Se"],
+      "element_content": ["空间设计", "功能安排", "委托与控制", "维护成本"],
+      "explicit_demands": [],
+      "natural_observation_opportunities": ["EX"],
+      "not_explicitly_demanded": ["NR", "TM"],
+      "confounds": ["空间与功能是元素内容", "设想不等于亲历经验", "顾问或专家不自动是 NR/Te 证据"],
+      "observation_note": "预算、能力、用途、移动性等条件常带出方案调整；不为获得 TM 增加空间设计时间题。"
+    },
+    {
+      "question_id": "q07",
+      "primary_elements": ["Fe"],
+      "element_content": ["情绪表达", "他人影响", "表达方式"],
+      "explicit_demands": [],
+      "natural_observation_opportunities": ["EX", "ST"],
+      "not_explicitly_demanded": ["NR", "TM"],
+      "confounds": ["知道可能有影响不等于评估能力", "网络/现实差异需有方法变化", "前后变化不自动是 TM"],
+      "observation_note": "对象、场合和表达方式差异可提供 ST；实际影响最好有可定位事件。"
+    },
+    {
+      "question_id": "q08",
+      "primary_elements": ["Fe"],
+      "element_content": ["察觉他人感受", "改善心情", "情绪信号"],
+      "explicit_demands": ["EX"],
+      "natural_observation_opportunities": [],
+      "not_explicitly_demanded": ["NR", "TM"],
+      "confounds": ["想帮助别人是动机不是能力", "直觉察觉不等于有效处理", "一次安慰失败是 EX 不是 TM"],
+      "observation_note": "Fe 组最适合区分察觉条件、改善动机与实际处理效果。"
+    },
+    {
+      "question_id": "q09",
+      "primary_elements": ["Fe"],
+      "element_content": ["公开情绪", "场合适当性", "群体氛围"],
+      "explicit_demands": [],
+      "natural_observation_opportunities": ["EX", "NR"],
+      "not_explicitly_demanded": ["TM"],
+      "confounds": ["可接受性可能只是个人判断", "假设例子不等于亲历", "场合差异只有在改变判断时才是 ST"],
+      "observation_note": "场合、影响和强度通常能产生情境判断；规范来源需单独核对。"
+    },
+    {
+      "question_id": "q10",
+      "primary_elements": ["Fi"],
+      "element_content": ["道德定义", "个人标准", "标准来源", "分享道德观"],
+      "explicit_demands": ["NR"],
+      "natural_observation_opportunities": ["EX", "ST"],
+      "not_explicitly_demanded": ["TM"],
+      "confounds": ["个人良心不自动是外部规范", "同理心不自动是维度证据", "是否分享可能只是个人立场"],
+      "observation_note": "稳定提供道德标准与来源；若要记录 ST，应看到标准冲突或不同议题下的处理差异。"
+    },
+    {
+      "question_id": "q11",
+      "primary_elements": ["Fi"],
+      "element_content": ["喜欢与反感", "关系评价", "关系后果"],
+      "explicit_demands": [],
+      "natural_observation_opportunities": ["EX", "ST"],
+      "not_explicitly_demanded": ["NR", "TM"],
+      "confounds": ["即时情绪变化不等于 TM", "个人边界不自动是 NR", "自我报告不等于稳定能力"],
+      "observation_note": "同一对象在不同互动条件下的评价变化可提供 ST；亲历事件需有具体关系或行为。"
+    },
+    {
+      "question_id": "q12",
+      "primary_elements": ["Fi"],
+      "element_content": ["建立亲近", "亲密标准", "关系反馈"],
+      "explicit_demands": [],
+      "natural_observation_opportunities": ["EX", "ST"],
+      "not_explicitly_demanded": ["NR", "TM"],
+      "confounds": ["亲密定义多为个人标准", "关系过程不自动是 TM", "动机和方法可能混在一起"],
+      "observation_note": "能自然产生关系反馈和策略调整；不因关系变近或变远就登记 TM。"
+    },
+    {
+      "question_id": "q13",
+      "primary_elements": ["Ne"],
+      "element_content": ["潜力", "可能成功", "品质与资源", "机会因素"],
+      "explicit_demands": [],
+      "natural_observation_opportunities": ["NR", "ST"],
+      "not_explicitly_demanded": ["EX", "TM"],
+      "confounds": ["列出很多因素不等于 ST", "社会成功定义可能只是引用常识", "预测未来不自动是 TM"],
+      "observation_note": "主要是可能性内容入口；若补强，只考虑最初判断如何被新信息修正。"
+    },
+    {
+      "question_id": "q14",
+      "primary_elements": ["Ne", "Ti"],
+      "element_content": ["联想", "思维过程", "比较他人联想"],
+      "explicit_demands": [],
+      "natural_observation_opportunities": [],
+      "not_explicitly_demanded": ["EX", "NR", "ST", "TM"],
+      "confounds": ["联想新颖度不等于维度", "解释过程可能混入 Ti/意识加工", "第一反应与整理后反应不自动是 TM"],
+      "observation_note": "稳定产生 Ne 内容但不稳定产生四类参数；不继续用更多联想题填矩阵。"
+    },
+    {
+      "question_id": "q15",
+      "primary_elements": ["Ne"],
+      "element_content": ["新爱好", "机会发现", "机会筛选"],
+      "explicit_demands": [],
+      "natural_observation_opportunities": ["EX", "ST"],
+      "not_explicitly_demanded": ["NR", "TM"],
+      "confounds": ["哪里可能被理解为地理位置", "随性偏好不等于 ST", "反复喜欢或三分钟热度不等于 TM"],
+      "observation_note": "可观察兴趣/机会入口和部分筛选因素；是否补问由真实运行中的结构阻断决定。"
+    },
+    {
+      "question_id": "q16",
+      "primary_elements": ["Ni"],
+      "element_content": ["人的改变", "成长", "事件影响", "发现变化"],
+      "explicit_demands": ["EX"],
+      "natural_observation_opportunities": ["ST", "TM"],
+      "not_explicitly_demanded": ["NR"],
+      "confounds": ["发展和时间是 Ni 内生内容", "观察别人改变不自动是 TM", "一次成长叙事不等于持续修正"],
+      "observation_note": "提供发展内容和经验机会；TM 只有在回答展示多次新信息下持续改判时才记录。"
+    },
+    {
+      "question_id": "q17",
+      "primary_elements": ["Ni"],
+      "element_content": ["行动时机", "等待", "环境变化", "准备程度"],
+      "explicit_demands": [],
+      "natural_observation_opportunities": ["EX", "TM"],
+      "not_explicitly_demanded": ["NR"],
+      "confounds": ["时机是元素内容不自动是 TM", "个人策略不自动是 NR", "谈下一步不等于持续修正"],
+      "observation_note": "常能看到重要性、风险、准备程度等条件差异；不把时机主题本身当 TM。"
+    },
+    {
+      "question_id": "q18",
+      "primary_elements": ["Ni"],
+      "element_content": ["预测发展", "环境趋势", "模式观察", "发展线索"],
+      "explicit_demands": [],
+      "natural_observation_opportunities": ["EX", "ST", "TM"],
+      "not_explicitly_demanded": ["NR"],
+      "confounds": ["预测方法不等于预测准确", "跨时间叙述不自动是 TM", "复杂叙述不自动是条件调整"],
+      "observation_note": "是预测内容入口；若要补强，只针对预测被新信息推翻后的改判过程。"
+    },
+    {
+      "question_id": "q19",
+      "primary_elements": ["Ti"],
+      "element_content": ["分类定义", "分类作用", "用途", "分类例子"],
+      "explicit_demands": [],
+      "natural_observation_opportunities": ["ST"],
+      "not_explicitly_demanded": ["NR", "TM"],
+      "confounds": ["规则和定义不自动是 NR", "列出使用地点不等于条件调整", "分类演变不自动是 TM"],
+      "observation_note": "稳定提供 Ti 内容；不同用途或前提下的分类变化才记录 ST。"
+    },
+    {
+      "question_id": "q20",
+      "primary_elements": ["Ti"],
+      "element_content": ["等级定义", "系统运作", "遵循必要性", "组织例子"],
+      "explicit_demands": ["NR"],
+      "natural_observation_opportunities": ["ST"],
+      "not_explicitly_demanded": ["TM"],
+      "confounds": ["例子不一定是亲历", "赞成/反对不等于 Ti 位置", "组织历史不自动是 TM"],
+      "observation_note": "定义、系统、规范判断材料丰富；优先纳入 metadata 和选题路由。"
+    },
+    {
+      "question_id": "q21",
+      "primary_elements": ["Ti"],
+      "element_content": ["一致性", "矛盾", "前后陈述", "复杂体验"],
+      "explicit_demands": [],
+      "natural_observation_opportunities": ["EX", "ST"],
+      "not_explicitly_demanded": ["NR", "TM"],
+      "confounds": ["个人逻辑标准不自动是 NR", "信息变化不自动是 TM", "说前后句冲突不等于复杂前提比较"],
+      "observation_note": "可观察一致性判断和前提差异；如需补问，应问两套自洽但前提不同的案例。"
+    },
+    {
+      "question_id": "q22",
+      "primary_elements": ["Te"],
+      "element_content": ["工作质量", "商品质量", "结果", "实用性", "性价比"],
+      "explicit_demands": [],
+      "natural_observation_opportunities": ["EX", "NR"],
+      "not_explicitly_demanded": ["TM"],
+      "confounds": ["质量标准可能是个人标准", "两个领域并列不自动证明维度", "结果/方法内容不自动是 Te 位置证据"],
+      "observation_note": "跨工作与商品领域的标准比较较自然；来源和反馈修正需单独观察。"
+    },
+    {
+      "question_id": "q23",
+      "primary_elements": ["Te"],
+      "element_content": ["职业成功标准", "公共评价", "标准例外", "适用边界"],
+      "explicit_demands": ["NR", "ST"],
+      "natural_observation_opportunities": ["EX"],
+      "not_explicitly_demanded": ["TM"],
+      "confounds": ["个人成功标准不一定是外部规范", "职业发展/退休不自动是 TM", "熟悉评价标准不等于 Te 位置"],
+      "observation_note": "Te 组中规范与情境最清楚；不需要再补 ST 题。"
+    },
+    {
+      "question_id": "q24",
+      "primary_elements": ["Te"],
+      "element_content": ["专家判断", "技能验证", "成果", "履历", "领域差异"],
+      "explicit_demands": [],
+      "natural_observation_opportunities": ["EX", "ST", "NR"],
+      "not_explicitly_demanded": ["TM"],
+      "confounds": ["设想不等于亲历", "职称/同行评价不自动是 NR", "长期成就不自动是 TM"],
+      "observation_note": "主要是 Te 内容入口，但领域差异和验证条件能提供 ST 观察机会。"
+    }
+  ]
+}

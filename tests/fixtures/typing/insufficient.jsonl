@@ -1,0 +1,1 @@
+{"case_id": "insufficient", "finish": true, "fixtures": {"judgements": [], "observations": {"0": {"elements": ["Ti"], "life_domain": "work"}, "1": {"elements": ["Ti"], "life_domain": "work"}, "2": {"elements": ["Ti"], "life_domain": "work"}}}, "turns": ["证据0Ti。", "证据1Ti。", "证据2Ti。"]}

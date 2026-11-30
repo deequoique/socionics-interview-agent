@@ -1,0 +1,29 @@
+{
+  "id": "pilot-execution-integration",
+  "name": "pilot-execution-integration",
+  "title": "Formal frozen B0 versus A1 Pilot execution",
+  "description": "Run the approved 20-case frozen B0 versus current A1 Pilot, preserve private/safe reports, review runtime failures and produce a Go/No-Go handoff.",
+  "status": "in_progress",
+  "dev_type": null,
+  "scope": null,
+  "package": null,
+  "priority": "P2",
+  "creator": "deequoique",
+  "assignee": "deequoique",
+  "createdAt": "2026-08-28",
+  "completedAt": null,
+  "branch": null,
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [
+    "08-30-information-observation-loop",
+    "09-03-evaluation-focused-test-suite"
+  ],
+  "parent": "08-27-socionics-agent-project-draft",
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {}
+}

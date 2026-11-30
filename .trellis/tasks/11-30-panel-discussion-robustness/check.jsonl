@@ -1,0 +1,4 @@
+{"file": ".trellis/spec/backend/index.md", "reason": "backend spec index"}
+{"file": ".trellis/spec/backend/review-panel.md", "reason": "panel slots, client repair/abstain contract, protocol, verdict"}
+{"file": ".trellis/tasks/11-27-review-panel/design.md", "reason": "panel protocol design, reason ids, change rule"}
+{"file": ".trellis/tasks/11-27-panel-ablation-eval/prd.md", "reason": "ablation contract, caching, privacy of results"}

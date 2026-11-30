@@ -1,0 +1,3 @@
+{"file": ".trellis/spec/backend/assessment-policy-runtime.md", "reason": "Defines current threshold-stop, Quadra gate, checkpoint identity, telemetry and privacy contracts."}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "Defines placement and identity rules for frozen local dataset and safe artifacts."}
+{"file": ".trellis/tasks/archive/2026-08/08-28-dataset-normalization-freeze/design.md", "reason": "Defines visible/label/manifest separation and freeze metadata identity consumed by evaluation."}

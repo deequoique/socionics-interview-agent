@@ -1,0 +1,32 @@
+{
+  "id": "element-evidence-typing",
+  "name": "element-evidence-typing",
+  "title": "Element-evidence ledger and deferred type judgement",
+  "description": "Replace per-turn 16-type re-ranking with an element-level observation ledger (element, attitude, dimension marker) per accepted event, a deterministic sufficiency gate, an off-turn-path judge, contrast-keyed discriminating questions, and honest undecided outcomes.",
+  "status": "completed",
+  "dev_type": null,
+  "scope": null,
+  "package": null,
+  "priority": "P2",
+  "creator": "deequoique",
+  "assignee": "deequoique",
+  "createdAt": "2026-09-19",
+  "completedAt": "2026-09-20",
+  "branch": null,
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [
+    "09-19-model-a-registry-v2",
+    "09-19-element-observation-ledger",
+    "09-19-probe-bank",
+    "09-19-deferred-judge-planner",
+    "09-19-typing-evaluation"
+  ],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {}
+}

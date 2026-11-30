@@ -1,0 +1,2 @@
+{"file":".trellis/spec/backend/assessment-policy-runtime.md","reason":"Preserve policy/runtime ownership, scoring dedup, threshold latch, checkpoint and trace contracts while introducing the new turn protocol."}
+{"file":".trellis/tasks/08-29-single-turn-assessment-loop/research/current-runtime-bottleneck.md","reason":"Use the observed 84-tool-call run as the optimization baseline and keep target call-count requirements explicit."}

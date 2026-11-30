@@ -1,0 +1,7 @@
+{"file":".trellis/spec/backend/index.md","reason":"Provides the backend spec routing and review context."}
+{"file":".trellis/spec/backend/assessment-policy-runtime.md","reason":"Use as the authoritative checklist for compiled graph, privacy, identity, retry, checkpoint, and evaluation behavior."}
+{"file":".trellis/spec/backend/directory-structure.md","reason":"Check artifact placement and ensure sensitive derived data stays outside committed paths."}
+{"file":".trellis/tasks/09-03-evaluation-focused-test-suite/research/current-test-baseline.md","reason":"Compare the final retained suite and execution behavior against the verified starting point."}
+{"file":".trellis/tasks/09-03-evaluation-focused-test-suite/research/test-suite-classification.md","reason":"Audit that deletions have replacements and every retained group maps to a live invariant."}
+{"file":".trellis/tasks/09-03-evaluation-focused-test-suite/research/test-deletion-risk-review.md","reason":"Verify that no unique privacy, data, checkpoint, idempotency, schema, or atomicity guard was lost."}
+{"file":".trellis/tasks/09-03-evaluation-focused-test-suite/research/whole-agent-evaluation-design.md","reason":"Verify the implemented evaluation metrics, split discipline, graph provenance, failure semantics, and privacy surfaces."}

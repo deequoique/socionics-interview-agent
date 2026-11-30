@@ -1,0 +1,6 @@
+{"file": ".trellis/tasks/09-26-product-v0-1/prd.md", "reason": "Requirement S7 and decisions D5, D7, D8."}
+{"file": ".trellis/tasks/09-26-context-document/design.md", "reason": "Document builders, render manifest and digests the report consumes."}
+{"file": ".trellis/tasks/09-26-turn-trace/design.md", "reason": "How report_sample measurements join the run trace."}
+{"file": ".trellis/tasks/09-26-interview-runs-api/design.md", "reason": "Completion hook and run directory layout."}
+{"file": ".trellis/spec/backend/element-evidence-pipeline.md", "reason": "Judge/direct-typer contracts and validation style to mirror; label rules."}
+{"file": ".trellis/tasks/09-20-bayes-24q-calibration/research/handoff-context-assembly.md", "reason": "Why the report reads raw text with repeated sampling."}

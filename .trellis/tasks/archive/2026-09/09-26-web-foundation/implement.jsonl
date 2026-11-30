@@ -1,0 +1,4 @@
+{"file": ".trellis/tasks/09-26-product-v0-1/prd.md", "reason": "Source requirements and decisions for version 0.1."}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "Package and data directory conventions."}
+{"file": ".trellis/spec/backend/conversation-first-interview.md", "reason": "Interview CLI behaviour that must stay unchanged when the adapter factory moves."}
+{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "Search-before-adding rule; reuse config and diagnostics helpers."}

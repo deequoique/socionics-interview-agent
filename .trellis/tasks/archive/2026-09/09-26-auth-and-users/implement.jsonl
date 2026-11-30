@@ -1,0 +1,4 @@
+{"file": ".trellis/tasks/09-26-product-v0-1/prd.md", "reason": "Source requirements S1, S2, S9 and decisions D2, D4."}
+{"file": ".trellis/tasks/09-26-web-foundation/design.md", "reason": "App factory, db and error contracts this child extends."}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "Where modules and data live; no private data in committed files."}
+{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "Reuse config accessors and diagnostics helpers."}

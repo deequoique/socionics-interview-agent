@@ -1,0 +1,99 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Socionics Agent A1：单轮问答业务判断与下一跳",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "animation": "trace",
+    "views": [
+      { "id": "one-turn-loop", "label": "一轮问答闭环", "focus": ["turn_input", "load_state", "select_question", "ask_question", "receive_answer", "agent_decision", "runtime_derive", "commit_turn"], "note": "从已保存的当前轮开始，经过回答分析、运行时推导与 checkpoint。" },
+      { "id": "document-usage", "label": "文档如何参与", "focus": ["question_bank", "question_metadata", "observation_schema", "inference_rules", "model_a", "quadra_rules"], "note": "区分选题、按题上下文、字段约束、推导约束和后置复核。" },
+      { "id": "next-hop-branches", "label": "下一跳分叉", "focus": ["route_next", "continue_question", "repair_decision", "finalize", "uncertain"], "note": "看清继续提问、修复判定、最终化和不确定结束的条件。" },
+      { "id": "durable-state", "label": "每轮保存什么", "focus": ["commit_turn", "checkpoint", "route_next"], "note": "查看 current_turn、turn_history、候选与证据账本、排名和 checkpoint。" }
+    ]
+  },
+  "lanes": [
+    { "id": "conversation", "label": "受访者与会话" },
+    { "id": "agent", "label": "Agent 每轮判断" },
+    { "id": "documents", "label": "规则与文档输入" },
+    { "id": "runtime", "label": "运行时推导与持久化" },
+    { "id": "next_hop", "label": "下一跳与结束", "variant": "exception" }
+  ],
+  "phases": [
+    { "id": "turn_context", "label": "读取本轮上下文", "fromCol": 0, "toCol": 1 },
+    { "id": "question_answer", "label": "选题与回答", "fromCol": 2, "toCol": 2, "variant": "emphasis" },
+    { "id": "decision", "label": "观察、判定与推导", "fromCol": 3, "toCol": 3, "variant": "security" },
+    { "id": "durability", "label": "提交状态并选择下一跳", "fromCol": 4, "toCol": 4, "variant": "dashed" }
+  ],
+  "groups": [
+    { "id": "theory_inputs", "label": "只提供约束与上下文，不直接给出类型", "lane": "documents", "fromCol": 1, "toCol": 4, "variant": "dashed" },
+    { "id": "stored_state", "label": "安全的可恢复状态", "lane": "runtime", "fromCol": 1, "toCol": 4, "variant": "emphasis" },
+    { "id": "bounded_repair", "label": "判定修复预算：最多 4 次 repair", "lane": "next_hop", "fromCol": 3, "toCol": 4, "variant": "security" }
+  ],
+  "semanticChecks": {
+    "allowedRoots": ["turn_input", "question_bank", "question_metadata", "observation_schema", "inference_rules", "model_a", "quadra_rules"],
+    "allowedTerminals": ["checkpoint", "model_a", "quadra_rules", "finalize", "uncertain", "continue_question", "repair_decision"],
+    "requiredEdges": [
+      { "from": "turn_input", "to": "load_state" },
+      { "from": "receive_answer", "to": "agent_decision" },
+      { "from": "agent_decision", "to": "runtime_derive" },
+      { "from": "runtime_derive", "to": "commit_turn" },
+      { "from": "commit_turn", "to": "route_next" },
+      { "from": "commit_turn", "to": "checkpoint" }
+    ],
+    "requiredPaths": [
+      { "from": "route_next", "to": "continue_question" },
+      { "from": "route_next", "to": "finalize" },
+      { "from": "route_next", "to": "uncertain" },
+      { "from": "route_next", "to": "repair_decision" }
+    ]
+  },
+  "nodes": [
+    { "id": "turn_input", "lane": "conversation", "col": 0, "type": "external", "label": "进入当前轮", "sublabel": "新会话 / resume", "width": 140 },
+    { "id": "load_state", "lane": "agent", "col": 1, "type": "database", "label": "读取业务状态", "sublabel": "phase + 当前轮 + 题目摘要", "width": 156 },
+    { "id": "select_question", "lane": "agent", "col": 2, "type": "backend", "label": "选择当前题目", "sublabel": "首题或 next_question", "tag": "冻结题库内选择", "width": 156 },
+    { "id": "agent_decision", "lane": "agent", "col": 4, "type": "backend", "label": "Agent 观察与提交判定", "sublabel": "元素/参数、替代解释、下一题意图", "tag": "submit_turn_decision", "width": 164 },
+    { "id": "repair_decision", "lane": "next_hop", "col": 4, "type": "messagebus", "label": "修复本轮判定", "sublabel": "被拒绝则重提；预算耗尽则失败", "yOffset": -220, "width": 164 },
+    { "id": "ask_question", "lane": "conversation", "col": 2, "type": "frontend", "label": "发出冻结题目", "sublabel": "只从未使用的 24Q 题库取题", "width": 150 },
+    { "id": "receive_answer", "lane": "conversation", "col": 3, "type": "external", "label": "接收回答", "sublabel": "answer_id + 原文仅处理时可见", "width": 170 },
+    { "id": "question_bank", "lane": "documents", "col": 1, "type": "database", "label": "冻结题库", "sublabel": "core_24q.v1.json · 24 题", "tag": "选题来源", "width": 150 },
+    { "id": "question_metadata", "lane": "documents", "col": 2, "type": "database", "label": "题目理论元数据", "sublabel": "theory-metadata · 按题注入", "tag": "问题需求上下文", "width": 156 },
+    { "id": "observation_schema", "lane": "documents", "col": 3, "type": "database", "label": "信息观察协议", "sublabel": "observation-schema · 字段禁区", "tag": "结构化约束", "width": 156 },
+    { "id": "inference_rules", "lane": "documents", "col": 4, "type": "database", "label": "信息理论与推断政策", "sublabel": "theory-rules + inference-policy", "tag": "推导边界", "width": 170 },
+    { "id": "model_a", "lane": "documents", "col": 4, "type": "database", "label": "Model A 参考层", "sublabel": "Model A · 结构比较", "yOffset": 120, "width": 156 },
+    { "id": "quadra_rules", "lane": "documents", "col": 4, "type": "database", "label": "Quadra 后置复核", "sublabel": "Quadra 规则 · 不改 16 型分数", "tag": "通过后才可正式停止", "yOffset": -120, "width": 156 },
+    { "id": "runtime_derive", "lane": "runtime", "col": 4, "type": "backend", "label": "运行时推导证据", "sublabel": "observation → evidence / score", "tag": "runtime owns score", "width": 164 },
+    { "id": "commit_turn", "lane": "runtime", "col": 4, "type": "database", "label": "提交本轮状态", "sublabel": "turn、候选/证据账本、排名", "tag": "原子提交", "yOffset": -92, "width": 164 },
+    { "id": "checkpoint", "lane": "runtime", "col": 4, "type": "database", "label": "写入 checkpoint", "sublabel": "sequence + policy + tool log", "yOffset": 92, "width": 160 },
+    { "id": "route_next", "lane": "next_hop", "col": 4, "type": "security", "label": "判断下一跳", "sublabel": "剩余题、停止条件、gate、错误预算", "tag": "业务分叉", "width": 164 },
+    { "id": "continue_question", "lane": "next_hop", "col": 4, "type": "frontend", "label": "继续下一题", "sublabel": "保存 next_question，等待回答", "yOffset": -130, "width": 168 },
+    { "id": "finalize", "lane": "next_hop", "col": 4, "type": "backend", "label": "进入最终化", "sublabel": "24Q 完成或 gate 通过", "yOffset": 86, "width": 174 },
+    { "id": "uncertain", "lane": "next_hop", "col": 4, "type": "security", "label": "不确定结束", "sublabel": "冲突/信息不足，保留 uncertain", "yOffset": 190, "width": 182 }
+  ],
+  "edges": [
+    { "id": "e-input-state", "from": "turn_input", "to": "load_state", "label": "加载 / 恢复", "variant": "emphasis", "role": "main" },
+    { "id": "e-state-select", "from": "load_state", "to": "select_question", "label": "phase + 剩余题目", "variant": "emphasis", "role": "main" },
+    { "id": "e-select-ask", "from": "select_question", "to": "ask_question", "label": "question_id", "variant": "emphasis", "role": "main" },
+    { "id": "e-ask-answer", "from": "ask_question", "to": "receive_answer", "label": "等待回答", "variant": "emphasis", "role": "main" },
+    { "id": "e-answer-agent", "from": "receive_answer", "to": "agent_decision", "label": "当前题 + 当前回答", "variant": "emphasis", "role": "main" },
+    { "id": "e-agent-runtime", "from": "agent_decision", "to": "runtime_derive", "label": "结构化观察，不直接写分数", "variant": "emphasis", "role": "main" },
+    { "id": "e-runtime-commit", "from": "runtime_derive", "to": "commit_turn", "label": "原子更新本轮", "variant": "emphasis", "role": "main" },
+    { "id": "e-commit-checkpoint", "from": "commit_turn", "to": "checkpoint", "label": "持久化 sequence", "variant": "dashed", "role": "main" },
+    { "id": "e-commit-route", "from": "commit_turn", "to": "route_next", "label": "读取最新账本与策略状态", "variant": "emphasis", "role": "main" },
+    { "id": "e-route-continue", "from": "route_next", "to": "continue_question", "label": "还有未使用题目且未停止", "variant": "default", "role": "branch" },
+    { "id": "e-route-finalize", "from": "route_next", "to": "finalize", "label": "24Q 完成，或阈值模式通过", "variant": "emphasis", "role": "branch" },
+    { "id": "e-route-uncertain", "from": "route_next", "to": "uncertain", "label": "复核未通过 / 信息不足", "variant": "security", "role": "error" },
+    { "id": "e-bank-select", "from": "question_bank", "to": "select_question", "label": "只取 unused frozen 24Q", "variant": "dashed" },
+    { "id": "e-metadata-agent", "from": "question_metadata", "to": "agent_decision", "label": "题目诱发什么材料", "variant": "dashed" },
+    { "id": "e-schema-agent", "from": "observation_schema", "to": "agent_decision", "label": "允许的 observation 字段", "variant": "dashed" },
+    { "id": "e-theory-agent", "from": "inference_rules", "to": "agent_decision", "label": "只作解释边界与路由提示", "variant": "dashed" },
+    { "id": "e-route-repair", "from": "route_next", "to": "repair_decision", "label": "判定被拒绝，进入修复预算", "variant": "security", "role": "error" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "本轮真正的 Agent 决策", "items": ["首次只选择一个未使用问题；后续问题由上一轮提交的 next_question 保留并进入 awaiting_answers。", "回答分析必须绑定当前 question_id / answer_id；短回答、未诱发和低信息都不是元素或类型的反证。", "Agent 提交的是观察、候选范围、替代解释和下一题意图；候选更新与 score_delta 由 runtime 依据证据范围计算。"] },
+    { "dot": "violet", "title": "文档参与方式", "items": ["core_24q.v1.json 是唯一题目来源，不允许运行时生成新诊断题。", "观察协议和题目元数据决定可记录什么、题目实际诱发什么；information-inference-policy 禁止从单条 indicator 直接跳到类型。", "Model A 与 Quadra 都是后置结构/一致性参考层；Quadra 不能替代元素分析，也不能直接改写 16 型分数。"] },
+    { "dot": "emerald", "title": "每轮落盘的状态", "items": ["current_turn：turn_id、question_id、answer_id、turn status、decision_attempts 和下一题关系。", "turn_history：已完成轮次；candidate_ledger / evidence_ledger / candidate_ranking / open_discriminations：可解释判断账本。", "checkpoint：单调 sequence、policy/config/tool schema digest、tool_call_log 与安全的提交 ID；回答原文不进入安全投影。"] },
+    { "dot": "rose", "title": "下一跳分叉", "items": ["继续：仍有未使用题目且没有 latched stop，保存 next_question 并等待下一回答。", "修复：submit_turn_decision 被 schema/policy 拒绝时，在持久化的 repair 预算内重新提交。", "最终化或不确定：题库完成且复核通过才正式最终化；冲突、信息不足或 Quadra gate 未通过时保留 uncertain。"] }
+  ]
+}

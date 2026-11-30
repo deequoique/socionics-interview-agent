@@ -1,0 +1,5 @@
+{"file": ".trellis/spec/backend/index.md", "reason": "backend spec index"}
+{"file": ".trellis/spec/backend/conversation-first-interview.md", "reason": "input guardrail and routing contracts"}
+{"file": ".trellis/spec/backend/review-panel.md", "reason": "Gemini slot and chat client reuse"}
+{"file": ".trellis/spec/backend/web-service.md", "reason": "factory and config conventions"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "thinking panel block"}

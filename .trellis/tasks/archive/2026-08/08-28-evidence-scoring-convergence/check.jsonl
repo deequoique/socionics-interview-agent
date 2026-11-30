@@ -1,0 +1,4 @@
+{"file":".trellis/spec/backend/assessment-policy-runtime.md","reason":"Verify policy ownership, batch gates, checkpoint identity, transaction rollback, safe errors, and BaseFullReplay isolation."}
+{"file":".trellis/spec/guides/cross-layer-thinking-guide.md","reason":"Review data survival and validation ownership across schema, policy, executor, loop, checkpoint, CLI, and persisted logs."}
+{"file":".trellis/tasks/archive/2026-08/08-28-assessment-policy-full-replay/prd.md","reason":"Ensure the completed no-scoring FullReplay acceptance criteria remain true after scoring policies are added."}
+{"file":".trellis/tasks/08-27-socionics-agent-project-draft/task-map.md","reason":"Check that full-replay counterfactual stop and interactive threshold-stop semantics match the approved parent task decision."}

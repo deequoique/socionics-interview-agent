@@ -1,0 +1,5 @@
+{"file": ".trellis/spec/backend/index.md", "reason": "backend spec index"}
+{"file": ".trellis/spec/backend/review-panel.md", "reason": "review panel slots, client, moderator, verdict, runner seams"}
+{"file": ".trellis/spec/backend/theory-knowledge-mcp.md", "reason": "theory corpus, tools and mcp 2.x API"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "code standards"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "static frontend component conventions"}

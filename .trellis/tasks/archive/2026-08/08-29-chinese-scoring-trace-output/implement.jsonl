@@ -1,0 +1,2 @@
+{"file":".trellis/spec/backend/assessment-policy-runtime.md","reason":"Preserve the scoring trace, stable-ID, privacy, paired-artifact, and machine-contract guarantees while localizing the human projection."}
+{"file":".trellis/tasks/archive/2026-08/08-28-evidence-scoring-convergence/design.md","reason":"Defines JSON as the audit source and Markdown as the deterministic human-readable projection."}

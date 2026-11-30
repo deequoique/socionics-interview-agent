@@ -1,0 +1,4 @@
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "Backend quality checks for implementation review"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "Cross-layer boundary and data-flow review guidance"}
+{"file": ".trellis/spec/backend/assessment-policy-runtime.md", "reason": "Do not weaken checkpoint privacy or frozen questionnaire compatibility"}
+{"file": ".trellis/tasks/09-10-three-layer-fact-gated-inference/research/runtime-integration-audit.md", "reason": "Explicit provenance, migration and truthful evaluation review gates"}

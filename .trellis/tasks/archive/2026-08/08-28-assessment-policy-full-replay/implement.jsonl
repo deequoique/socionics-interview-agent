@@ -1,0 +1,4 @@
+{"file": ".trellis/tasks/08-28-agent-runtime-stabilization/prd.md", "reason": "Defines the parent runtime boundary and explicitly delegates scoring semantics out of ToolLoop and ToolExecutor."}
+{"file": ".trellis/tasks/08-28-agent-runtime-stabilization/design.md", "reason": "Provides the RuntimePolicy seam, checkpoint identity rules, transaction boundaries, and privacy model this child must concretize."}
+{"file": ".trellis/tasks/08-27-socionics-agent-project-draft/research/current-implementation-status.md", "reason": "Records the interrupted scoring WIP, known policy defects, and the no-real-replay boundary."}
+{"file": ".trellis/spec/backend/error-handling.md", "reason": "Policy rejections and runtime failures need stable safe error codes."}

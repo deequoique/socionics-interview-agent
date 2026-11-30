@@ -1,0 +1,4 @@
+{"file":".trellis/tasks/08-27-socionics-agent-project-draft/research/full-16-type-dataset-inventory.md","reason":"Defines the 16-type source inventory, format mix, core_24q boundary, and preprocessing gates."}
+{"file":".trellis/tasks/08-27-socionics-agent-project-draft/research/human-typing-protocol.md","reason":"Defines the dynamic candidate-elimination behavior the Agent flow must preserve."}
+{"file":".trellis/tasks/08-27-socionics-agent-project-draft/research/pilot-benchmark-suitability.md","reason":"Defines respondent-level splitting, scarce-class freezing, metrics, and Pilot limitations."}
+{"file":".trellis/tasks/08-27-socionics-agent-project-draft/research/knowledge-base-data-model.md","reason":"Defines the no-RAG baseline and separation of theory, playbook, cases, and evaluation vault."}

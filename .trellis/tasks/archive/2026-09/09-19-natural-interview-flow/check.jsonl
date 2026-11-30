@@ -1,0 +1,2 @@
+{"file": ".trellis/spec/backend/conversation-first-interview.md", "reason": "Verify retained invariants: ledger never written by routing/expression, extraction uses user turns only, crisis pause unchanged, explicit verify API preserved."}
+{"file": ".trellis/tasks/09-19-natural-interview-flow/prd.md", "reason": "Acceptance criteria AC1–AC8 and retired-phrase list to check against."}

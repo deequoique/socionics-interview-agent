@@ -1,0 +1,4 @@
+{"file": ".trellis/tasks/09-26-product-v0-1/prd.md", "reason": "Requirement S8 and decision D6 (thinking panel visibility)."}
+{"file": ".trellis/tasks/09-26-interview-runs-api/design.md", "reason": "RunHandle, worker submission and persistence points the trace hooks into."}
+{"file": ".trellis/spec/backend/conversation-first-interview.md", "reason": "Runtime rules; diagnostics are content-free and never change behaviour."}
+{"file": ".trellis/spec/backend/element-evidence-pipeline.md", "reason": "Judge/observation runner contracts and the shadow-posterior guarantee that must survive."}

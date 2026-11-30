@@ -1,0 +1,4 @@
+{"file": ".trellis/spec/backend/index.md", "reason": "backend spec index"}
+{"file": ".trellis/spec/backend/web-service.md", "reason": "run/turn API, finish endpoint, turn de-duplication"}
+{"file": ".trellis/spec/backend/conversation-first-interview.md", "reason": "expression validation, support pause, guardrail replies"}
+{"file": ".trellis/spec/frontend/index.md", "reason": "frontend conventions and strings"}

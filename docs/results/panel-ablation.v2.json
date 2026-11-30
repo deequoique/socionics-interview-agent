@@ -1,0 +1,269 @@
+{
+  "abstention": {
+    "panel_by_vendor": {
+      "deepseek": {
+        "normalized_tags": {
+          "quotes_trimmed": 8,
+          "reasons_trimmed": 38
+        },
+        "retries": 0,
+        "turns": 100,
+        "turns_normalized": 45
+      },
+      "glm": {
+        "normalized_tags": {
+          "quotes_trimmed": 10,
+          "reasons_trimmed": 4,
+          "rebuttal_unknown_ref_dropped": 2
+        },
+        "retries": 10,
+        "turns": 94,
+        "turns_normalized": 16
+      },
+      "qwen": {
+        "normalized_tags": {
+          "change_unknown_ref_nulled": 2,
+          "quotes_trimmed": 15,
+          "reasons_trimmed": 4
+        },
+        "retries": 0,
+        "turns": 98,
+        "turns_normalized": 21
+      }
+    },
+    "panel_by_vendor_and_round": {
+      "deepseek": {
+        "0": {
+          "abstained": 0,
+          "rate": 0.0,
+          "turns": 40
+        },
+        "1": {
+          "abstained": 0,
+          "rate": 0.0,
+          "turns": 38
+        },
+        "2": {
+          "abstained": 0,
+          "rate": 0.0,
+          "turns": 22
+        }
+      },
+      "glm": {
+        "0": {
+          "abstained": 4,
+          "rate": 0.1,
+          "turns": 40
+        },
+        "1": {
+          "abstained": 2,
+          "rate": 0.0571,
+          "turns": 35
+        },
+        "2": {
+          "abstained": 3,
+          "rate": 0.1579,
+          "turns": 19
+        }
+      },
+      "qwen": {
+        "0": {
+          "abstained": 2,
+          "rate": 0.05,
+          "turns": 40
+        },
+        "1": {
+          "abstained": 2,
+          "rate": 0.0556,
+          "turns": 36
+        },
+        "2": {
+          "abstained": 0,
+          "rate": 0.0,
+          "turns": 22
+        }
+      }
+    },
+    "vote_invalid_sample_rate": 0.015
+  },
+  "baseline": {
+    "exact": 0.1,
+    "n": 20,
+    "top3": 0.3
+  },
+  "cost": {
+    "g2": {
+      "calls_per_document": 5.0,
+      "mean_latency_ms": 42683
+    },
+    "g4": {
+      "calls_per_document": 7.3,
+      "mean_latency_ms": 62008
+    }
+  },
+  "decision_notes": [
+    "data/calibration/24q_direct was not reused: it used the direct-typer contract on a render_full document, so both prompt and document differ from the report path.",
+    "All groups use the same panel-rendered documents (question text kept, element tags removed, type codes masked).",
+    "G1 and G3 are derived from the same runs as G2 and G4; they add no calls.",
+    "Undecided verdicts never count as agreement in stability or as a hit in reference agreement.",
+    "G1/G2 samples are reused from the v1 run (same documents, model and prompt); the panel arms (G3/G4) were re-run after the discussion-robustness fix (transient-error retries, lenient auxiliary-field normalisation, explicit citable reason ids).",
+    "Results are overall only; per-type tables are not reported because several types have one respondent."
+  ],
+  "discussion_dynamics": {
+    "changes": 82,
+    "discussion_rounds_histogram": {
+      "0": 2,
+      "1": 16,
+      "2": 22
+    },
+    "documents": 40,
+    "documents_with_change": 37,
+    "fallback": 0,
+    "final_unanimous": 23,
+    "right_to_wrong": 3,
+    "round0_unanimous": 2,
+    "verdict_improved": 3,
+    "verdict_worsened": 0,
+    "wrong_to_right": 13,
+    "wrong_to_wrong": 66
+  },
+  "generated_on": "2026-11-30",
+  "groups": {
+    "g1": {
+      "reference_agreement": {
+        "exact": 0.125,
+        "n_predictions": 40,
+        "per_run": [
+          {
+            "exact": 0.1,
+            "n": 20,
+            "top3": 0.45
+          },
+          {
+            "exact": 0.15,
+            "n": 20,
+            "top3": 0.4
+          }
+        ],
+        "top3": 0.425
+      },
+      "stability": {
+        "document_pairs": 20,
+        "kind_agreement": 1.0,
+        "verdict_agreement": 0.5
+      },
+      "verdict_kinds": {
+        "judged": 40
+      }
+    },
+    "g2": {
+      "reference_agreement": {
+        "exact": 0.125,
+        "n_predictions": 40,
+        "per_run": [
+          {
+            "exact": 0.05,
+            "n": 20,
+            "top3": 0.5
+          },
+          {
+            "exact": 0.2,
+            "n": 20,
+            "top3": 0.4
+          }
+        ],
+        "top3": 0.45
+      },
+      "stability": {
+        "document_pairs": 20,
+        "kind_agreement": 0.5,
+        "verdict_agreement": 0.45
+      },
+      "verdict_kinds": {
+        "judged": 20,
+        "leaning": 11,
+        "undecided": 9
+      }
+    },
+    "g3": {
+      "reference_agreement": {
+        "exact": 0.175,
+        "n_predictions": 40,
+        "per_run": [
+          {
+            "exact": 0.2,
+            "n": 20,
+            "top3": 0.4
+          },
+          {
+            "exact": 0.15,
+            "n": 20,
+            "top3": 0.35
+          }
+        ],
+        "top3": 0.375
+      },
+      "stability": {
+        "document_pairs": 20,
+        "kind_agreement": 0.45,
+        "verdict_agreement": 0.3
+      },
+      "verdict_kinds": {
+        "judged": 15,
+        "leaning": 25
+      }
+    },
+    "g4": {
+      "reference_agreement": {
+        "exact": 0.25,
+        "n_predictions": 40,
+        "per_run": [
+          {
+            "exact": 0.3,
+            "n": 20,
+            "top3": 0.5
+          },
+          {
+            "exact": 0.2,
+            "n": 20,
+            "top3": 0.4
+          }
+        ],
+        "top3": 0.45
+      },
+      "stability": {
+        "document_pairs": 20,
+        "kind_agreement": 0.9,
+        "verdict_agreement": 0.45
+      },
+      "verdict_kinds": {
+        "judged": 38,
+        "leaning": 2
+      }
+    }
+  },
+  "schema_version": "panel-ablation.v2",
+  "setup": {
+    "documents": 20,
+    "group_descriptions": {
+      "g1": "single model, sample 0 of the five-sample vote",
+      "g2": "single model, five samples with a vote",
+      "g3": "panel round 0 only, majority vote",
+      "g4": "full panel with discussion"
+    },
+    "models": {
+      "panel": [
+        "deepseek:deepseek-ai/DeepSeek-V4.1-Flash",
+        "glm:zai-org/GLM-4.5-Air",
+        "qwen:Qwen/Qwen3.6-35B-A3B"
+      ],
+      "single_model": [
+        "deepseek-ai/DeepSeek-V4.1-Flash"
+      ]
+    },
+    "runs": 2,
+    "subset": "frozen",
+    "vote_min_share": 0.6,
+    "vote_samples": 5
+  }
+}

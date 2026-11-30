@@ -1,0 +1,7 @@
+{"file": ".trellis/spec/frontend/index.md", "reason": "frontend spec index"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "component conventions for pages/components"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "frontend quality, accessibility, tests"}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "thinking store, transcript polling state"}
+{"file": ".trellis/spec/backend/web-service.md", "reason": "transcript/trace/report API shapes, runtime_status, finish de-dup"}
+{"file": ".trellis/spec/backend/review-panel.md", "reason": "panel summary fields on the report card"}
+{"file": ".trellis/spec/backend/conversation-first-interview.md", "reason": "no type labels during the interview; guardrail and support pause"}

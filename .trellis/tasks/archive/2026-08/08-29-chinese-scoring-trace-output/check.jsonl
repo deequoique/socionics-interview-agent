@@ -1,0 +1,2 @@
+{"file":".trellis/spec/backend/assessment-policy-runtime.md","reason":"Verify localization does not change scoring semantics, checkpoint identity, stable IDs, privacy, or artifact rollback."}
+{"file":".trellis/tasks/archive/2026-08/08-28-evidence-scoring-convergence/prd.md","reason":"Recheck the completed scoring/logging acceptance boundaries after changing presentation language."}

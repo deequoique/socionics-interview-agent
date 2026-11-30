@@ -1,0 +1,285 @@
+{
+  "items": [
+    {
+      "element": "Te",
+      "index": 0,
+      "item_id": "augusta_te_a",
+      "original_text_en": "What would you consider to be productive work? How would you measure this? What are some factors that may affect someone or something’s efficiency? Provide some examples.",
+      "section_letter": "A"
+    },
+    {
+      "element": "Te",
+      "index": 1,
+      "item_id": "augusta_te_b",
+      "original_text_en": "Think of a time where you needed to complete a difficult task. How did you approach managing the workflow? Why? How can you tell apart logical and illogical workflows or methods of action?",
+      "section_letter": "B"
+    },
+    {
+      "element": "Te",
+      "index": 2,
+      "item_id": "augusta_te_c",
+      "original_text_en": "How can someone make a set of rules or instructions easy to follow? When people aren’t properly following directions or procedures, how do you correct them? When should you?",
+      "section_letter": "C"
+    },
+    {
+      "element": "Te",
+      "index": 3,
+      "item_id": "augusta_te_d",
+      "original_text_en": "What would you consider a normal level of activity? Is it always necessary to maintain this? Why or why not? How can you tell if someone is overexerting or underexerting themselves?",
+      "section_letter": "D"
+    },
+    {
+      "element": "Te",
+      "index": 4,
+      "item_id": "augusta_te_e",
+      "original_text_en": "Think of an activity you’re interested in which requires certain physical or mechanical skills. How would you differentiate a good and bad technique? What makes these techniques effective or ineffective? How aware of you of your own performance?",
+      "section_letter": "E"
+    },
+    {
+      "element": "Fe",
+      "index": 5,
+      "item_id": "augusta_fe_a",
+      "original_text_en": "To what extent does someone’s emotional state affect a person’s being? How does your emotional state affect your everyday life? When does your true emotional state differ from what you express?",
+      "section_letter": "A"
+    },
+    {
+      "element": "Fe",
+      "index": 6,
+      "item_id": "augusta_fe_b",
+      "original_text_en": "How important is it for someone to be inspired and excited about what they’re doing? Why? How can people actively inspire others?",
+      "section_letter": "B"
+    },
+    {
+      "element": "Fe",
+      "index": 7,
+      "item_id": "augusta_fe_c",
+      "original_text_en": "What role do negative emotions, including anger, play in people’s lives? What causes them? Are they intrinsically valuable? Why or why not? What can be learned from negative emotions?",
+      "section_letter": "C"
+    },
+    {
+      "element": "Fe",
+      "index": 8,
+      "item_id": "augusta_fe_d",
+      "original_text_en": "In your view, what does it mean to be calm? How can someone reduce the amount of emotionality happening in others around them? When would it be appropriate to adjust this?",
+      "section_letter": "D"
+    },
+    {
+      "element": "Fe",
+      "index": 9,
+      "item_id": "augusta_fe_e",
+      "original_text_en": "How can you tell how someone is feeling? Describe some signs to look for. What are some giveaways that someone’s internal state is different from what they’re expressing on the outside?",
+      "section_letter": "E"
+    },
+    {
+      "element": "Se",
+      "index": 10,
+      "item_id": "augusta_se_a",
+      "original_text_en": "To what extent does an individual’s appearance and external presentation affect them? How aware are you of the way you come off? Should people always consider how they look? Why or why not?",
+      "section_letter": "A"
+    },
+    {
+      "element": "Se",
+      "index": 11,
+      "item_id": "augusta_se_b",
+      "original_text_en": "Describe your view on money. What can it do for someone, and how does access to it affect people? What are your thoughts on riskier approaches to attaining it, such as risky investments or criminal activity?",
+      "section_letter": "B"
+    },
+    {
+      "element": "Se",
+      "index": 12,
+      "item_id": "augusta_se_c",
+      "original_text_en": "What would you consider your short and long term material goals? How do they compare to the goals of others? How can you tell if someone is striving for the right goals?",
+      "section_letter": "C"
+    },
+    {
+      "element": "Se",
+      "index": 13,
+      "item_id": "augusta_se_d",
+      "original_text_en": "What makes a person or organization look “put-together”? Are these people and groups more able to exert their will over others? Why or why not? What makes a person good at organizing and directing the will of themselves and others?",
+      "section_letter": "D"
+    },
+    {
+      "element": "Se",
+      "index": 14,
+      "item_id": "augusta_se_e",
+      "original_text_en": "One famous English adage is that “If there is a will, there is a way.” Do you agree? Why or why not? To what extent an individual’s will affect their ability to accomplish their goals?",
+      "section_letter": "E"
+    },
+    {
+      "element": "Ne",
+      "index": 15,
+      "item_id": "augusta_ne_a",
+      "original_text_en": "What would you consider to be the essence – or meaning – of existence? Should life’s meaning be personal or collectively shared by humanity? Why?",
+      "section_letter": "A"
+    },
+    {
+      "element": "Ne",
+      "index": 16,
+      "item_id": "augusta_ne_b",
+      "original_text_en": "What makes someone have potential? What makes an individual more capable at something than others? When is it important to consider these capabilities? Can a person be truly hopeless? Why or why not?",
+      "section_letter": "B"
+    },
+    {
+      "element": "Ne",
+      "index": 17,
+      "item_id": "augusta_ne_c",
+      "original_text_en": "What must an individual understand to physically and spiritually develop themselves? Is it more important to recognize the flaws or the strengths that people are given? Why?",
+      "section_letter": "C"
+    },
+    {
+      "element": "Ne",
+      "index": 18,
+      "item_id": "augusta_ne_d",
+      "original_text_en": "How would you determine how good an idea is? Do these ideas need to be realistic to be worthwhile? How would you differentiate a promising opportunity from a dead end?",
+      "section_letter": "D"
+    },
+    {
+      "element": "Ne",
+      "index": 19,
+      "item_id": "augusta_ne_e",
+      "original_text_en": "What does it mean for someone to understand the “essence” of something? When should someone prioritize understanding the core characteristics of a phenomenon? Think of a topic or field of interest you are knowledgeable in. What do you think lies at the essence of it? What does this suggest about the way people should approach it?",
+      "section_letter": "E"
+    },
+    {
+      "element": "Ti",
+      "index": 20,
+      "item_id": "augusta_ti_a",
+      "original_text_en": "What would you understand as an individual’s basic needs? Are these the same for everyone? To what extent do people rely on others to get their needs met? At what points does this become overreliance or underreliance?",
+      "section_letter": "A"
+    },
+    {
+      "element": "Ti",
+      "index": 21,
+      "item_id": "augusta_ti_b",
+      "original_text_en": "How do people gain leverage, power, and respect from others? Is it sometimes necessary to use threats, fear, and punishment to accomplish this? Why or why not?",
+      "section_letter": "B"
+    },
+    {
+      "element": "Ti",
+      "index": 22,
+      "item_id": "augusta_ti_c",
+      "original_text_en": "One commonly used idiom is that “Everything has its place.” What does this mean to you? How do things being “in their place” contribute to orderliness? Do you agree with the idiom? Why or why not?",
+      "section_letter": "C"
+    },
+    {
+      "element": "Ti",
+      "index": 23,
+      "item_id": "augusta_ti_d",
+      "original_text_en": "What makes hierarchies work? When are they appropriate to use, and what do they provide to people? Should they always strive for equality and justice? Why or why not?",
+      "section_letter": "D"
+    },
+    {
+      "element": "Ti",
+      "index": 24,
+      "item_id": "augusta_ti_e",
+      "original_text_en": "What does it mean for something to be logical? Is this the norm? Provide an example of something logical and illogical, and compare what makes the first logical and the second not.",
+      "section_letter": "E"
+    },
+    {
+      "element": "Fi",
+      "index": 25,
+      "item_id": "augusta_fi_a",
+      "original_text_en": "What does it mean to be emotionally close to or distant from someone? In what ways can you adjust your “emotional distance” to someone else? For what reasons would you decide to do this?",
+      "section_letter": "A"
+    },
+    {
+      "element": "Fi",
+      "index": 26,
+      "item_id": "augusta_fi_b",
+      "original_text_en": "Share some thoughts on how you view love and desire. What makes a person desirable? Is this the norm? Are some people more deserving of these than others? Why or why not?",
+      "section_letter": "B"
+    },
+    {
+      "element": "Fi",
+      "index": 27,
+      "item_id": "augusta_fi_c",
+      "original_text_en": "Describe what morality means to you. What does it mean for something or someone to be good or bad? What does it take for something bad to become good? Are some things truly irredeemable? Why or why not?",
+      "section_letter": "C"
+    },
+    {
+      "element": "Fi",
+      "index": 28,
+      "item_id": "augusta_fi_d",
+      "original_text_en": "How are people shaped by their relationships with their friends and family? How do these differ from romantic ones? Are non-romantic relationships more important than romantic ones? Why or why not?",
+      "section_letter": "D"
+    },
+    {
+      "element": "Fi",
+      "index": 29,
+      "item_id": "augusta_fi_e",
+      "original_text_en": "What can establishing new relationships with people do for someone? Is making new contacts with others as important as deepening the ones people already have? Why or why not?",
+      "section_letter": "E"
+    },
+    {
+      "element": "Si",
+      "index": 30,
+      "item_id": "augusta_si_a",
+      "original_text_en": "One of the key themes in the bestselling book Atomic Habits is that what people have in their surrounding environment is the greatest subconscious driver of how they live their life. Do you agree? Why or why not? How can changing the environment around someone impact the way they live their life?",
+      "section_letter": "A"
+    },
+    {
+      "element": "Si",
+      "index": 31,
+      "item_id": "augusta_si_b",
+      "original_text_en": "How should people approach managing their health and well-being? How does this compare to the way you approach your own? When should people be taking their health and well-being into account? Why?",
+      "section_letter": "B"
+    },
+    {
+      "element": "Si",
+      "index": 32,
+      "item_id": "augusta_si_c",
+      "original_text_en": "Think about the way sensations, both good and bad, shape the way people live and experience their lives. How important are experiencing good sensations in one’s life? Is there a limit to how much one should chase these? What role do negative sensations play in our lives?",
+      "section_letter": "C"
+    },
+    {
+      "element": "Si",
+      "index": 33,
+      "item_id": "augusta_si_d",
+      "original_text_en": "Choose one of the following: art, clothing, photography, graphic design. What makes something well-designed in that area? How do the individual components work together to generate the experience?",
+      "section_letter": "D"
+    },
+    {
+      "element": "Si",
+      "index": 34,
+      "item_id": "augusta_si_e",
+      "original_text_en": "Describe what your living & working environments are like. How do they affect you? Would other people be similarly affected in the same environment? Why or why not? What changes could you make to improve it? How would these be beneficial?",
+      "section_letter": "E"
+    },
+    {
+      "element": "Ni",
+      "index": 35,
+      "item_id": "augusta_ni_a",
+      "original_text_en": "How do people’s relationship to the past, present, and future influence the way they currently live their lives? To what extent does this affect them? How does this influence your own life?",
+      "section_letter": "A"
+    },
+    {
+      "element": "Ni",
+      "index": 36,
+      "item_id": "augusta_ni_b",
+      "original_text_en": "What does it mean for a person to be at a certain “phase” of their life? What puts people into the phases they’re currently in? How does this affect the way people navigate their lives?",
+      "section_letter": "B"
+    },
+    {
+      "element": "Ni",
+      "index": 37,
+      "item_id": "augusta_ni_c",
+      "original_text_en": "How do you anticipate events unfolding? How can you observe them unfolding in your environment? How do you adjust yourself towards the way things are developing? Provide some examples.",
+      "section_letter": "C"
+    },
+    {
+      "element": "Ni",
+      "index": 38,
+      "item_id": "augusta_ni_d",
+      "original_text_en": "Think about the way you experience the pace and rhythm of your life. What dictates the speed in which time flies? Why do you think people experience time passing at different rates?",
+      "section_letter": "D"
+    },
+    {
+      "element": "Ni",
+      "index": 39,
+      "item_id": "augusta_ni_e",
+      "original_text_en": "Consider each of the following feelings people have about time: hurriedness, anxiety, optimism/pessimism. What causes people to experience these feelings? What role do they play in our lives? To what extent are these feelings beneficial?",
+      "section_letter": "E"
+    }
+  ],
+  "source_url": "https://augustaproject.wordpress.com/questionnaire/"
+}

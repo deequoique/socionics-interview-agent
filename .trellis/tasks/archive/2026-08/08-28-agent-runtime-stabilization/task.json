@@ -1,0 +1,29 @@
+{
+  "id": "agent-runtime-stabilization",
+  "name": "agent-runtime-stabilization",
+  "title": "Runtime 分层收敛与 Quadra 复核机制",
+  "description": "在现有可运行的 loop/state/tools runtime 上增加分层收敛：16 型候选初步收敛后，以语言风格独立复核 Alpha/Beta/Gamma/Delta；若置信度不足或与候选矛盾，则进入诊断追问，只有复核通过后才最终停止。",
+  "status": "completed",
+  "dev_type": null,
+  "scope": "runtime-mechanisms",
+  "package": null,
+  "priority": "P2",
+  "creator": "deequoique",
+  "assignee": "deequoique",
+  "createdAt": "2026-08-28",
+  "completedAt": "2026-08-29",
+  "branch": null,
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [
+    "08-28-assessment-policy-full-replay",
+    "08-29-single-turn-assessment-loop"
+  ],
+  "parent": "08-27-socionics-agent-project-draft",
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {}
+}

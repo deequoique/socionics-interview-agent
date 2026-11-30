@@ -1,0 +1,2 @@
+{"file": ".trellis/tasks/09-19-element-evidence-typing/prd.md", "reason": "Cross-child requirements X1–X5 and acceptance PA1–PA5."}
+{"file": ".trellis/spec/backend/conversation-first-interview.md", "reason": "Invariants that must survive: fact ledger untouched by routing/expression, no labels in user text, crisis pause."}

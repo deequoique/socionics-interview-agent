@@ -1,0 +1,865 @@
+[
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [
+      "NR"
+    ],
+    "dimension_note": null,
+    "element": "Se",
+    "expected_observations": {
+      "markers": [
+        "空间边界",
+        "侵占识别",
+        "双方视角"
+      ]
+    },
+    "item_id": "probe_core_24q_q01",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你觉得可以侵占他人的空间吗？你能意识到侵占行为吗，不论是你对别人还是别人对你。",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q01",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Se",
+    "expected_observations": {
+      "markers": [
+        "获取目标",
+        "冲突",
+        "竞争",
+        "行动方式"
+      ]
+    },
+    "item_id": "probe_core_24q_q02",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你如何得到想要的东西？如果必须努力才能得到想要的东西，为此爆发冲突和竞争呢？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q02",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Se",
+    "expected_observations": {
+      "markers": [
+        "反对意见",
+        "利益维护",
+        "对抗方式"
+      ]
+    },
+    "item_id": "probe_core_24q_q03",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你怎么应对反对意见？你用什么方法维护自己的利益？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q03",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [
+      "EX"
+    ],
+    "dimension_note": null,
+    "element": "Si",
+    "expected_observations": {
+      "markers": [
+        "身体感官",
+        "身体偏好",
+        "感官体验"
+      ]
+    },
+    "item_id": "probe_core_24q_q04",
+    "prompt_style": "situational_open",
+    "prompt_zh": "你如何满足自己的身体感官？举个例子？你被什么样的感官体验所吸引？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q04",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Si",
+    "expected_observations": {
+      "markers": [
+        "舒适定义",
+        "身体状态",
+        "放松方式"
+      ]
+    },
+    "item_id": "probe_core_24q_q05",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "舒适对你来说意味着什么？你如何使自己舒适？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q05",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Si",
+    "expected_observations": {
+      "markers": [
+        "空间设计",
+        "功能安排",
+        "委托与控制",
+        "维护成本"
+      ]
+    },
+    "item_id": "probe_core_24q_q06_a",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你会怎么设计一个房间、房子或办公室？你想亲自设计，还是委托别人设计？为什么？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q06",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Se",
+    "expected_observations": {
+      "markers": [
+        "空间设计",
+        "功能安排",
+        "委托与控制",
+        "维护成本"
+      ]
+    },
+    "item_id": "probe_core_24q_q06_b",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你会怎么设计一个房间、房子或办公室？你想亲自设计，还是委托别人设计？为什么？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q06",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Fe",
+    "expected_observations": {
+      "markers": [
+        "情绪表达",
+        "他人影响",
+        "表达方式"
+      ]
+    },
+    "item_id": "probe_core_24q_q07",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你如何表达自己的情绪？你知道你的表达方式对他人有什么正面或负面的影响吗？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q07",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [
+      "EX"
+    ],
+    "dimension_note": null,
+    "element": "Fe",
+    "expected_observations": {
+      "markers": [
+        "察觉他人感受",
+        "改善心情",
+        "情绪信号"
+      ]
+    },
+    "item_id": "probe_core_24q_q08",
+    "prompt_style": "situational_open",
+    "prompt_zh": "你在什么情况下会察觉别人的感受？举例说明，哪些时候你会想改善他人的心情？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q08",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Fe",
+    "expected_observations": {
+      "markers": [
+        "公开情绪",
+        "场合适当性",
+        "群体氛围"
+      ]
+    },
+    "item_id": "probe_core_24q_q09",
+    "prompt_style": "situational_open",
+    "prompt_zh": "公开表达情绪是可以接受的吗？举例说明不合适的情绪表达是怎样的。",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q09",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [
+      "NR"
+    ],
+    "dimension_note": null,
+    "element": "Fi",
+    "expected_observations": {
+      "markers": [
+        "道德定义",
+        "个人标准",
+        "标准来源",
+        "分享道德观"
+      ]
+    },
+    "item_id": "probe_core_24q_q10",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你怎么判断你是一个有道德的人？你的道德准则从何而来？你认为应该向别人分享你的道德观吗？为什么？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q10",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Fi",
+    "expected_observations": {
+      "markers": [
+        "喜欢与反感",
+        "关系评价",
+        "关系后果"
+      ]
+    },
+    "item_id": "probe_core_24q_q11",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你如何确定你喜欢或反感某人的程度？这对你的人际关系有什么影响？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q11",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Fi",
+    "expected_observations": {
+      "markers": [
+        "建立亲近",
+        "亲密标准",
+        "关系反馈"
+      ]
+    },
+    "item_id": "probe_core_24q_q12",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你如何让疏远的关系变得亲近？有哪些特征可以鉴定亲密关系？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q12",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Ne",
+    "expected_observations": {
+      "markers": [
+        "潜力",
+        "可能成功",
+        "品质与资源",
+        "机会因素"
+      ]
+    },
+    "item_id": "probe_core_24q_q13",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你如何判断某人有可能成功？有什么品质才能造就成功，为什么？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q13",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Ne",
+    "expected_observations": {
+      "markers": [
+        "联想",
+        "思维过程",
+        "比较他人联想"
+      ]
+    },
+    "item_id": "probe_core_24q_q14_a",
+    "prompt_style": "task",
+    "prompt_zh": "描述一下你在将下列想法联系起来时的思维过程：游泳、鸡、科学。你认为其他人产生的联系方式会和你相同还是不同？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q14",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Ti",
+    "expected_observations": {
+      "markers": [
+        "联想",
+        "思维过程",
+        "比较他人联想"
+      ]
+    },
+    "item_id": "probe_core_24q_q14_b",
+    "prompt_style": "task",
+    "prompt_zh": "描述一下你在将下列想法联系起来时的思维过程：游泳、鸡、科学。你认为其他人产生的联系方式会和你相同还是不同？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q14",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Ne",
+    "expected_observations": {
+      "markers": [
+        "新爱好",
+        "机会发现",
+        "机会筛选"
+      ]
+    },
+    "item_id": "probe_core_24q_q15",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你会去哪里发掘新爱好？你怎么发现新的机会，又怎么选出最好的机会？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q15",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [
+      "EX"
+    ],
+    "dimension_note": null,
+    "element": "Ni",
+    "expected_observations": {
+      "markers": [
+        "人的改变",
+        "成长",
+        "事件影响",
+        "发现变化"
+      ]
+    },
+    "item_id": "probe_core_24q_q16",
+    "prompt_style": "situational_open",
+    "prompt_zh": "人会发生很大的改变吗？你曾经发现过其他人的改变吗？是在一个人改变之后发现，还是会突然意识到某件事会改变一个人？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q16",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Ni",
+    "expected_observations": {
+      "markers": [
+        "行动时机",
+        "等待",
+        "环境变化",
+        "准备程度"
+      ]
+    },
+    "item_id": "probe_core_24q_q17",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你如何知道该采取行动了？你对等待时机有什么看法？对环境的变化敏锐吗？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q17",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Ni",
+    "expected_observations": {
+      "markers": [
+        "预测发展",
+        "环境趋势",
+        "模式观察",
+        "发展线索"
+      ]
+    },
+    "item_id": "probe_core_24q_q18",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你如何预测事件发展？你如何观察到环境中体现的发展？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q18",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Ti",
+    "expected_observations": {
+      "markers": [
+        "分类定义",
+        "分类作用",
+        "用途",
+        "分类例子"
+      ]
+    },
+    "item_id": "probe_core_24q_q19",
+    "prompt_style": "situational_open",
+    "prompt_zh": "分类是什么？分类怎么发挥作用？为什么要分类？什么地方需要分类？举例说明。",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q19",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [
+      "NR"
+    ],
+    "dimension_note": null,
+    "element": "Ti",
+    "expected_observations": {
+      "markers": [
+        "等级定义",
+        "系统运作",
+        "遵循必要性",
+        "组织例子"
+      ]
+    },
+    "item_id": "probe_core_24q_q20",
+    "prompt_style": "situational_open",
+    "prompt_zh": "等级制度是什么？举例说明。你认为有必要遵循吗？为什么？介绍一下在你熟悉的系统中，等级制度如何运作。",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q20",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Ti",
+    "expected_observations": {
+      "markers": [
+        "一致性",
+        "矛盾",
+        "前后陈述",
+        "复杂体验"
+      ]
+    },
+    "item_id": "probe_core_24q_q21",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你的想法会自相矛盾吗？你如何判断它们不自相矛盾？你如何发现他人的想法自相矛盾？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q21",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Te",
+    "expected_observations": {
+      "markers": [
+        "工作质量",
+        "商品质量",
+        "结果",
+        "实用性",
+        "性价比"
+      ]
+    },
+    "item_id": "probe_core_24q_q22",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你如何衡量工作的质量？又如何衡量买到的商品质量？你有注意过这些吗？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q22",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [
+      "NR",
+      "ST"
+    ],
+    "dimension_note": null,
+    "element": "Te",
+    "expected_observations": {
+      "markers": [
+        "职业成功标准",
+        "公共评价",
+        "标准例外",
+        "适用边界"
+      ]
+    },
+    "item_id": "probe_core_24q_q23",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "你用什么标准来衡量职业成功？你有注意过吗？你觉得什么时候不应该用这个标准？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q23",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  },
+  {
+    "attitude_contrast": null,
+    "contrast": null,
+    "demands": [],
+    "dimension_note": null,
+    "element": "Te",
+    "expected_observations": {
+      "markers": [
+        "专家判断",
+        "技能验证",
+        "成果",
+        "履历",
+        "领域差异"
+      ]
+    },
+    "item_id": "probe_core_24q_q24",
+    "prompt_style": "reflective_open",
+    "prompt_zh": "设想一下你身边有一个专家。如何判断他是个专家？以及如何考量他的技能？",
+    "review": {
+      "notes": null,
+      "reviewer": null,
+      "status": "imported"
+    },
+    "role": "element_probe",
+    "source": {
+      "adapted": false,
+      "licence": "internal",
+      "origin": "core_24q",
+      "original_id": "q24",
+      "original_lang": "zh",
+      "original_text_en": null
+    },
+    "targets_relations": []
+  }
+]

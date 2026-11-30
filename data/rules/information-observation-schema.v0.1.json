@@ -1,0 +1,47 @@
+{
+  "registry_id": "information-observation-schema",
+  "version": "0.1.0",
+  "status": "draft_for_runtime_review",
+  "purpose": "Define answer-grounded observations that remain separate from type evidence.",
+  "observation_kinds": {
+    "element_content": "回答涉及某个信息元素的主题内容。只用于内容覆盖和选题。",
+    "parameter_indicator": "回答对 EX/NR/ST/TM 等参数提供的局部材料。单条 indicator 不得判型。",
+    "stated_importance": "回答者明确表示某个元素或议题很重要。日常重视不等于 Model A valued。",
+    "structural_tension": "跨题聚合后出现的可解释张力，例如声明重视但长期无法操作化。不是类型结论。"
+  },
+  "statuses": ["clear", "ambiguous", "not_observed", "not_elicited"],
+  "parameter_codes": ["EX", "NR", "ST", "TM"],
+  "required_fields": [
+    "observation_id",
+    "kind",
+    "status",
+    "element",
+    "source_question_id",
+    "source_answer_id",
+    "evidence_span",
+    "alternative_explanations"
+  ],
+  "optional_fields": ["parameter", "importance_level", "notes"],
+  "status_semantics": {
+    "clear": "原文有可直接引用的材料，竞争解释较弱。",
+    "ambiguous": "可能有关，但依赖推断或有明显竞争解释。",
+    "not_observed": "本条回答没有可引用材料；不是负面证据。",
+    "not_elicited": "题目没有明确要求该材料；缺失不可解释，也不表示材料不会出现。"
+  },
+  "prohibited_fields": [
+    "candidate_scope",
+    "candidate_type",
+    "effect",
+    "score_delta",
+    "score_application",
+    "function_position",
+    "model_a_type"
+  ],
+  "constraints": [
+    "Every clear or ambiguous observation must retain a short verbatim evidence span.",
+    "Element content observations never change candidate scores, candidate state, ranking, convergence, or stopping.",
+    "A stated_importance observation is not a valued/unvalued assignment.",
+    "A structural_tension requires cross-question aggregation and must retain alternative explanations.",
+    "TM requires explicit revision after new information; past/current difference, growth, skill acquisition, timing, or a change story alone is insufficient."
+  ]
+}

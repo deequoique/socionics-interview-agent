@@ -1,0 +1,4 @@
+{"file": ".trellis/spec/backend/index.md", "reason": "Backend layer entry point and pre-development/quality checklist for fact and inference boundaries"}
+{"file": ".trellis/spec/backend/assessment-policy-runtime.md", "reason": "Assessment runtime contracts likely affected by confirmed-fact-only inference"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "Module ownership, validation and focused contract tests"}
+{"file": ".trellis/tasks/09-10-three-layer-fact-gated-inference/research/runtime-integration-audit.md", "reason": "Observed runtime entry points and acceptance gates beyond standalone fact types"}

@@ -1,0 +1,3 @@
+{"file": ".trellis/spec/backend/element-evidence-pipeline.md", "reason": "Verify the new contract follows the verbatim-span and privacy conventions."}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "Verify file placement, versioned rule naming and that no respondent text is committed."}
+{"file": ".trellis/tasks/10-06-element-signal-probe/prd.md", "reason": "Verify frozen/excluded partitions are never read and reports carry no respondent text."}

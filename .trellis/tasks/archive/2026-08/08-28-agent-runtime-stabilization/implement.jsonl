@@ -1,0 +1,4 @@
+{"file": ".trellis/tasks/08-27-socionics-agent-project-draft/research/current-implementation-status.md", "reason": "Records the verified runtime baseline, real checkpoint boundary, and interrupted scoring WIP that must be isolated."}
+{"file": ".trellis/tasks/08-27-socionics-agent-project-draft/design.md", "reason": "Provides the parent loop/state/tools architecture and privacy boundaries to preserve while extracting the stable runtime."}
+{"file": ".trellis/spec/backend/error-handling.md", "reason": "Runtime stabilization must turn provider, tool, checkpoint, and compatibility failures into stable safe errors."}
+{"file": ".trellis/spec/backend/logging-guidelines.md", "reason": "Runtime output and checkpoint work must preserve the project's sensitive-answer logging boundary."}

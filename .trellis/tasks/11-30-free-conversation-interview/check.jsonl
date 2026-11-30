@@ -1,0 +1,7 @@
+{"file": ".trellis/spec/backend/index.md", "reason": "backend spec index"}
+{"file": ".trellis/spec/backend/conversation-first-interview.md", "reason": "coordinator, routing, guardrails, expression rules, trace internals, prompt roles"}
+{"file": ".trellis/spec/backend/theory-knowledge-mcp.md", "reason": "knowledge tools and MCP server contract"}
+{"file": ".trellis/spec/backend/review-panel.md", "reason": "panel document, evidence-only quotes, scribe MCP tool loop to reuse"}
+{"file": ".trellis/spec/backend/web-service.md", "reason": "run registry, transcript/trace API, turn commands"}
+{"file": ".trellis/spec/backend/context-document.md", "reason": "panel document rendering"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "notebook lanes and UI conventions (batch C)"}
