@@ -278,6 +278,45 @@ button:disabled {
   padding: 0 4px;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  margin: -1px;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.file-picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.file-picker__button {
+  margin: 0;
+  font-size: inherit;
+  color: var(--soc-text);
+}
+
+.file-picker__name {
+  color: var(--soc-text-muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.visually-hidden:focus-visible + .file-picker__button {
+  outline: 2px solid var(--soc-accent);
+  outline-offset: 2px;
+}
+
 label {
   display: block;
   font-size: 13px;

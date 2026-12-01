@@ -116,6 +116,16 @@ class LanguageSelectionSourceTests(unittest.TestCase):
         self.assertIsNone(_CJK.search(html))
         self.assertIn('<html lang="en">', html)
 
+    def test_import_file_picker_does_not_use_browser_button_text(self) -> None:
+        source = (_STATIC / "pages" / "interview.js").read_text(encoding="utf-8")
+        for name in ("strings.js", "strings.en.js"):
+            table = (_STATIC / name).read_text(encoding="utf-8")
+            self.assertIn("importFileButton:", table)
+            self.assertIn("importFileNone:", table)
+        self.assertIn("STRINGS.interview.importFileButton", source)
+        self.assertIn("STRINGS.interview.importFileNone", source)
+        self.assertIn("visually-hidden", source)
+
     def test_toggle_saves_choice_and_stashes_draft(self) -> None:
         source = (_STATIC / "components" / "language-toggle.js").read_text(encoding="utf-8")
         self.assertIn("LANGUAGE_STORAGE_KEY", source)
@@ -187,3 +197,40 @@ def _build_card():
 
 if __name__ == "__main__":
     unittest.main()
+
+
+_POLL_SCRIPT = """
+globalThis.window = { localStorage: { getItem: () => "en" } };
+globalThis.document = { documentElement: {} };
+const { createPollLoop } = await import(process.argv[1]);
+const settle = process.argv[2];
+let release;
+const calls = [];
+const loop = createPollLoop({
+  task: () => new Promise((resolve, reject) => { release = settle === "reject" ? reject : resolve; }),
+  onResult: (r) => calls.push("result"),
+  onError: (e) => calls.push("error"),
+});
+loop.stop();
+release(settle === "reject" ? new Error("late") : "late");
+await new Promise((r) => setTimeout(r, 50));
+console.log(JSON.stringify(calls));
+"""
+
+
+@unittest.skipUnless(_NODE, "node is not installed")
+class PollLoopStopTests(unittest.TestCase):
+    def _run(self, settle: str) -> list:
+        result = subprocess.run(
+            [_NODE, "--input-type=module", "-e", _POLL_SCRIPT, (_STATIC / "api.js").as_uri(), settle],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        return json.loads(result.stdout)
+
+    def test_stopped_loop_ignores_a_task_that_resolves_late(self) -> None:
+        self.assertEqual(self._run("resolve"), [])
+
+    def test_stopped_loop_ignores_a_task_that_rejects_late(self) -> None:
+        self.assertEqual(self._run("reject"), [])

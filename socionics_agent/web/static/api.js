@@ -107,6 +107,9 @@ export function createPollLoop({
     let nextDelay = successDelayMs;
     try {
       const result = await task();
+      // A request still in flight when stop() ran belongs to a page that has
+      // been torn down; its outcome must not reach that page's callbacks.
+      if (stopped) return;
       errorDelay = minErrorDelayMs;
       const shouldContinue = onResult ? onResult(result) : true;
       if (shouldContinue === false) {
@@ -114,6 +117,7 @@ export function createPollLoop({
         return;
       }
     } catch (error) {
+      if (stopped) return;
       if (onError) onError(error);
       nextDelay = errorDelay;
       errorDelay = Math.min(errorDelay * 2, maxErrorDelayMs);

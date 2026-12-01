@@ -45,6 +45,8 @@ export const EN = {
       "If you have already completed the 24-question questionnaire, paste the text or upload the file and we will continue from it.",
     importTextLabel: "Paste the questionnaire text",
     importFileLabel: "Or upload a file (.docx / .txt, up to 2 MB)",
+    importFileButton: "Choose file",
+    importFileNone: "No file chosen",
     importConflict: "Please submit either a questionnaire file or pasted text, not both.",
     priorResultTitle: "Earlier typing result (optional)",
     priorResultTypeLabel: "Type code",

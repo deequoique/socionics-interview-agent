@@ -243,15 +243,33 @@ export function renderInterviewPage(container, { requireLogin, navigate }) {
     fileInput.name = "import_file";
     fileInput.type = "file";
     fileInput.accept = ".docx,.txt";
+    // The native control's button/status text follows the browser UI language,
+    // so hide it and draw our own label + file name from STRINGS.
+    fileInput.className = "visually-hidden";
+    const pickButton = el("label", "button file-picker__button", STRINGS.interview.importFileButton);
+    pickButton.htmlFor = "import-file";
+    // The field label above already names the input; avoid a second name.
+    pickButton.setAttribute("aria-hidden", "true");
+    const fileName = el("span", "file-picker__name", STRINGS.interview.importFileNone);
+    const filePicker = el("div", "file-picker");
+    filePicker.append(fileInput, pickButton, fileName);
 
     textarea.addEventListener("input", () => {
-      if (textarea.value.trim()) fileInput.value = "";
+      if (textarea.value.trim()) {
+        fileInput.value = "";
+        fileName.textContent = STRINGS.interview.importFileNone;
+      }
     });
     fileInput.addEventListener("change", () => {
-      if (fileInput.files.length) textarea.value = "";
+      if (fileInput.files.length) {
+        textarea.value = "";
+        fileName.textContent = fileInput.files[0].name;
+      } else {
+        fileName.textContent = STRINGS.interview.importFileNone;
+      }
     });
 
-    fieldset.append(legend, hint, textLabel, textarea, fileLabel, fileInput);
+    fieldset.append(legend, hint, textLabel, textarea, fileLabel, filePicker);
 
     return {
       fieldset,

@@ -33,6 +33,11 @@ function isKnownRoute(path) {
 }
 
 let currentTeardown = null;
+// Advanced on every teardown. A page may only act through requireLogin /
+// navigate wrappers bound to its own generation, so a request that settles
+// after the page is gone cannot re-mount login or re-route over the view
+// the person is now using.
+let pageGeneration = 0;
 
 function setNavVisible(visible) {
   NAV.hidden = !visible;
@@ -46,6 +51,7 @@ function markCurrentNav(path) {
 }
 
 function teardownCurrentPage() {
+  pageGeneration += 1;
   if (currentTeardown) {
     try {
       currentTeardown();
@@ -58,18 +64,28 @@ function teardownCurrentPage() {
 
 function mount(path) {
   teardownCurrentPage();
+  const generation = pageGeneration;
+  const pageRequireLogin = (...args) => {
+    if (generation === pageGeneration) requireLogin(...args);
+  };
+  const pageNavigate = (...args) => {
+    if (generation === pageGeneration) navigate(...args);
+  };
   APP_ROOT.innerHTML = "";
   markCurrentNav(path);
   if (path === "/interview") {
     setNavVisible(true);
-    currentTeardown = renderInterviewPage(APP_ROOT, { requireLogin, navigate });
+    currentTeardown = renderInterviewPage(APP_ROOT, {
+      requireLogin: pageRequireLogin,
+      navigate: pageNavigate,
+    });
   } else if (path === "/history") {
     setNavVisible(true);
-    currentTeardown = renderHistoryPage(APP_ROOT, { requireLogin });
+    currentTeardown = renderHistoryPage(APP_ROOT, { requireLogin: pageRequireLogin });
   } else if (REPORT_ROUTE.test(path)) {
     setNavVisible(true);
     const runId = REPORT_ROUTE.exec(path)[1];
-    currentTeardown = renderReportPage(APP_ROOT, { requireLogin, runId });
+    currentTeardown = renderReportPage(APP_ROOT, { requireLogin: pageRequireLogin, runId });
   }
   APP_ROOT.focus();
 }

@@ -82,6 +82,8 @@ const ZH = {
     importHint: "如果你已经完成过 24 题问卷，可以粘贴文本或上传文件，我们会基于问卷内容继续提问。",
     importTextLabel: "粘贴问卷文本",
     importFileLabel: "或上传文件（.docx / .txt，2MB 以内）",
+    importFileButton: "选择文件",
+    importFileNone: "未选择文件",
     importConflict: "请只提交问卷文件或粘贴文本中的一种。",
     priorResultTitle: "之前的判型结果（可选）",
     priorResultTypeLabel: "类型代码",

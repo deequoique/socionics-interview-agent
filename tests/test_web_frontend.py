@@ -547,9 +547,20 @@ class ReportPathFrontendTests(unittest.TestCase):
     def test_app_routes_report_path_and_survives_login_redirect(self):
         source = _static("app.js")
         self.assertIn("const REPORT_ROUTE", source)
-        self.assertIn("renderReportPage(APP_ROOT, { requireLogin, runId })", source)
+        self.assertIn("renderReportPage(APP_ROOT, { requireLogin: pageRequireLogin, runId })", source)
         self.assertIn("isKnownRoute(intendedPath)", source)
-        self.assertIn("renderInterviewPage(APP_ROOT, { requireLogin, navigate })", source)
+        self.assertIn("requireLogin: pageRequireLogin,", source)
+        self.assertIn("navigate: pageNavigate,", source)
+
+    def test_app_scopes_page_callbacks_to_the_page_lifetime(self):
+        source = _static("app.js")
+        self.assertIn("pageGeneration += 1;", source)
+        self.assertIn("if (generation === pageGeneration) requireLogin(...args);", source)
+        self.assertIn("if (generation === pageGeneration) navigate(...args);", source)
+        # Pages never receive the module-level functions directly.
+        self.assertNotIn("{ requireLogin, navigate }", source)
+        self.assertNotIn("{ requireLogin })", source)
+        self.assertNotIn("{ requireLogin, runId }", source)
 
     def test_interview_navigates_to_report_on_completed_and_has_no_history_banner(self):
         source = _static("pages/interview.js")
