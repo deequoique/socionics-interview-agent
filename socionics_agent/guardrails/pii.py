@@ -1,8 +1,8 @@
 """Deterministic PII redaction applied before text is stored or sent anywhere.
 
 Validators (Chinese ID checksum, Luhn) live here, not in the rules file: they
-are algorithms, not wording. Placeholders contain no digits or Latin letters,
-so a redacted text never re-matches.
+are algorithms, not wording. Placeholders contain no digits (and no ``@``), so a
+redacted text never re-matches any of the patterns below.
 """
 
 from __future__ import annotations
@@ -13,6 +13,8 @@ import re
 import unicodedata
 from typing import Callable
 
+from ..locale import pick
+
 PLACEHOLDERS = {
     "email": "[邮箱]",
     "cn_id": "[身份证号]",
@@ -20,6 +22,20 @@ PLACEHOLDERS = {
     "phone": "[手机号]",
     "nric": "[证件号]",
 }
+PLACEHOLDERS_EN = {
+    "email": "[email]",
+    "cn_id": "[national ID]",
+    "bank_card": "[bank card]",
+    "phone": "[phone]",
+    "nric": "[ID number]",
+}
+
+
+def placeholders() -> dict[str, str]:
+    """Placeholders in the current language. They reach the transcript, the model input and the
+    judge prompt, so all three must read the same table."""
+
+    return pick({"zh": PLACEHOLDERS, "en": PLACEHOLDERS_EN})
 
 _ID_WEIGHTS = (7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2)
 _ID_CHECK = "10X98765432"
@@ -89,6 +105,8 @@ def redact(text: str, *, legacy: bool = False) -> Redaction:
     """
 
     counts: Counter[str] = Counter()
+    # The frozen v1 baseline always uses the Chinese placeholders it was measured with.
+    table = PLACEHOLDERS if legacy else placeholders()
 
     def apply(pattern: re.Pattern[str], kind: str, valid: Callable[[str], bool] | None = None) -> None:
         nonlocal text
@@ -97,7 +115,7 @@ def redact(text: str, *, legacy: bool = False) -> Redaction:
             if valid is not None and not valid(match.group(0)):
                 return match.group(0)
             counts[kind] += 1
-            return PLACEHOLDERS[kind]
+            return table[kind]
 
         text = pattern.sub(replace, text)
 
@@ -119,4 +137,4 @@ def redact(text: str, *, legacy: bool = False) -> Redaction:
     return Redaction(text, dict(counts))
 
 
-__all__ = ["PLACEHOLDERS", "Redaction", "luhn_valid", "redact", "valid_cn_id"]
+__all__ = ["PLACEHOLDERS", "PLACEHOLDERS_EN", "Redaction", "placeholders", "luhn_valid", "redact", "valid_cn_id"]

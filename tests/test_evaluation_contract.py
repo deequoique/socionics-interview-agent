@@ -27,10 +27,15 @@ from socionics_agent.pilot_evaluation import (
 )
 from socionics_agent.schemas import QuestionBank
 
-from tests.helpers import complete_case
+from tests.helpers import PRIVATE_COHORT_PRESENT, complete_case
 
 
 ROOT = Path(__file__).parents[1]
+
+
+requires_private_cohort = unittest.skipUnless(
+    PRIVATE_COHORT_PRESENT, "private corpus file not present"
+)
 
 
 def _request(case, run_id: str):
@@ -63,6 +68,7 @@ class EvaluationContractTests(unittest.TestCase):
         _bank, digest, raw = runner["_question_bank"](ROOT / "data/question-banks/core_24q.v1.json")
         return runner, cohort, digest, raw
 
+    @requires_private_cohort
     def test_runner_preflight_runs_all_gates_and_can_start_when_probes_pass(self) -> None:
         runner, cohort, digest, raw = self._runner_and_cohort()
         graph_probe = {"passed": True, "provenance_ok": True, "scenarios_ok": True}
@@ -115,6 +121,7 @@ class EvaluationContractTests(unittest.TestCase):
                 "PASS",
             )
 
+    @requires_private_cohort
     def test_runner_preflight_probe_exception_is_structured_fail_closed(self) -> None:
         runner, cohort, digest, raw = self._runner_and_cohort()
         graph_probe = {"passed": True, "provenance_ok": True, "scenarios_ok": True}
@@ -162,6 +169,7 @@ class EvaluationContractTests(unittest.TestCase):
         self.assertEqual(payload["event"], "preflight_failed")
         self.assertEqual(payload["status"], "FAIL")
 
+    @requires_private_cohort
     def test_runner_cli_preflight_smoke_loads_selected_cohort_once(self) -> None:
         """Exercise the actual runner process before any provider is built."""
 
@@ -222,6 +230,7 @@ class EvaluationContractTests(unittest.TestCase):
             "status": "PASS",
         })
 
+    @requires_private_cohort
     def test_repository_cohort_has_all_partitions_and_one_smoke_exclusion(self) -> None:
         kwargs = {
             "visible_path": ROOT / "data/normalized/agent-visible.core_24q.all.jsonl",
@@ -290,6 +299,7 @@ class EvaluationContractTests(unittest.TestCase):
             with self.assertRaisesRegex(DataValidationError, "does not match evaluation pair"):
                 adapt_graph_result(tampered, pair_id=run_id, expected_identity=identity)
 
+    @requires_private_cohort
     def test_terminal_pair_resume_binds_slot_metadata_and_filename(self) -> None:
         runner, cohort, _digest, _raw = self._runner_and_cohort()
         frozen = cohort.cases[0]
@@ -357,6 +367,7 @@ class EvaluationContractTests(unittest.TestCase):
                     expected_partition=frozen.partition,
                 )
 
+    @requires_private_cohort
     def test_availability_retry_reads_compiled_outer_error_code(self) -> None:
         runner, _cohort, _digest, _raw = self._runner_and_cohort()
         read_code = runner["_compiled_graph_error_code"]

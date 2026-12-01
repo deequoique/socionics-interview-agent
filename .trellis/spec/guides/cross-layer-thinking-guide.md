@@ -120,6 +120,9 @@ After implementation:
       casting payload fields locally
 - [ ] Checked that derived state points back to the source event identifier
       (`seq`, `id`, `version`) instead of inventing a second cursor
+- [ ] New user-visible or model-facing text exists in both languages and is
+      picked at call time; any new thread pool, background job or subprocess
+      carries the request language ([backend/locale.md](../backend/locale.md))
 
 ---
 

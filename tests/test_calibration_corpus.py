@@ -9,6 +9,7 @@ from __future__ import annotations
 import unittest
 
 from socionics_agent.calibration.corpus import (
+    DEFAULT_NORMALIZED_PATH,
     NormalizedAnswer,
     NormalizedRecord,
     load_partitions,
@@ -99,6 +100,7 @@ class UniqueByRespondentTests(unittest.TestCase):
 class RealCorpusSmokeTest(unittest.TestCase):
     """Guards the exact partition sizes the PRD documents (R8): 77/20/1 of 98 records."""
 
+    @unittest.skipUnless(DEFAULT_NORMALIZED_PATH.exists(), "private corpus file not present")
     def test_real_corpus_partition_sizes(self) -> None:
         result = load_partitions()
         self.assertEqual(len(result["development"]), 77)

@@ -72,6 +72,7 @@ from .natural_flow import handle_user_input
 from .compatibility import recover_incomplete_candidates
 from .renderer import ConversationRenderer
 from .store import InterviewStoreError, PrivateInterviewStore
+from . import texts as interview_texts
 from .sufficiency import gate as sufficiency_gate
 from .theory import DeterministicTheoryAdapter
 from .diagnostics import measured, observe
@@ -1996,7 +1997,7 @@ class InterviewCoordinator:
             self.state,
             NaturalResponse(
                 kind="error",
-                text="这一步没成功，我们接着聊就行。",
+                text=interview_texts.text(interview_texts.ERROR_TEXT),
                 style=self.context.style,
             ),
             error_code=code,

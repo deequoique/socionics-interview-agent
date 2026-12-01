@@ -177,6 +177,27 @@ a {
   letter-spacing: 0.06em;
 }
 
+.language-toggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.language-toggle .link-button {
+  text-decoration: none;
+  color: var(--soc-text-muted);
+  padding: 6px 4px;
+  min-height: var(--soc-touch);
+}
+
+.language-toggle .link-button[aria-pressed="true"] {
+  color: var(--soc-text);
+  text-decoration: underline;
+}
+
 .app-header__nav a,
 .app-header__nav .link-button {
   text-decoration: none;

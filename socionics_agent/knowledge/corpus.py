@@ -14,6 +14,7 @@ from pathlib import Path
 import re
 from typing import Any, Mapping
 
+from .. import locale
 from ..constants import SOCIONICS_TYPES
 from ..model_a import load_registry
 from ..probe_bank import load_probe_bank
@@ -24,31 +25,81 @@ __all__ = ["ALLOWED_SOURCES", "Passage", "build_corpus", "corpus_digest", "get_c
 
 _ROOT = Path(__file__).resolve().parents[2]
 
-DOC_SOURCES = (
-    ("docs/theory/information-theory-reference.md", "information-theory", ("##",)),
-    ("docs/theory/quadra-language-reference.md", "quadra-language", ("##", "###", "####")),
-    ("docs/theory/type-display-reference.md", "type-display", ("##",)),
-)
+# The zh type-display doc is English prose with Chinese naming examples, so en
+# gets its own copy without CJK; headings (hence passage ids) are identical.
+_TYPE_DISPLAY_DOC = ("docs/theory/type-display-reference.md", "type-display", ("##",))
+_TYPE_DISPLAY_DOC_EN = ("docs/theory/en/type-display-reference.md", "type-display", ("##",))
+DOC_SOURCES_BY_LANGUAGE = {
+    "zh": (
+        ("docs/theory/information-theory-reference.md", "information-theory", ("##",)),
+        ("docs/theory/quadra-language-reference.md", "quadra-language", ("##", "###", "####")),
+        _TYPE_DISPLAY_DOC,
+    ),
+    "en": (
+        ("docs/theory/en/information-theory-reference.md", "information-theory", ("##",)),
+        ("docs/theory/en/quadra-language-reference.md", "quadra-language", ("##", "###", "####")),
+        _TYPE_DISPLAY_DOC_EN,
+    ),
+}
+DOC_SOURCES = DOC_SOURCES_BY_LANGUAGE["zh"]
 RULES_IT = "data/rules/information-theory-rules.v0.1.json"
 RULES_MODEL_A = "data/rules/model-a-structure.v0.2.json"
 RULES_QUADRA = "data/rules/quadra-language-rules.v0.1.json"
 PROBES = "data/question-banks/probes.v0.1.json"
+PROBE_MARKERS_EN = "data/question-banks/probes.v0.1.markers.en.json"
 TYPE_DISPLAY = "data/rules/type-display.v0.1.json"
 
 # Every passage's ``source`` must be one of these (asserted by tests).
 ALLOWED_SOURCES = frozenset(
-    [path for path, _, _ in DOC_SOURCES]
+    [path for docs in DOC_SOURCES_BY_LANGUAGE.values() for path, _, _ in docs]
     + [RULES_IT, RULES_MODEL_A, RULES_QUADRA, PROBES, TYPE_DISPLAY]
 )
 
 # Provenance fields name a private reference document; never indexed.
 _PROVENANCE_KEYS = frozenset({"source_document", "source_class", "type_membership_source", "sources"})
 
-ELEMENT_DOC_HEADING = "信息元素"
+# Heading of the element table section in information-theory-reference.md.
+ELEMENT_DOC_HEADING_BY_LANGUAGE = {"zh": "信息元素", "en": "Information Elements"}
+ELEMENT_DOC_HEADING = ELEMENT_DOC_HEADING_BY_LANGUAGE["zh"]
 
 # Chinese position names exactly as defined in quadra-language-reference.md
 # (position table, section 核心对象 / 1. 功能与模型位置), indexed like POSITIONS.
 POSITION_NAMES_ZH = ("主导", "创造", "角色", "薄弱", "暗示", "激活", "忽略", "演示")
+POSITION_NAMES_EN = (
+    "leading", "creative", "role", "vulnerable", "suggestive", "mobilizing", "ignoring", "demonstrative",
+)
+POSITION_NAMES_BY_LANGUAGE = {"zh": POSITION_NAMES_ZH, "en": POSITION_NAMES_EN}
+
+
+def position_names() -> tuple[str, ...]:
+    return locale.pick(POSITION_NAMES_BY_LANGUAGE)
+
+
+def element_doc_heading() -> str:
+    return locale.pick(ELEMENT_DOC_HEADING_BY_LANGUAGE)
+
+
+@functools.lru_cache(maxsize=1)
+def _en_probe_markers() -> Mapping[str, Any]:
+    return _read_json(PROBE_MARKERS_EN)["items"]
+
+
+def probe_item_markers(item: Any) -> list[str]:
+    """Observable markers of a probe item in the current language.
+
+    The English sidecar is aligned to ``expected_observations`` by item id and
+    list position; the reviewed Chinese bank file itself is never edited.
+    """
+
+    observed = item.expected_observations
+    if locale.language() == "en":
+        entry = _en_probe_markers()[item.item_id]
+        if item.role == "element_probe":
+            return list(entry.get("markers", ()))
+        return [marker for side in ("a", "b") for marker in entry.get(side, {}).get("markers", ())]
+    if item.role == "element_probe":
+        return list(observed.get("markers", ()))
+    return [marker for side in ("a", "b") for marker in observed.get(side, {}).get("markers", ())]
 
 
 @dataclass(frozen=True, slots=True)
@@ -135,7 +186,7 @@ def _doc_passages(relative: str, slug: str, levels: tuple[str, ...]) -> list[Pas
         passages.append(
             Passage(f"doc:{slug}/{ordinal:02d}-{_slug(heading)}", relative, heading, text)
         )
-        if slug == "information-theory" and heading == ELEMENT_DOC_HEADING:
+        if slug == "information-theory" and heading == element_doc_heading():
             passages.extend(_element_row_passages(relative, slug, ordinal, heading, body))
     return passages
 
@@ -181,12 +232,14 @@ def _information_theory_rules() -> list[Passage]:
 def _model_a_rules() -> list[Passage]:
     raw = _read_json(RULES_MODEL_A)
     passages: list[Passage] = []
+    names = position_names()
     for index, name in enumerate(POSITIONS, start=1):
         dims = raw["position_dimensions"][str(index)]
-        zh = POSITION_NAMES_ZH[index - 1]
-        text = f"position: {index}\nname: {name}（{zh}位）\n" + _text(dims)
+        local = names[index - 1]
+        label = f"{name}（{local}位）" if locale.language() == "zh" else name
+        text = f"position: {index}\nname: {label}\n" + _text(dims)
         passages.append(
-            Passage(f"rules:model-a/position/{name}", RULES_MODEL_A, f"Model A position {index} {name}（{zh}位）", text)
+            Passage(f"rules:model-a/position/{name}", RULES_MODEL_A, f"Model A position {index} {label}", text)
         )
     passages.append(
         Passage(
@@ -220,10 +273,13 @@ def _type_profiles() -> list[Passage]:
     display = load_type_display()
     registry = load_registry("0.2")
     quadras = _read_json(RULES_QUADRA)["type_membership"]
+    zh_mode = locale.language() == "zh"
     passages: list[Passage] = []
     for code in SOCIONICS_TYPES:
         quadra = next((q for q, members in quadras.items() if code in members), "unknown")
-        stack_lines = "\n".join(f"{pos}（{zh}）: {el}" for pos, zh, el in zip(POSITIONS, POSITION_NAMES_ZH, registry.stack(code))
+        stack_lines = "\n".join(
+            f"{pos}（{local}）: {el}" if zh_mode else f"{pos}: {el}"
+            for pos, local, el in zip(POSITIONS, position_names(), registry.stack(code))
         )
         text = (
             f"type: {code}\nname: {display[code].name_zh}\n"
@@ -244,7 +300,7 @@ def _probe_passages() -> list[Passage]:
             parts.append(f"attitude_contrast: {dict(item.attitude_contrast)}")
         if item.dimension_contrast:
             parts.append(f"dimension_contrast: {dict(item.dimension_contrast)}")
-        markers = item.expected_observations.get("markers", [])
+        markers = probe_item_markers(item) if item.role == "element_probe" else []
         if markers:
             parts.append("expected_markers: " + ", ".join(markers))
         passages.append(Passage(f"probe:{item.item_id}", PROBES, f"Probe {item.item_id} ({item.element})", "\n".join(parts)))
@@ -253,7 +309,7 @@ def _probe_passages() -> list[Passage]:
 
 def build_corpus() -> tuple[Passage, ...]:
     passages: list[Passage] = []
-    for relative, slug, levels in DOC_SOURCES:
+    for relative, slug, levels in locale.pick(DOC_SOURCES_BY_LANGUAGE):
         passages += _doc_passages(relative, slug, levels)
     passages += _information_theory_rules()
     passages += _model_a_rules()
@@ -263,9 +319,15 @@ def build_corpus() -> tuple[Passage, ...]:
     return tuple(passages)
 
 
-@functools.lru_cache(maxsize=1)
+@functools.lru_cache(maxsize=None)
+def _corpus_for(lang: str) -> tuple[Passage, ...]:
+    with locale.use(lang):
+        return build_corpus()
+
+
 def get_corpus() -> tuple[Passage, ...]:
-    return build_corpus()
+    """Corpus in the current language (cached per language)."""
+    return _corpus_for(locale.language())
 
 
 def corpus_digest(passages: tuple[Passage, ...] | None = None) -> str:

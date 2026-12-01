@@ -20,7 +20,7 @@ function formatDate(value) {
   const isoLike = value.includes("T") ? value : `${value.replace(" ", "T")}Z`;
   const date = new Date(isoLike);
   if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleString("zh-CN", {
+  return date.toLocaleString(STRINGS.history.dateLocale, {
     year: "numeric",
     month: "2-digit",
     day: "2-digit",

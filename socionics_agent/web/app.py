@@ -20,7 +20,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from .. import config
+from .. import config, locale
 from ..interview.diagnostics import observe
 from ..interview.factory import InterviewAdapters
 from ..report.runner import ReportRunner
@@ -35,6 +35,8 @@ from .texts import MSG_CSRF_HEADER_MISSING
 _PACKAGE_DIR = Path(__file__).resolve().parent
 _STATIC_DIR = _PACKAGE_DIR / "static"
 _MIGRATIONS_DIR = _PACKAGE_DIR / "migrations"
+# The browser's EN/中文 choice, sent on every request (12-01-english-locale).
+LANGUAGE_HEADER = "X-Socionics-Language"
 # Paths that serve the single-page shell (web-frontend R1).
 _SHELL_ROUTES = frozenset({"/", "/interview", "/history"})
 
@@ -138,6 +140,20 @@ def create_app(
         resolved_settings, document_typer=document_typer, panelists=panelists, scribe=scribe
     )
     app.state.run_registry.register_completion_hook(app.state.report_runner.on_run_completed)
+
+    # Registered first, so it is the innermost layer: everything that reaches
+    # an endpoint runs under the request's language. The downstream app runs
+    # in a task/threadpool that copies this context, so sync endpoints,
+    # dependencies and ``locale.bound`` submits all see it. A missing or
+    # unsupported header sets nothing, so ``locale.language()`` falls back
+    # (``en`` in production; the test suite pins its fallback to ``zh``).
+    @app.middleware("http")
+    async def _request_language(request: Request, call_next):
+        header = request.headers.get(LANGUAGE_HEADER)
+        if header not in locale.LANGUAGES:
+            return await call_next(request)
+        with locale.use(header):
+            return await call_next(request)
 
     # Registration order matters: Starlette wraps the *last*-registered
     # middleware outermost, so registering CSRF first and logging second

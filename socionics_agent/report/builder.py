@@ -16,8 +16,9 @@ import json
 from pathlib import Path
 from typing import Any
 
+from .. import locale
 from ..interview.store import _write_atomic
-from . import texts_zh
+from . import texts_en, texts_zh
 from .reasons import Reason
 from .sampling import Candidate, Verdict
 from .type_display import get_display
@@ -144,10 +145,12 @@ def build(
     no grounded evidence behind it is not something 0.1 reports as fact."""
 
     final_verdict = verdict
-    caveats = [texts_zh.CAVEAT_SELF_REPORT_BASIS, texts_zh.CAVEAT_RETEST_STABILITY]
+    # ``caveats_zh`` is a historical key name; its content follows the language.
+    texts = texts_en if locale.language() == "en" else texts_zh
+    caveats = [texts.CAVEAT_SELF_REPORT_BASIS, texts.CAVEAT_RETEST_STABILITY]
     if verdict.kind in ("judged", "leaning") and not reasons:
         final_verdict = Verdict(kind="undecided", type_code=None, share=None)
-        caveats = [texts_zh.CAVEAT_NO_REASONS, *caveats]
+        caveats = [texts.CAVEAT_NO_REASONS, *caveats]
 
     return ReportCard(
         run_id=run_id,

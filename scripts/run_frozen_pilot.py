@@ -7,11 +7,15 @@ receive the visible ``AgentCase`` projection and never receive the label.
 
 from __future__ import annotations
 
+import os
+# Evaluation data is Chinese; keep prompts/placeholders comparable with earlier runs.
+# Run with SOCIONICS_LANGUAGE=en to evaluate the English path instead.
+os.environ.setdefault("SOCIONICS_LANGUAGE", "zh")
+
 import argparse
 from dataclasses import replace
 import hashlib
 import json
-import os
 from pathlib import Path
 import sys
 import tempfile

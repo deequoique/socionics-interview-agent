@@ -122,6 +122,9 @@ function renderSummaryLine(summary) {
   return el("p", "thinking-summary", parts.join(" · "));
 }
 
+// Technical-details wording (hard-coded Chinese before the English locale).
+const RAW = STRINGS.interview.notebook.raw;
+
 function renderTimingsTable(timings) {
   const table = el("table", "thinking-timings");
   const headRow = el("tr");
@@ -138,7 +141,7 @@ function renderTimingsTable(timings) {
     row.appendChild(el("td", null, timing.stage));
     row.appendChild(el("td", null, timing.reason));
     row.appendChild(el("td", null, `${Math.round(timing.elapsed_ms)} ms`));
-    row.appendChild(el("td", null, timing.background ? `${timing.thread_role}（后台）` : timing.thread_role));
+    row.appendChild(el("td", null, timing.background ? RAW.backgroundThread(timing.thread_role) : timing.thread_role));
     body.appendChild(row);
   }
   table.appendChild(body);
@@ -158,10 +161,10 @@ function appendListBlock(container, title, items, formatItem) {
 function appendGateBlock(container, gate) {
   if (!gate) return;
   container.appendChild(el("h4", null, STRINGS.interview.internals.gate));
-  const missing = gate.missing && gate.missing.length ? gate.missing.join(", ") : "无";
-  const targets = gate.next_probe_targets && gate.next_probe_targets.length ? gate.next_probe_targets.join(", ") : "无";
+  const missing = gate.missing && gate.missing.length ? gate.missing.join(", ") : RAW.none;
+  const targets = gate.next_probe_targets && gate.next_probe_targets.length ? gate.next_probe_targets.join(", ") : RAW.none;
   container.appendChild(
-    el("p", null, `${gate.open ? "已开放" : "未开放"}；缺少：${missing}；下一个探测目标：${targets}`),
+    el("p", null, RAW.gateLine(gate.open, missing, targets)),
   );
 }
 
@@ -170,7 +173,7 @@ function appendPlannerBlock(container, decision) {
   container.appendChild(el("h4", null, STRINGS.interview.internals.planner));
   const text =
     decision === "generic"
-      ? "通用追问"
+      ? RAW.plannerGeneric
       : `${decision.element} / ${decision.prompt_style}${decision.contrast_key ? ` / ${decision.contrast_key}` : ""}`;
   container.appendChild(el("p", null, text));
 }
@@ -182,12 +185,8 @@ function appendJudgementsBlock(container, judgements) {
   for (const item of judgements) {
     const top3 = (item.top3 || []).map(([code, score]) => `${code}(${formatScore(score)})`).join(", ");
     const undecided =
-      item.undecided_between && item.undecided_between.length ? `；未决：${item.undecided_between.join("/")}` : "";
-    const li = el(
-      "li",
-      null,
-      `top3: ${top3}；置信度 ${formatScore(item.confidence)}；引用 ${item.cited_count} 条${undecided}`,
-    );
+      item.undecided_between && item.undecided_between.length ? item.undecided_between.join("/") : "";
+    const li = el("li", null, RAW.judgementLine(top3, formatScore(item.confidence), item.cited_count, undecided));
     if (item.pairwise && item.pairwise.length) {
       const sub = el("ul");
       for (const note of item.pairwise) {
@@ -195,7 +194,7 @@ function appendJudgementsBlock(container, judgements) {
           el(
             "li",
             null,
-            `${note.a} / ${note.b}：${note.distinguishing_element}（${note.contrast?.pos_a} vs ${note.contrast?.pos_b}）`,
+            RAW.pairwiseLine(note.a, note.b, note.distinguishing_element, note.contrast?.pos_a, note.contrast?.pos_b),
           ),
         );
       }
@@ -218,22 +217,27 @@ function appendShadowPosteriorBlock(container, posterior) {
   container.appendChild(el("h4", null, STRINGS.interview.internals.shadowPosterior));
   const top3 = (posterior.top3 || []).map((entry) => `${entry.type}(${formatScore(entry.probability)})`).join(", ");
   container.appendChild(
-    el("p", null, `${top3}；熵 ${formatScore(posterior.entropy)}；margin ${formatScore(posterior.margin)}`),
+    el("p", null, RAW.shadowLine(top3, formatScore(posterior.entropy), formatScore(posterior.margin))),
   );
 }
 
 function appendGuardrailBlock(container, guardrail) {
   if (!guardrail || (guardrail.action === "pass" && !guardrail.judge)) return;
   container.appendChild(el("h4", null, STRINGS.interview.internals.guardrail));
-  const bits = [`动作：${guardrail.action}`, `类别：${guardrail.category}`];
-  if (guardrail.rule_ids && guardrail.rule_ids.length) bits.push(`规则：${guardrail.rule_ids.join(", ")}`);
+  const bits = [RAW.guardrailAction(guardrail.action), RAW.guardrailCategory(guardrail.category)];
+  if (guardrail.rule_ids && guardrail.rule_ids.length) bits.push(RAW.guardrailRules(guardrail.rule_ids.join(", ")));
   const kinds = Object.entries(guardrail.pii_counts || {}).map(([kind, count]) => `${kind}×${count}`);
-  if (kinds.length) bits.push(`已脱敏：${kinds.join(", ")}`);
+  if (kinds.length) bits.push(RAW.guardrailRedacted(kinds.join(", ")));
   container.appendChild(el("p", null, bits.join(" · ")));
   const judge = guardrail.judge;
   if (judge) {
-    const judgeBits = [`判别器：${judge.status}`, `标签：${judge.label}`, `置信度：${judge.confidence}`, `${judge.elapsed_ms} ms`];
-    if (judge.overrode_route) judgeBits.push("已覆盖路由结果");
+    const judgeBits = [
+      RAW.judgeStatus(judge.status),
+      RAW.judgeLabel(judge.label),
+      RAW.judgeConfidence(judge.confidence),
+      `${judge.elapsed_ms} ms`,
+    ];
+    if (judge.overrode_route) judgeBits.push(RAW.judgeOverrode);
     container.appendChild(el("p", null, judgeBits.join(" · ")));
   }
 }
@@ -246,10 +250,10 @@ function appendRouteExamplesBlock(container, ids) {
 
 function appendStatusBlock(container, internals) {
   container.appendChild(el("h4", null, STRINGS.interview.internals.status));
-  const bits = [`运行状态：${internals.runtime_status}`];
-  if (internals.response_kind) bits.push(`回复类型：${internals.response_kind}`);
-  if (internals.expression_fallback) bits.push("已回退到模板表达");
-  if (internals.error_code) bits.push(`错误码：${internals.error_code}`);
+  const bits = [RAW.statusRuntime(internals.runtime_status)];
+  if (internals.response_kind) bits.push(RAW.statusReplyKind(internals.response_kind));
+  if (internals.expression_fallback) bits.push(RAW.statusFallback);
+  if (internals.error_code) bits.push(RAW.statusError(internals.error_code));
   container.appendChild(el("p", null, bits.join(" · ")));
 }
 
@@ -259,20 +263,27 @@ function renderInternals(internals) {
     container,
     STRINGS.interview.internals.acceptedFacts,
     internals.accepted_facts,
-    (item) => `${item.event_id}：${item.situation} → ${item.actual_action} → ${item.outcome}`,
+    (item) => RAW.acceptedFact(item.event_id, item.situation, item.actual_action, item.outcome),
   );
   appendListBlock(
     container,
     STRINGS.interview.internals.withdrawnFacts,
     internals.withdrawn_facts,
-    (item) => `${item.event_id}（${item.reason}）`,
+    (item) => RAW.withdrawnFact(item.event_id, item.reason),
   );
   appendListBlock(
     container,
     STRINGS.interview.internals.newObservations,
     internals.new_observations,
     (item) =>
-      `${item.element}/${item.attitude}/${item.dimension_marker}（置信度 ${formatScore(item.confidence)}，来源 ${item.source_kind}）："${item.evidence_span}"`,
+      RAW.newObservation(
+        item.element,
+        item.attitude,
+        item.dimension_marker,
+        formatScore(item.confidence),
+        item.source_kind,
+        item.evidence_span,
+      ),
   );
   appendGateBlock(container, internals.gate);
   appendPlannerBlock(container, internals.planner_decision);
@@ -283,7 +294,7 @@ function renderInternals(internals) {
     container,
     STRINGS.interview.internals.substitutionHints,
     internals.substitution_hints,
-    (item) => `${item.element}：${(item.observed_elements || []).join(", ")}（探测项 ${item.probe_item_id}）`,
+    (item) => RAW.substitutionHint(item.element, (item.observed_elements || []).join(", "), item.probe_item_id),
   );
   appendGuardrailBlock(container, internals.guardrail);
   appendRouteExamplesBlock(container, internals.route_examples);
@@ -318,7 +329,8 @@ function laneElement(key) {
   const lane = el("section", "lane");
   const name = el("h3", "lane__name");
   name.appendChild(el("b", null, NB.sections[key].zh));
-  name.appendChild(el("i", null, NB.sections[key].en));
+  // The second (italic) label is empty in English, where one label is enough.
+  if (NB.sections[key].en) name.appendChild(el("i", null, NB.sections[key].en));
   lane.appendChild(name);
   return lane;
 }

@@ -28,6 +28,10 @@ _QUOTED_VAR_TOKEN_RE = re.compile(r"[\"'`]((?:SOCIONICS|OPENAI)_[A-Z0-9_]+)[\"'`
 # setting anywhere in the source tree (config.py's own deprecation-notice
 # machinery only checks *presence*, via a dict of literal strings, never a
 # literal ``os.getenv("<removed name>")``/``os.environ.get(...)`` call).
+# Internal channels read by code but deliberately not user configuration
+# (language is per request; see socionics_agent/locale.py).
+_INTERNAL_NAMES = ("SOCIONICS_LANGUAGE",)
+
 _REMOVED_NAMES = (
     "API_URL",
     "SOCIONICS_THEORY_REASONING_EFFORT",
@@ -499,7 +503,7 @@ class EnvExampleParityTests(unittest.TestCase):
 
     def test_env_example_matches_code_referenced_variables(self):
         documented = _env_example_vars()
-        referenced = _code_referenced_vars() - set(_REMOVED_NAMES)
+        referenced = _code_referenced_vars() - set(_REMOVED_NAMES) - set(_INTERNAL_NAMES)
         missing_from_example = referenced - documented
         extra_in_example = documented - referenced
         self.assertEqual(missing_from_example, set(), "variables read but not documented")

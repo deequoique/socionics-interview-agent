@@ -4,7 +4,8 @@
 // .trellis/tasks/09-26-web-frontend/{prd,design}.md.
 
 import { api, bindVisualViewportOffset, createPollLoop, errorMessage } from "../api.js";
-import { SOCIONICS_TYPE_CODES, STRINGS } from "../strings.js";
+import { LANGUAGE, SOCIONICS_TYPE_CODES, STRINGS } from "../strings.js";
+import { takeStashedDraft } from "../components/language-toggle.js";
 import {
   applyTraceResponse,
   createThinkingStore,
@@ -15,6 +16,12 @@ import {
 
 const POLL_WAIT_SECONDS = 20;
 const DRAFT_KEY_PREFIX = "soc_draft_";
+
+// One care-card line per clause. Chinese splits after 「；」/「。」; English
+// after ". " / "; " (a dot inside a word or number does not split).
+const CLAUSE_RE_ZH = /[^；。\n]+[；。]?/g;
+const CLAUSE_RE_EN = /[^\n]+?(?:[.;](?=\s)|(?=\n)|$)/g;
+const CLAUSE_RE = LANGUAGE === "zh" ? CLAUSE_RE_ZH : CLAUSE_RE_EN;
 
 // Phone numbers are never written in the front end: the paused reply's own
 // text (from data/guardrails/rules.v2.json) is scanned for them. Longest
@@ -404,6 +411,8 @@ function mountChat(root, runId, { requireLogin, navigate }) {
   textarea.placeholder = STRINGS.interview.composerPlaceholder;
   textarea.setAttribute("aria-label", STRINGS.interview.composerPlaceholder);
   textarea.rows = 1;
+  // Text typed before an EN / 中文 switch comes back once after the reload.
+  textarea.value = takeStashedDraft();
   const sendButton = el("button", "composer__send", STRINGS.interview.send);
   sendButton.type = "submit";
   const finishButton = el("button", "composer__finish", STRINGS.interview.finish);
@@ -624,14 +633,14 @@ function mountChat(root, runId, { requireLogin, navigate }) {
   }
 
   // The paused reply as a care card: its own text, one clause per line
-  // (split after 「；」 and 「。」), with helpline numbers found in that text
+  // (split after 「；」, 「。」 and English sentence ends), with helpline numbers found in that text
   // turned into emphasised links. The resume button is appended by
   // renderMessages.
   function renderCareCard(turn) {
     const li = document.createElement("li");
     li.className = "care-card";
     const helplines = findHelplines(turn.text);
-    for (const clause of String(turn.text).matchAll(/[^；。\n]+[；。]?/g)) {
+    for (const clause of String(turn.text).matchAll(CLAUSE_RE)) {
       const start = clause.index;
       const end = start + clause[0].length;
       const line = el("p", "care-card__clause");

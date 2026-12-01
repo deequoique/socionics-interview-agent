@@ -12,11 +12,26 @@ from collections.abc import Callable, Mapping
 from types import SimpleNamespace
 from typing import Any
 
+from ... import locale
 from .loop import ScribeLoop
 from .result import ScribeResult
 from .schema import SUBMIT_TOOL_NAME
 
 __all__ = ["FakeScribe", "ScriptedCompletions", "text_response", "tool_call_response"]
+
+
+_FAKE_TEXT = {
+    "zh": {
+        "profile": "{type} 的类型画像与模型 A 功能位次一致。",
+        "search": "检索到的理论段落支持该判断的依据。",
+        "summary": "评审团围绕该类型的证据进行了讨论。",
+    },
+    "en": {
+        "profile": "The type profile of {type} is consistent with its Model A function positions.",
+        "search": "The retrieved theory passages support the grounds for this judgement.",
+        "summary": "The panel discussed the evidence for this type.",
+    },
+}
 
 
 def tool_call_response(*calls: tuple[str, Mapping[str, Any]], content: str | None = None) -> Any:
@@ -66,10 +81,11 @@ class ScriptedCompletions:
             return tool_call_response(("search_theory", {"query": f"{verdict_type} {first_claim}", "k": 3}))
         ids = _tool_result_ids(request["messages"])
         profile_id, search_ids = ids[0], ids[1:]
-        basis = [{"claim_zh": f"{verdict_type} 的类型画像与模型 A 功能位次一致。", "passage_ids": [profile_id]}]
+        text = locale.pick(_FAKE_TEXT)
+        basis = [{"claim_zh": text["profile"].format(type=verdict_type), "passage_ids": [profile_id]}]
         if search_ids:
-            basis.append({"claim_zh": "检索到的理论段落支持该判断的依据。", "passage_ids": search_ids[:2]})
-        summary = "评审团围绕该类型的证据进行了讨论。" if self._input["changes"] or self._input["panel_theory_claims"] else ""
+            basis.append({"claim_zh": text["search"], "passage_ids": search_ids[:2]})
+        summary = text["summary"] if self._input["changes"] or self._input["panel_theory_claims"] else ""
         return tool_call_response((SUBMIT_TOOL_NAME, {"theory_basis": basis, "discussion_summary_zh": summary}))
 
 

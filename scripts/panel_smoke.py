@@ -12,6 +12,11 @@ scripted offline panelists. See ``.trellis/tasks/11-27-review-panel/design.md``.
 
 from __future__ import annotations
 
+import os
+# Evaluation data is Chinese; keep prompts/placeholders comparable with earlier runs.
+# Run with SOCIONICS_LANGUAGE=en to evaluate the English path instead.
+os.environ.setdefault("SOCIONICS_LANGUAGE", "zh")
+
 import argparse
 from pathlib import Path
 import sys

@@ -632,3 +632,35 @@ class QuoteContainmentDedupeTests(unittest.TestCase):
 
         result = _dedupe_quotes([Quote("乙丙", "seg_a")], [Quote("甲乙丙丁", "seg_b")])
         self.assertEqual(result, [Quote("甲乙丙丁", "seg_b")])
+
+
+class DocumentTyperLanguageTests(unittest.TestCase):
+    def _payload_with_quote(self, quote: str) -> dict:
+        return {
+            "top3": [{"type": "LII", "score": 0.8}, {"type": "ILE", "score": 0.5}, {"type": "SLI", "score": 0.2}],
+            "reasons": [{"type": "LII", "claim_zh": "claim", "quotes": [quote]}],
+            "notes_zh": "note",
+        }
+
+    def test_quote_limit_follows_language(self):
+        from socionics_agent import locale
+
+        long_quote = "x" * 300
+        with locale.use("en"):
+            document_typer.parse_document_typing(self._payload_with_quote(long_quote))
+        with locale.use("zh"):
+            with self.assertRaises(SchemaError):
+                document_typer.parse_document_typing(self._payload_with_quote(long_quote))
+
+    def test_instruction_is_english_only_under_en(self):
+        import re
+
+        from socionics_agent import locale
+
+        with locale.use("en"):
+            text = document_typer.typer_instruction()
+        self.assertIsNone(re.search(r"[一-鿿]", text))
+        self.assertIn("English", text)
+        self.assertNotIn("Chinese", text)
+        with locale.use("zh"):
+            self.assertEqual(document_typer.typer_instruction(), document_typer._TYPER_INSTRUCTION)

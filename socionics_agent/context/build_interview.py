@@ -45,6 +45,7 @@ from collections.abc import Sequence
 from typing import Any
 
 from ..probe_bank import ProbeBank, ProbeItem
+from .doc_labels import doc_labels
 from .document import RENDER_VERSION, SCHEMA_VERSION, Provenance, Segment, SubjectDocument
 
 __all__ = ["from_interview_state"]
@@ -144,10 +145,11 @@ def _subject_key(state: Any) -> str:
 
 def _accepted_fact_segment(confirmed: Any, *, subject_key: str, order: int, life_domain: str | None) -> Segment:
     fact = confirmed.fact
-    lines = [f"情境: {fact.situation}", f"行动: {fact.actual_action}"]
+    labels = doc_labels()
+    lines = [f"{labels['fact_situation']}: {fact.situation}", f"{labels['fact_action']}: {fact.actual_action}"]
     if fact.decision_factors:
-        lines.append(f"决定因素: {'、'.join(fact.decision_factors)}")
-    lines.append(f"结果: {fact.outcome}")
+        lines.append(f"{labels['fact_factors']}: {labels['fact_joiner'].join(fact.decision_factors)}")
+    lines.append(f"{labels['fact_outcome']}: {fact.outcome}")
     meta = {"life_domain": life_domain}
     return Segment.create(
         subject_key=subject_key,

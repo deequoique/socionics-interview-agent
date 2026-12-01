@@ -23,8 +23,11 @@ MAX_PER_KIND = 3
 _DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "fewshot"
 DEFAULT_EXAMPLES_PATH = _DATA_DIR / "route_examples.v1.jsonl"
 DEFAULT_EVAL_PATH = _DATA_DIR / "route_eval.v1.jsonl"
+# Extra English rows, kept apart so the reviewed Chinese bank (10 per kind) stays untouched.
+EN_EXAMPLES_PATH = _DATA_DIR / "route_examples.en.v1.jsonl"
 
 _CJK = re.compile(r"[一-鿿]+")
+_LATIN = re.compile(r"[A-Za-z]")
 _ASCII_WORD = re.compile(r"[a-z0-9']+")
 _ROUTE_KEYS = frozenset({"kind", "new_event", "correction_field", "correction_value",
                          "factual_text", "conversation_text", "target_index"})
@@ -94,6 +97,15 @@ class RouteExampleBank:
             cls._cache[key] = cls(load_records(key))
         return cls._cache[key]
 
+    @classmethod
+    def load_with_english(cls) -> "RouteExampleBank":
+        """The default bank plus the English rows (English input needs same-language examples)."""
+
+        key = Path(EN_EXAMPLES_PATH).resolve()
+        if key not in cls._cache:
+            cls._cache[key] = cls(load_records(DEFAULT_EXAMPLES_PATH) + load_records(EN_EXAMPLES_PATH))
+        return cls._cache[key]
+
     def select(self, user_text: str, k: int = FEWSHOT_K) -> tuple[RouteExample, ...]:
         """Top ``k`` by Jaccard similarity, ties by id, at most ``MAX_PER_KIND`` per kind."""
 
@@ -104,7 +116,14 @@ class RouteExampleBank:
             union = len(query | other)
             return len(query & other) / union if union else 0.0
 
-        ranked = sorted(self.examples, key=lambda e: (-score(e), e.id))
+        # For a Latin-script query, equal scores prefer rows without Chinese so an English
+        # message is not padded with arbitrary Chinese examples.
+        latin_query = bool(_LATIN.search(user_text)) and not _CJK.search(user_text)
+
+        def cjk_penalty(example: RouteExample) -> int:
+            return 1 if latin_query and _CJK.search(example.user_text) else 0
+
+        ranked = sorted(self.examples, key=lambda e: (-score(e), cjk_penalty(e), e.id))
         chosen: list[RouteExample] = []
         per_kind: dict[str, int] = {}
         for example in ranked:

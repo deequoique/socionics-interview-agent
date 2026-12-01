@@ -7,82 +7,114 @@
     {
       "code": "EIE",
       "name_zh": "感染洞察型",
-      "one_line_zh": "以外倾情感（Fe）调动现场氛围为主导表现，辅以内倾直觉（Ni）把握局势走向与长期趋势。"
+      "one_line_zh": "以外倾情感（Fe）调动现场氛围为主导表现，辅以内倾直觉（Ni）把握局势走向与长期趋势。",
+      "name_en": "Inspiring–Foreseeing type",
+      "one_line_en": "Leads with extroverted feeling (Fe), setting the mood in the room, supported by introverted intuition (Ni), which reads where a situation is heading and its long-term trends."
     },
     {
       "code": "EII",
       "name_zh": "知心构想型",
-      "one_line_zh": "以内倾伦理（Fi）判断关系与是非为主导表现，辅以外倾直觉（Ne）发散新的可能性。"
+      "one_line_zh": "以内倾伦理（Fi）判断关系与是非为主导表现，辅以外倾直觉（Ne）发散新的可能性。",
+      "name_en": "Empathizing–Envisioning type",
+      "one_line_en": "Leads with introverted ethics (Fi), judging relationships and right from wrong, supported by extroverted intuition (Ne), which opens up new possibilities."
     },
     {
       "code": "ESE",
       "name_zh": "感染安顿型",
-      "one_line_zh": "以外倾情感（Fe）调动周围氛围为主导表现，辅以内倾感觉（Si）安排舒适稳定的日常细节。"
+      "one_line_zh": "以外倾情感（Fe）调动周围氛围为主导表现，辅以内倾感觉（Si）安排舒适稳定的日常细节。",
+      "name_en": "Inspiring–Comforting type",
+      "one_line_en": "Leads with extroverted feeling (Fe), lifting the mood around them, supported by introverted sensing (Si), which arranges comfortable and stable everyday details."
     },
     {
       "code": "ESI",
       "name_zh": "知心行动型",
-      "one_line_zh": "以内倾伦理（Fi）判断人际是非为主导表现，辅以外倾感觉（Se）果断行动、维护边界。"
+      "one_line_zh": "以内倾伦理（Fi）判断人际是非为主导表现，辅以外倾感觉（Se）果断行动、维护边界。",
+      "name_en": "Empathizing–Driving type",
+      "one_line_en": "Leads with introverted ethics (Fi), judging right and wrong between people, supported by extroverted sensing (Se), which acts decisively and holds boundaries."
     },
     {
       "code": "IEE",
       "name_zh": "构想知心型",
-      "one_line_zh": "以外倾直觉（Ne）发现新的可能性为主导表现，辅以内倾伦理（Fi）体察人际关系与情感。"
+      "one_line_zh": "以外倾直觉（Ne）发现新的可能性为主导表现，辅以内倾伦理（Fi）体察人际关系与情感。",
+      "name_en": "Envisioning–Empathizing type",
+      "one_line_en": "Leads with extroverted intuition (Ne), spotting new possibilities, supported by introverted ethics (Fi), which senses relationships and feelings."
     },
     {
       "code": "IEI",
       "name_zh": "洞察感染型",
-      "one_line_zh": "以内倾直觉（Ni）把握趋势与意象为主导表现，辅以外倾情感（Fe）传递情绪与氛围。"
+      "one_line_zh": "以内倾直觉（Ni）把握趋势与意象为主导表现，辅以外倾情感（Fe）传递情绪与氛围。",
+      "name_en": "Foreseeing–Inspiring type",
+      "one_line_en": "Leads with introverted intuition (Ni), grasping trends and images, supported by extroverted feeling (Fe), which conveys emotion and atmosphere."
     },
     {
       "code": "ILE",
       "name_zh": "构想推理型",
-      "one_line_zh": "以外倾直觉（Ne）提出新想法为主导表现，辅以内倾逻辑（Ti）搭建分析框架。"
+      "one_line_zh": "以外倾直觉（Ne）提出新想法为主导表现，辅以内倾逻辑（Ti）搭建分析框架。",
+      "name_en": "Envisioning–Reasoning type",
+      "one_line_en": "Leads with extroverted intuition (Ne), putting forward new ideas, supported by introverted logic (Ti), which builds analytical frameworks."
     },
     {
       "code": "ILI",
       "name_zh": "洞察统筹型",
-      "one_line_zh": "以内倾直觉（Ni）预见趋势为主导表现，辅以外倾逻辑（Te）评估事实与效率。"
+      "one_line_zh": "以内倾直觉（Ni）预见趋势为主导表现，辅以外倾逻辑（Te）评估事实与效率。",
+      "name_en": "Foreseeing–Organizing type",
+      "one_line_en": "Leads with introverted intuition (Ni), foreseeing trends, supported by extroverted logic (Te), which weighs facts and efficiency."
     },
     {
       "code": "LIE",
       "name_zh": "统筹洞察型",
-      "one_line_zh": "以外倾逻辑（Te）组织事实与效率为主导表现，辅以内倾直觉（Ni）判断长期趋势。"
+      "one_line_zh": "以外倾逻辑（Te）组织事实与效率为主导表现，辅以内倾直觉（Ni）判断长期趋势。",
+      "name_en": "Organizing–Foreseeing type",
+      "one_line_en": "Leads with extroverted logic (Te), organizing facts and efficiency, supported by introverted intuition (Ni), which judges long-term trends."
     },
     {
       "code": "LII",
       "name_zh": "推理构想型",
-      "one_line_zh": "以内倾逻辑（Ti）搭建结构与原理为主导表现，辅以外倾直觉（Ne）探索新的可能性。"
+      "one_line_zh": "以内倾逻辑（Ti）搭建结构与原理为主导表现，辅以外倾直觉（Ne）探索新的可能性。",
+      "name_en": "Reasoning–Envisioning type",
+      "one_line_en": "Leads with introverted logic (Ti), building structure and principles, supported by extroverted intuition (Ne), which explores new possibilities."
     },
     {
       "code": "LSE",
       "name_zh": "统筹安顿型",
-      "one_line_zh": "以外倾逻辑（Te）组织事实与流程为主导表现，辅以内倾感觉（Si）维持稳定与舒适。"
+      "one_line_zh": "以外倾逻辑（Te）组织事实与流程为主导表现，辅以内倾感觉（Si）维持稳定与舒适。",
+      "name_en": "Organizing–Comforting type",
+      "one_line_en": "Leads with extroverted logic (Te), organizing facts and procedures, supported by introverted sensing (Si), which maintains stability and comfort."
     },
     {
       "code": "LSI",
       "name_zh": "推理行动型",
-      "one_line_zh": "以内倾逻辑（Ti）判断结构与规则为主导表现，辅以外倾感觉（Se）落实执行。"
+      "one_line_zh": "以内倾逻辑（Ti）判断结构与规则为主导表现，辅以外倾感觉（Se）落实执行。",
+      "name_en": "Reasoning–Driving type",
+      "one_line_en": "Leads with introverted logic (Ti), judging structure and rules, supported by extroverted sensing (Se), which carries things out."
     },
     {
       "code": "SEE",
       "name_zh": "行动知心型",
-      "one_line_zh": "以外倾感觉（Se）主动介入现实为主导表现，辅以内倾伦理（Fi）权衡人际关系。"
+      "one_line_zh": "以外倾感觉（Se）主动介入现实为主导表现，辅以内倾伦理（Fi）权衡人际关系。",
+      "name_en": "Driving–Empathizing type",
+      "one_line_en": "Leads with extroverted sensing (Se), stepping into reality proactively, supported by introverted ethics (Fi), which weighs relationships between people."
     },
     {
       "code": "SEI",
       "name_zh": "安顿感染型",
-      "one_line_zh": "以内倾感觉（Si）营造舒适稳定为主导表现，辅以外倾情感（Fe）调动周围氛围。"
+      "one_line_zh": "以内倾感觉（Si）营造舒适稳定为主导表现，辅以外倾情感（Fe）调动周围氛围。",
+      "name_en": "Comforting–Inspiring type",
+      "one_line_en": "Leads with introverted sensing (Si), creating comfort and stability, supported by extroverted feeling (Fe), which lifts the mood around them."
     },
     {
       "code": "SLE",
       "name_zh": "行动推理型",
-      "one_line_zh": "以外倾感觉（Se）主导现实行动为主导表现，辅以内倾逻辑（Ti）搭建判断依据。"
+      "one_line_zh": "以外倾感觉（Se）主导现实行动为主导表现，辅以内倾逻辑（Ti）搭建判断依据。",
+      "name_en": "Driving–Reasoning type",
+      "one_line_en": "Leads with extroverted sensing (Se), taking charge of action in the real world, supported by introverted logic (Ti), which builds the grounds for judgment."
     },
     {
       "code": "SLI",
       "name_zh": "安顿统筹型",
-      "one_line_zh": "以内倾感觉（Si）维护稳定舒适为主导表现，辅以外倾逻辑（Te）安排事务效率。"
+      "one_line_zh": "以内倾感觉（Si）维护稳定舒适为主导表现，辅以外倾逻辑（Te）安排事务效率。",
+      "name_en": "Comforting–Organizing type",
+      "one_line_en": "Leads with introverted sensing (Si), keeping things stable and comfortable, supported by extroverted logic (Te), which organizes tasks and efficiency."
     }
   ]
 }

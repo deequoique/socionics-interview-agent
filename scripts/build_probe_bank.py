@@ -12,6 +12,11 @@ No network, no LLM call: this script only merges already-produced JSON.
 
 from __future__ import annotations
 
+import os
+# Evaluation data is Chinese; keep prompts/placeholders comparable with earlier runs.
+# Run with SOCIONICS_LANGUAGE=en to evaluate the English path instead.
+os.environ.setdefault("SOCIONICS_LANGUAGE", "zh")
+
 import argparse
 import json
 from pathlib import Path

@@ -1,0 +1,2334 @@
+{
+ "version": "probes.v0.1",
+ "language": "en",
+ "source": "data/question-banks/probes.v0.1.json",
+ "note": "English translations of expected_observations markers, aligned by item_id and list position; attitudes live in the source file.",
+ "items": {
+  "probe_core_24q_q01": {
+   "markers": [
+    "spatial boundaries",
+    "noticing encroachment",
+    "both parties' perspectives"
+   ]
+  },
+  "probe_core_24q_q02": {
+   "markers": [
+    "pursuing goals",
+    "conflict",
+    "competition",
+    "way of acting"
+   ]
+  },
+  "probe_core_24q_q03": {
+   "markers": [
+    "objections",
+    "defending one's interests",
+    "way of confronting"
+   ]
+  },
+  "probe_core_24q_q04": {
+   "markers": [
+    "bodily sensations",
+    "bodily preferences",
+    "sensory experience"
+   ]
+  },
+  "probe_core_24q_q05": {
+   "markers": [
+    "definition of comfort",
+    "physical state",
+    "ways of relaxing"
+   ]
+  },
+  "probe_core_24q_q06_a": {
+   "markers": [
+    "spatial design",
+    "arrangement of functions",
+    "delegation and control",
+    "maintenance cost"
+   ]
+  },
+  "probe_core_24q_q06_b": {
+   "markers": [
+    "spatial design",
+    "arrangement of functions",
+    "delegation and control",
+    "maintenance cost"
+   ]
+  },
+  "probe_core_24q_q07": {
+   "markers": [
+    "emotional expression",
+    "effect on others",
+    "way of expressing"
+   ]
+  },
+  "probe_core_24q_q08": {
+   "markers": [
+    "noticing others' feelings",
+    "improving someone's mood",
+    "emotional signals"
+   ]
+  },
+  "probe_core_24q_q09": {
+   "markers": [
+    "expressing emotion openly",
+    "appropriateness to the occasion",
+    "group atmosphere"
+   ]
+  },
+  "probe_core_24q_q10": {
+   "markers": [
+    "definition of morality",
+    "personal standards",
+    "source of standards",
+    "sharing one's moral views"
+   ]
+  },
+  "probe_core_24q_q11": {
+   "markers": [
+    "likes and dislikes",
+    "evaluation of relationships",
+    "consequences for relationships"
+   ]
+  },
+  "probe_core_24q_q12": {
+   "markers": [
+    "building closeness",
+    "standards of intimacy",
+    "feedback in relationships"
+   ]
+  },
+  "probe_core_24q_q13": {
+   "markers": [
+    "potential",
+    "likelihood of success",
+    "qualities and resources",
+    "opportunity factors"
+   ]
+  },
+  "probe_core_24q_q14_a": {
+   "markers": [
+    "associations",
+    "thought process",
+    "comparison with others' associations"
+   ]
+  },
+  "probe_core_24q_q14_b": {
+   "markers": [
+    "associations",
+    "thought process",
+    "comparison with others' associations"
+   ]
+  },
+  "probe_core_24q_q15": {
+   "markers": [
+    "new hobbies",
+    "spotting opportunities",
+    "screening opportunities"
+   ]
+  },
+  "probe_core_24q_q16": {
+   "markers": [
+    "how people change",
+    "personal growth",
+    "impact of events",
+    "noticing change"
+   ]
+  },
+  "probe_core_24q_q17": {
+   "markers": [
+    "timing of action",
+    "waiting",
+    "changes in the environment",
+    "degree of preparedness"
+   ]
+  },
+  "probe_core_24q_q18": {
+   "markers": [
+    "predicting developments",
+    "environmental trends",
+    "observing patterns",
+    "clues to development"
+   ]
+  },
+  "probe_core_24q_q19": {
+   "markers": [
+    "definition of categories",
+    "function of categorizing",
+    "uses",
+    "examples of categories"
+   ]
+  },
+  "probe_core_24q_q20": {
+   "markers": [
+    "definition of hierarchy",
+    "how the system operates",
+    "necessity of compliance",
+    "organizational examples"
+   ]
+  },
+  "probe_core_24q_q21": {
+   "markers": [
+    "consistency",
+    "contradiction",
+    "earlier and later statements",
+    "complex experiences"
+   ]
+  },
+  "probe_core_24q_q22": {
+   "markers": [
+    "quality of work",
+    "quality of goods",
+    "results",
+    "practicality",
+    "value for money"
+   ]
+  },
+  "probe_core_24q_q23": {
+   "markers": [
+    "criteria for career success",
+    "public evaluation",
+    "exceptions to the criteria",
+    "limits of applicability"
+   ]
+  },
+  "probe_core_24q_q24": {
+   "markers": [
+    "expert judgment",
+    "verifying skills",
+    "achievements",
+    "track record",
+    "differences between fields"
+   ]
+  },
+  "probe_augusta_te_a": {
+   "markers": [
+    "Compares output with input",
+    "Actively looks for factors affecting efficiency",
+    "Measures effectiveness with concrete results"
+   ]
+  },
+  "probe_augusta_te_b": {
+   "markers": [
+    "Breaks tasks down and plans steps first",
+    "Adjusts the workflow according to progress",
+    "Compares the practical effect of different approaches"
+   ]
+  },
+  "probe_augusta_te_c": {
+   "markers": [
+    "Organizes requirements into clear steps",
+    "Checks whether others really understand the requirements",
+    "Corrects deviations promptly when needed"
+   ]
+  },
+  "probe_augusta_te_d": {
+   "markers": [
+    "Distinguishes appropriate levels of effort",
+    "Watches for signs of overwork or insufficient effort",
+    "Does not treat constant busyness as the only standard"
+   ]
+  },
+  "probe_augusta_te_e": {
+   "markers": [
+    "Attends to whether movements and methods are efficient and economical",
+    "Compares skilled and unskilled performance",
+    "Is concretely aware of own performance"
+   ]
+  },
+  "probe_augusta_fe_a": {
+   "markers": [
+    "Observes how emotions affect daily state",
+    "Distinguishes inner state from outward display",
+    "Notices behavioral differences that emotional changes bring"
+   ]
+  },
+  "probe_augusta_fe_b": {
+   "markers": [
+    "Values a sense of engagement while working",
+    "Uses expression to energize others",
+    "Actively creates a contagious atmosphere"
+   ]
+  },
+  "probe_augusta_fe_c": {
+   "markers": [
+    "Analyzes the causes of negative emotions",
+    "Treats emotions as signals carrying information",
+    "Draws lessons from conflict and anger"
+   ]
+  },
+  "probe_augusta_fe_d": {
+   "markers": [
+    "Sees calm as a state that can be maintained",
+    "Actively lowers tension around them",
+    "Judges when the mood needs to be eased"
+   ]
+  },
+  "probe_augusta_fe_e": {
+   "markers": [
+    "Reads emotions from tone and gestures",
+    "Notices inconsistencies before and after expression",
+    "Identifies concealed inner states"
+   ]
+  },
+  "probe_augusta_se_a": {
+   "markers": [
+    "Notices how appearance affects others' impressions",
+    "Is aware of the overall impression they give",
+    "Adjusts outward presentation to the occasion"
+   ]
+  },
+  "probe_augusta_se_b": {
+   "markers": [
+    "Treats money as a resource and a condition for action",
+    "Assesses the risks taken to gain benefits",
+    "Compares the costs of different economic choices"
+   ]
+  },
+  "probe_augusta_se_c": {
+   "markers": [
+    "Distinguishes near-term from long-term material goals",
+    "Checks whether goals match real conditions",
+    "Assesses whether a goal is worth sustained investment"
+   ]
+  },
+  "probe_augusta_se_d": {
+   "markers": [
+    "Attends to image, order and execution",
+    "Observes who can get things done",
+    "Can organize own and others' actions"
+   ]
+  },
+  "probe_augusta_se_e": {
+   "markers": [
+    "Distinguishes willingness from actual ability to act",
+    "Looks for alternatives when blocked",
+    "Uses results to test whether persistence works"
+   ]
+  },
+  "probe_augusta_ne_a": {
+   "markers": [
+    "Reflects on the fundamental meaning behind life",
+    "Compares personal meaning with shared goals",
+    "Links abstract ideas to real life"
+   ]
+  },
+  "probe_augusta_ne_b": {
+   "markers": [
+    "Judges room for development from potential and conditions",
+    "Distinguishes current ability from long-term possibility",
+    "Does not readily write someone off as hopeless"
+   ]
+  },
+  "probe_augusta_ne_c": {
+   "markers": [
+    "Attends to both conditions for growth and limitations",
+    "Finds directions for improvement in shortcomings",
+    "Also identifies and uses existing strengths"
+   ]
+  },
+  "probe_augusta_ne_d": {
+   "markers": [
+    "Evaluates the value and growth potential of ideas",
+    "Distinguishes opportunities worth trying from fantasy",
+    "Does not dismiss new ideas on practical difficulty alone"
+   ]
+  },
+  "probe_augusta_ne_e": {
+   "markers": [
+    "Grasps the core features behind things",
+    "Understands specific phenomena within an overall framework",
+    "Adjusts how they learn and act accordingly"
+   ]
+  },
+  "probe_augusta_ti_a": {
+   "markers": [
+    "Distinguishes basic needs from personal preferences",
+    "Assesses how reasonable it is to depend on others",
+    "Identifies insufficient support or excessive dependence"
+   ]
+  },
+  "probe_augusta_ti_b": {
+   "markers": [
+    "Analyzes how influence and status form",
+    "Weighs the costs of forceful methods",
+    "Cares more about long-term trust and practical effect"
+   ]
+  },
+  "probe_augusta_ti_c": {
+   "markers": [
+    "Builds order through positions and division of roles",
+    "Explains the relationships behind an arrangement",
+    "Does not equate neatness and order with being unchanging"
+   ]
+  },
+  "probe_augusta_ti_d": {
+   "markers": [
+    "Explains how hierarchy allocates responsibility and authority",
+    "Judges when clear superior-subordinate roles are needed",
+    "Attends to whether the system is also fair"
+   ]
+  },
+  "probe_augusta_ti_e": {
+   "markers": [
+    "Judges claims by internal consistency",
+    "Breaks down the relationship between conclusion and grounds",
+    "Compares reasonable and unreasonable cases"
+   ]
+  },
+  "probe_augusta_fi_a": {
+   "markers": [
+    "Distinguishes closeness, distance and polite distance",
+    "Adjusts how they interact according to the relationship",
+    "Explains the specific reasons for adjusting distance"
+   ]
+  },
+  "probe_augusta_fi_b": {
+   "markers": [
+    "Distinguishes liking, attraction and long-term companionship",
+    "Explains how personal preferences form",
+    "Discusses conflicts between fairness and personal desire"
+   ]
+  },
+  "probe_augusta_fi_c": {
+   "markers": [
+    "Explains the basis for judging right and wrong",
+    "Distinguishes the consequences of an act from the possibility of reform",
+    "Considers which situations are hard to redeem"
+   ]
+  },
+  "probe_augusta_fi_d": {
+   "markers": [
+    "Attends to how relationships shape personal choices",
+    "Distinguishes family, friendship and romantic relationships",
+    "Compares the long-term value of different relationships"
+   ]
+  },
+  "probe_augusta_fi_e": {
+   "markers": [
+    "Assesses the opportunities and effects of new relationships",
+    "Trades off widening the circle against deepening relationships",
+    "Explains priorities in cultivating relationships"
+   ]
+  },
+  "probe_augusta_si_a": {
+   "markers": [
+    "Observes the lasting effect of the environment on habits",
+    "Uses a change of setting to help change behavior",
+    "Gives examples of the environment shaping life"
+   ]
+  },
+  "probe_augusta_si_b": {
+   "markers": [
+    "Turns health management into daily arrangements",
+    "Explains how they look after body and mind",
+    "Adjusts the pace of life promptly according to risk"
+   ]
+  },
+  "probe_augusta_si_c": {
+   "markers": [
+    "Distinguishes comfortable experience from excessive pursuit",
+    "Observes how discomfort affects choices",
+    "Explains the boundary between enjoyment and restraint"
+   ]
+  },
+  "probe_augusta_si_d": {
+   "markers": [
+    "Attends to whether the overall presentation is coordinated",
+    "Explains how details together form the experience",
+    "Compares beauty, practicality and expressive effect"
+   ]
+  },
+  "probe_augusta_si_e": {
+   "markers": [
+    "Describes concrete conditions in the environment",
+    "Links the environment to states such as focus and relaxation",
+    "Proposes actionable improvements"
+   ]
+  },
+  "probe_augusta_ni_a": {
+   "markers": [
+    "Connects past experience to current choices",
+    "Considers how future expectations shape action",
+    "Can explain how a time perspective shapes life"
+   ]
+  },
+  "probe_augusta_ni_b": {
+   "markers": [
+    "Understands life situations through a sense of stages",
+    "Attends to how turning points and accumulation bring change",
+    "Can explain how a sense of stage affects choices"
+   ]
+  },
+  "probe_augusta_ni_c": {
+   "markers": [
+    "Infers where events are heading from signs",
+    "Keeps watching change rather than only the outcome",
+    "Adjusts plans and investment as things develop"
+   ]
+  },
+  "probe_augusta_ni_d": {
+   "markers": [
+    "Notices the faster and slower pace of life",
+    "Links density of activity to the experience of time",
+    "Can explain why people's sense of time differs"
+   ]
+  },
+  "probe_augusta_ni_e": {
+   "markers": [
+    "Analyses the sources of anxiety and hurry",
+    "Distinguishes positive from negative expectations",
+    "Evaluates when these states are helpful"
+   ]
+  },
+  "probe_authored_ti_vulnerable_vs_suggestive_01": {
+   "a": {
+    "markers": [
+     "Treats discussion of rules, categories or definitions as a source of pressure and hurries back to concrete tasks",
+     "When others point out inconsistent steps, stresses \"finish it first, sort it out later\" or avoids breaking things down further",
+     "When asked for grounds, gives scattered examples and is reluctant to build a unified criterion"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Actively asks someone good at sorting things out to explain principles, boundaries and criteria",
+     "Is visibly reassured by a clear framework and adjusts own approach accordingly",
+     "Asks why different cases belong in different categories rather than just following instructions"
+    ]
+   }
+  },
+  "probe_authored_ti_vulnerable_vs_suggestive_02": {
+   "a": {
+    "markers": [
+     "When procedures contradict each other, tends to bypass the conflicting rules, find an ad hoc workaround or leave the ruling to someone else",
+     "Rarely compares on own initiative whether the various rules can hold together",
+     "When discussing details, may show worry about being faulted or required to be consistent"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Looks for someone who can explain the whole procedure, a formal explanation or an existing example",
+     "Wants help clarifying the priority, scope and exceptions of rules",
+     "After getting an explanation, follows that structure fairly steadily and can restate the key boundaries to others"
+    ]
+   }
+  },
+  "probe_authored_ti_vulnerable_vs_suggestive_03": {
+   "a": {
+    "markers": [
+     "Given a task of organizing experience into hierarchies, terms or reusable templates, tends to procrastinate, narrow the scope or deliver only the surface form",
+     "Prefers handling things by familiar cases rather than explaining the structure the cases share",
+     "If pressed on classification grounds, may shift to results, personal habit or the specific situation"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Asks for help turning scattered experience into clear categories, steps or templates",
+     "Values the order provided by ready-made norms, diagrams, tables of contents or manuals",
+     "Improves grasp by checking terms and boundaries with others rather than deciding alone"
+    ]
+   }
+  },
+  "probe_authored_ti_mobilising_vs_demonstrative_01": {
+   "a": {
+    "markers": [
+     "Recalls consulting someone familiar with rules, procedures or professional frameworks in order to make something clear",
+     "Values having a reliable explanation, classification or criterion before feeling sure enough to act",
+     "May describe repeatedly checking conceptual boundaries and worrying about not understanding rigorously enough"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Naturally points out mixed-up definitions, contradictions or misclassification",
+     "Usually does the sorting out while handling the matter and does not treat building a framework as a goal needing others' support",
+     "Narrative focuses on how things move forward and does not necessarily showcase own analysis"
+    ]
+   }
+  },
+  "probe_authored_ti_mobilising_vs_demonstrative_02": {
+   "a": {
+    "markers": [
+     "Mentions actively seeking examples, manuals, knowledgeable people or ready-made standards to confirm that the approach holds up",
+     "Acts with clearly more confidence once given clear steps, principles or grounds for judgment",
+     "May stress wanting someone to check for omissions, exception conditions or whether a derivation holds"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Quickly breaks down problems, organizes conditions and exceptions on own, and forms a workable plan as needed",
+     "Is confident about loopholes or incompatibilities in rules but usually does not deliberately seek approval",
+     "If asking for help, does so mainly because of lacking resources, authority or information, not because others must supply the framework of thought"
+    ]
+   }
+  },
+  "probe_authored_ti_mobilising_vs_demonstrative_03": {
+   "a": {
+    "markers": [
+     "Describes wanting others' explanations to confirm \"why this counts and that does not\"",
+     "Readily remembers asking someone to review the grounds, discuss borderline cases or find an authoritative source",
+     "Once given a clear criterion, is often willing to apply it conscientiously or help keep things consistent"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Naturally spots unstable classification criteria, conclusions that exceed premises or inconsistent application of rules",
+     "Can offer a concise correction but does not necessarily invest much effort in getting everyone to accept the same criterion",
+     "Often treats this sorting out as a side ability for solving the trouble at hand"
+    ]
+   }
+  },
+  "probe_authored_ti_mobilising_vs_demonstrative_04": {
+   "a": {
+    "markers": [
+     "Mentions that when learning or taking over a new task, actively asks others to explain the principles, hierarchy and scope of application",
+     "Shows clear concern about whether they can master a stable, reusable method of judgment",
+     "May feel stuck when a rule is explained vaguely and dares to proceed only after clarification"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Quickly sees how a system is organized and its implicit premises while actually working with it",
+     "Even when instructions are incomplete, can often infer the rough structure alone and carry on with the task",
+     "Does not necessarily express own understanding as a systematic explanation unless needed to correct errors or reduce complexity on the spot"
+    ]
+   }
+  },
+  "probe_authored_te_vulnerable_vs_suggestive_01": {
+   "a": {
+    "markers": [
+     "Recalls looking things up, comparing prices, calculating or setting out steps as a hassle, and tends to put it off, bypass it or rely on familiar ways",
+     "Gets tense or defensive when others offer data, experience or efficiency advice, finding it too much or hard to judge",
+     "Afterwards rarely asks on own initiative \"how could this be done faster, cheaper, more effectively\" and may end the question by personal preference or outside rules"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Actively seeks someone familiar with the market, procedures or tools and asks them for a workable method",
+     "Remembers and adopts concrete information from others, such as prices, channels, steps, deadlines or experience",
+     "Is visibly reassured by clear advice and stresses \"it's fine as long as someone tells me what to do\""
+    ]
+   }
+  },
+  "probe_authored_te_vulnerable_vs_suggestive_02": {
+   "a": {
+    "markers": [
+     "Faced with new tools or procedures at work, study or in life, tends to touch them as little as possible, wait for others to handle them, or do only the bare minimum",
+     "Is unwilling to keep comparing the actual effect of different options and may give up trying for fear of making mistakes",
+     "May not take in specific operations and conditions smoothly when others explain, and rarely verifies or optimizes on own afterwards"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Asks a reliable person to demonstrate, recommend or confirm the most practical way of doing things",
+     "Pays attention to which steps work, which resources are worth using and how to avoid detours",
+     "After receiving outside guidance, is willing to follow it and may go on to ask about better options"
+    ]
+   }
+  },
+  "probe_authored_te_vulnerable_vs_suggestive_03": {
+   "a": {
+    "markers": [
+     "When a partner asks for an account of progress, cost, output or next steps, easily feels rushed or uncomfortable",
+     "May avoid quantifying, recording and reviewing, leaving details to others or giving only vague answers",
+     "Even when a problem causes losses, may be unwilling to spend long tracing causes and ways to improve"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Wants someone to help clarify the current situation, priorities and concrete remedial steps",
+     "Is glad to hear experienced people's judgment on resources, scheduling or ways of carrying out the work",
+     "Narrative highlights how realistic reference points from others let them keep moving forward"
+    ]
+   }
+  },
+  "probe_authored_te_vulnerable_vs_suggestive_04": {
+   "a": {
+    "markers": [
+     "Faced with contradictory recommendations, quotes, reviews or experiences, easily becomes weary, doubtful or simply stops comparing",
+     "May rely on acquaintances to decide for them, or end the choice quickly for reasons unrelated to actual effect",
+     "Rarely builds own ways of judging information reliability, value for money or execution risk"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Actively finds trustworthy sources or experienced people to help screen options and explain the differences",
+     "Wants clear comparison grounds and recommendations and forms an action plan from them",
+     "Expresses the importance of reliable, practical advice, especially when unsure"
+    ]
+   }
+  },
+  "probe_authored_te_mobilising_vs_demonstrative_01": {
+   "a": {
+    "markers": [
+     "Talks about actively consulting more experienced people, looking for authoritative practices or asking someone to check",
+     "Values finding a method that is \"reliable, effective and doable\" before feeling confident",
+     "Often describes putting a learned method to use immediately to improve performance and cares whether the result is recognized"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Naturally and quickly explains how to judge whether a plan works, without treating it as something others need to teach",
+     "Focuses on directly handling resource, step, cost or output problems when necessary",
+     "Speaks of own way of handling things in an ordinary tone and seldom talks about seeking recognition or proving ability"
+    ]
+   }
+  },
+  "probe_authored_te_mobilising_vs_demonstrative_02": {
+   "a": {
+    "markers": [
+     "Describes proactively catching up, practicing, organizing materials or seeking hands-on opportunities so as not to hold others back",
+     "Shows strong personal investment in efficiency, proficiency and measurable results",
+     "May mention wanting to be more capable under pressure and treats one successful execution as important encouragement"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Describes optimization as a supporting step done along the way, not a focus of personal growth",
+     "Clearly points out redundant steps, wasted resources or unrealistic aspects and directly offers alternatives",
+     "Cares more about whether things are properly moved forward and rarely stresses having honed skills specifically for it"
+    ]
+   }
+  },
+  "probe_authored_te_mobilising_vs_demonstrative_03": {
+   "a": {
+    "markers": [
+     "Mentions checking with experienced hands, clients, peers or public material on real conditions and feasible paths",
+     "Faced with uncertain figures, conditions or operational details, tends to obtain credible grounds first",
+     "Treats outside feedback as an important source for calibrating own approach and gaining confidence"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Quickly filters out irrelevant information and grasps the key facts sufficient to act",
+     "May explain how existing experience is used to judge information reliability, without especially craving others' endorsement",
+     "Arranges next steps pragmatically even with incomplete information and corrects them when needed"
+    ]
+   }
+  },
+  "probe_authored_te_mobilising_vs_demonstrative_04": {
+   "a": {
+    "markers": [
+     "Stresses having taken on execution, follow-up and review in order to get things done",
+     "Watches results, speed, input and return, and gains confirmation of \"I can do it\" from them",
+     "If results are poor, often says the method, knowledge or hands-on skill must be shored up next time"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Calmly describes how to reallocate people, time or materials according to actual constraints",
+     "Can directly deal with the parts that are not working and does not turn review into self-proof or anxiety about ability",
+     "Usually shows judgment about cost, efficiency and feasibility only when the task requires it"
+    ]
+   }
+  },
+  "probe_authored_fi_vulnerable_vs_suggestive_01": {
+   "a": {
+    "markers": [
+     "Avoids stating clearly how close or distant they are to others",
+     "Rarely checks or deals with it on own initiative when a relationship changes",
+     "More often ends the topic with phrases like \"let's leave it at that\" or \"I don't want to complicate things\""
+    ]
+   },
+   "b": {
+    "markers": [
+     "Actively asks a trusted person to confirm where the relationship and feelings stand",
+     "Wants concrete advice on how to maintain, repair or advance the relationship",
+     "Is visibly more at ease after receiving others' comfort and a clear response"
+    ]
+   }
+  },
+  "probe_authored_fi_vulnerable_vs_suggestive_02": {
+   "a": {
+    "markers": [
+     "In conflicts between friends, is unwilling to judge who is closer or more trustworthy",
+     "May keep a distance, change the subject or wait for things to blow over",
+     "Rarely expresses own assessment of the two parties' relationship"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Asks people who know both sides about the situation or seeks advice on how to handle it",
+     "Values others' judgment on where the relationship is heading and their reassurance",
+     "May ask others to pass on a message, ease the atmosphere or confirm whether their own approach is appropriate"
+    ]
+   }
+  },
+  "probe_authored_fi_vulnerable_vs_suggestive_03": {
+   "a": {
+    "markers": [
+     "Tends to put off refusing others, setting limits on how to get along or voicing dissatisfaction",
+     "Tends to reduce contact rather than state the problem in the relationship directly",
+     "Afterwards rarely reviews what state the relationship between the two is actually in"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Finds a trustworthy person to rehearse or discuss how to express boundaries",
+     "Wants clear feedback about the other person's attitude toward the relationship",
+     "Finds it easier to say their true feelings and demands with others' help"
+    ]
+   }
+  },
+  "probe_authored_fi_vulnerable_vs_suggestive_04": {
+   "a": {
+    "markers": [
+     "Maintains basic courtesy and cooperation in daily dealings but rarely brings up how deep the relationship is",
+     "Usually responds to others by getting things done, keeping in touch or offering practical help",
+     "When asked about their feelings or how the relationship is defined, may answer briefly, vaguely or turn to concrete matters"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Actively attends to and discusses whether they are close, trusting and valued",
+     "Needs relationship confirmation from the other's words, attitude or third-party feedback",
+     "Often treats warmth, understanding and clear responses in a relationship as important support"
+    ]
+   }
+  },
+  "probe_authored_fi_mobilising_vs_demonstrative_01": {
+   "a": {
+    "markers": [
+     "Recalls how they checked with a trusted person whether they were close and whether to keep in contact",
+     "When a relationship becomes delicate, cares about getting a clear response, advice or assurance",
+     "Describes efforts to make amends, express goodwill or build a firmer bond"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Can state fairly accurately the original closeness and boundaries between the two sides, usually without needing others to judge for them",
+     "Naturally adjusts contact frequency, wording or distance when handling things, without necessarily explaining",
+     "Narrative often focuses on seeing how the relationship has changed rather than seeking confirmation or working on the relationship itself"
+    ]
+   }
+  },
+  "probe_authored_fi_mobilising_vs_demonstrative_02": {
+   "a": {
+    "markers": [
+     "Treats repairing misunderstandings, sustaining affection or making the other feel valued as something to be done conscientiously",
+     "May deliberate repeatedly over how to apologize, explain, show concern or arrange a one-on-one talk",
+     "If unsure of the other's real feelings, readily mentions asking acquaintances or hoping the other will state a clear attitude"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Quickly and finely grasps who is hurt more, who is merely being polite and whether a misunderstanding can be repaired",
+     "Handles it in a suitable but restrained way and does not treat maintaining the relationship as a long-term task that must be invested in",
+     "Can accept a relationship fading naturally and rarely describes needing outside encouragement to act"
+    ]
+   }
+  },
+  "probe_authored_fi_mobilising_vs_demonstrative_03": {
+   "a": {
+    "markers": [
+     "On entering a new circle, pays attention to whether they can build reliable, sincere ties with particular individuals",
+     "May use mutual acquaintances, private talks or others' feedback to confirm who is trustworthy and whom to get close to",
+     "Describes attempts to fit in or become someone's truly close person, and the encouragement or setbacks that resulted"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Effortlessly recognizes the existing cliques, private alliances and the real closeness of different people in the circle",
+     "Usually is not eager to place self in a particular relationship; moves closer or keeps distance naturally as appropriate",
+     "Rarely treats others' acceptance as key support needed for action in the narrative"
+    ]
+   }
+  },
+  "probe_authored_fi_mobilising_vs_demonstrative_04": {
+   "a": {
+    "markers": [
+     "When a friend is torn between two sides, tends to take careful account of promises, old ties and who will be hurt",
+     "Actively looks for more humane wording or arrangements and hopes to be understood by those involved",
+     "May mention worrying whether they have done enough or let someone down"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Clearly distinguishes real friendship, surface politeness and behavior that exploits a relationship",
+     "Judges concisely by closeness, degree of trust and existing commitments without much explanation",
+     "Even when seeing through everyone's thinking, may do only what is necessary and not be keen to mediate and keep everyone's relationships together"
+    ]
+   }
+  },
+  "probe_authored_fe_vulnerable_vs_suggestive_01": {
+   "a": {
+    "markers": [
+     "Feels uncomfortable when the group mood becomes noticeably heated, excited or dramatic",
+     "Rarely lifts others' emotions on own initiative and avoids openly expressing strong feelings",
+     "Tends to turn attention back to the matter itself or wait for the mood to settle on its own"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Recalls how others helped them get into the right state, liven up the atmosphere or ease tension",
+     "Values having people around who naturally express enthusiasm, humor and emotional appeal",
+     "May actively approach such people and use their displays to regulate own state"
+    ]
+   }
+  },
+  "probe_authored_fe_vulnerable_vs_suggestive_02": {
+   "a": {
+    "markers": [
+     "Feels pressure when needing to rally others, create a lively atmosphere or show enthusiasm in public",
+     "May use brief, restrained expression, finish the task quickly and retreat to a bystander position",
+     "Does not readily use exaggerated tone, theatrical gestures or sustained interaction to influence the group mood"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Describes how they look for people good at stirring up the atmosphere to help with activities",
+     "Is willing to let others host, liven up the occasion or voice the group's feelings",
+     "Can explain how these people's performance helps them become more engaged, relaxed or motivated"
+    ]
+   }
+  },
+  "probe_authored_fe_vulnerable_vs_suggestive_03": {
+   "a": {
+    "markers": [
+     "Easily withdraws or keeps distance when faced with others' strong, direct or sustained emotional expression",
+     "May be unsure how to respond to others' excitement, anger, sadness or enthusiasm",
+     "Tends to substitute practical help, brief replies or silence for emotional synchronization"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Actively looks for people who can understand and respond to their feelings",
+     "Values whether the other gives warmth, encouragement, empathy or reassurance in time",
+     "May recall how they sought emotional uplift and confirmation from others"
+    ]
+   }
+  },
+  "probe_authored_fe_vulnerable_vs_suggestive_04": {
+   "a": {
+    "markers": [
+     "Feels unnatural when needing to express personal enthusiasm, create emotional appeal or make others clearly feel their attitude",
+     "May worry that their expression is excessive, out of control or comes across as contrived",
+     "Relies more on factual explanation, supportive action or quiet companionship to express a stance"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Notices and remembers who can express attitudes naturally, sincerely and with emotional appeal",
+     "May ask such people to help convey the mood, rally members or handle the emotional side of public occasions",
+     "Believes that with such help they find it easier to show commitment, excitement or support"
+    ]
+   }
+  },
+  "probe_authored_fe_mobilising_vs_demonstrative_01": {
+   "a": {
+    "markers": [
+     "Mentions relying on charismatic, atmosphere-setting people present to lift them or to gauge the mood of the occasion",
+     "Describes first watching others' reactions and then deciding whether to open up",
+     "If met with an enthusiastic response, becomes clearly more engaged and treats that response as important support"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Describes quickly seeing where the room has gone cold and who is awkward, and adjusting the pace naturally",
+     "Can ease people with jokes, tone, expression or a change of topic, without needing others to take the lead",
+     "Narrative focuses on how they handle the situation rather than on whether they receive encouragement"
+    ]
+   }
+  },
+  "probe_authored_fe_mobilising_vs_demonstrative_02": {
+   "a": {
+    "markers": [
+     "Stresses wanting someone to clearly express welcome, approval, excitement or resonance so that they can get into the right state more easily",
+     "May mention worrying that their enthusiasm is out of place and so waits for others to signal",
+     "In retrospect values the feeling of being caught and carried along and the added drive that followed"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Describes controlling the intensity of display according to the audience and occasion, actively tightening or loosening emotion when needed",
+     "Can maintain a suitable interactive warmth or keep the conversation moving even without an enthusiastic response",
+     "Treats visible emotional expression as a usable means and adjusts it according to its effect"
+    ]
+   }
+  },
+  "probe_authored_fe_mobilising_vs_demonstrative_03": {
+   "a": {
+    "markers": [
+     "Mentions that under heavy pressure and low morale, needs companions' encouragement, positive responses or shared commitment to pick themselves up",
+     "May actively seek out people who lift spirits, lively settings or clear emotional support",
+     "After receiving such support, usually becomes more willing to perform, take on responsibility or persevere"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Mentions being able to judge when to encourage and when to cool things down, and uses different wording for different people",
+     "Can steady the team's state without especially advertising own needs",
+     "Narrative often shows concrete command of the group's reactions, pace and sense of proportion"
+    ]
+   }
+  },
+  "probe_authored_fe_mobilising_vs_demonstrative_04": {
+   "a": {
+    "markers": [
+     "Cares whether their reaction might dampen the mood and wants someone to help confirm a suitable way of expressing it",
+     "May first suppress or tentatively test their expression and wait for others to signal safety and acceptance",
+     "Describes others' comfort, teasing or warm response as key to recovering their state"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Describes quickly assessing the impact of public expression and deliberately choosing to play it down, redirect or stop short",
+     "Can look after the occasion without necessarily revealing own inner fluctuations",
+     "Even when own emotion is strong, stresses control of the pace of the occasion and handling of others' states"
+    ]
+   }
+  },
+  "probe_authored_ni_vulnerable_vs_suggestive_01": {
+   "a": {
+    "markers": [
+     "Avoids talking about how things will develop months or years from now",
+     "Feels uneasy about uncertain directions and tends to pull attention back to the task at hand",
+     "Rarely identifies turning points, potential consequences or a suitable pace of advancement on own initiative",
+     "May realize only afterwards that some trends had been continuing for some time"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Actively asks others for their judgment on how things will go, the key turning points and possible outcomes",
+     "Wants help seeing the timing, the pace of development and longer-term impact clearly",
+     "Draws on trusted people's advice on \"what to do now and when to do it\"",
+     "Shows clear trust in and reliance on people who can judge the overall course of events"
+    ]
+   }
+  },
+  "probe_authored_ni_vulnerable_vs_suggestive_02": {
+   "a": {
+    "markers": [
+     "Is unwilling to set clear expectations for the more distant future, believing predictions are error-prone or unnecessary",
+     "Focuses on immediately actionable steps rather than where things will end up",
+     "Faced with multiple possible developments, tends to postpone judgment, narrow the problem or leave it to real results to test",
+     "Shows little interest in reviewing long-term trends, predicting critical points or estimating duration"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Finds people to work through the course of events and potential turning points together",
+     "Often asks when a choice will take effect or how long a trend can continue",
+     "When unable to see long-range change, wants a concise and confident judgment of direction",
+     "Usually finds it easier to act with confidence after getting an account of the path and timing of development"
+    ]
+   }
+  },
+  "probe_authored_ni_vulnerable_vs_suggestive_03": {
+   "a": {
+    "markers": [
+     "Finds it burdensome to wait for things to unfold naturally, catch long-term trends or guess the final outcome",
+     "May underestimate the impact of delay, cumulative change or missed timing",
+     "Tends to wait until the situation becomes clear before acting rather than adjusting plans in advance according to trends",
+     "Rarely gives a coherent timeline or staged expectations when talking about future arrangements"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Uses others to judge what stage something is at and what change may appear next",
+     "Is willing to hear opinions on when risks will surface and when opportunities will ripen",
+     "When making plans, values others' reminders about pacing, order of steps and long-term consequences",
+     "Usually wants a grasp of the overall process rather than a precise prediction"
+    ]
+   }
+  },
+  "probe_authored_ni_vulnerable_vs_suggestive_04": {
+   "a": {
+    "markers": [
+     "Dislikes talking about outcomes that have not yet happened, especially personal arrangements over a longer time span",
+     "May regard such questions as excessive speculation and instead ask the other to state the concrete facts at hand",
+     "Finds it hard to describe naturally the continuous change from the current stage to the final outcome",
+     "When a situation calls for patient waiting or adjusting with the flow, tends to press for the outcome to be clarified quickly"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Asks experienced people about the stages of development, the likely end point and how long to wait",
+     "Is willing to let others help turn a vague future change into a few understandable stages",
+     "Adjusts own expectations and action plans according to others' judgment of process and timing",
+     "Finds people who can point out trends, rhythm and potential outcomes helpful or even reassuring"
+    ]
+   }
+  },
+  "probe_authored_ni_mobilising_vs_demonstrative_01": {
+   "a": {
+    "markers": [
+     "Recalls how they asked a more experienced person to confirm how things would develop next and when the key point would be",
+     "During uncertain waiting periods, repeatedly seeks the other's direction, pacing or assurance",
+     "Dares to commit to action or adjust plans only after getting a clear judgment of what follows"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Can infer the later course and key timing on own from changes along the way",
+     "Usually does not raise such judgments as something needing others' comfort or guidance",
+     "Quietly adjusts arrangements according to a sensed trend and explains briefly only when necessary"
+    ]
+   }
+  },
+  "probe_authored_ni_mobilising_vs_demonstrative_02": {
+   "a": {
+    "markers": [
+     "Treats \"is it now time to take this step\" as a matter requiring serious attention",
+     "Tends to describe actively seeking a suitable pace, building up a sense of readiness, or seizing the window after others' reminders",
+     "Stresses how missing the moment, acting too early or waiting for ripeness affected the outcome and hopes to get better at judging timing"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Naturally recognizes when things enter, stall or end a stage",
+     "Judgment of timing and cycles is fairly plain and does not necessarily call for repeated discussion or deliberate training",
+     "Can wrap up, turn or step in at the right point but does not treat this ability as a main concern"
+    ]
+   }
+  },
+  "probe_authored_ni_mobilising_vs_demonstrative_03": {
+   "a": {
+    "markers": [
+     "Values others' views on the long-term direction, the next stage or potential turning points",
+     "When facing a choice with a long time span, readily wants someone to help sort out \"what it will become later\"",
+     "If given a credible trend judgment, shows being encouraged, calibrated or more confident"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Can independently narrate the thread of long-term change, possible turning points and the basis for them",
+     "Even when seeing where things are heading, does not necessarily volunteer predictions or seek resonance",
+     "Builds judgment of future stages into practical decisions, and the narrative often centers on the matter itself"
+    ]
+   }
+  },
+  "probe_authored_ne_vulnerable_vs_suggestive_01": {
+   "a": {
+    "markers": [
+     "Feels uneasy facing a plan not yet formed or several unknown directions and tends to settle quickly on one workable approach",
+     "Rarely puts forward bold hypotheses or explores potential opportunities on own initiative and may see such discussion as unrealistic",
+     "When recalling events, focuses on eliminating risk and avoiding detours rather than uncovering new possibilities"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Actively asks a trusted person to look at what other directions are possible and expects the other to propose new ideas",
+     "Is easily drawn to imaginative people who can spot potential and is willing to use them to widen own options",
+     "When several opportunities are still unclear, is usually willing to hear different ideas first and then gradually judge which are worth trying"
+    ]
+   }
+  },
+  "probe_authored_ne_vulnerable_vs_suggestive_02": {
+   "a": {
+    "markers": [
+     "Faced with an opportunity with no clear outcome, tends to wait for more certain information or turn to tasks they feel sure about",
+     "May actively narrow the scope of discussion and be unwilling to imagine different paths of development for long",
+     "When describing experiences, often stresses which possibilities proved unreliable and how they avoided investing in them"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Asks others how this could develop further or asks them to point out opportunities they have not seen",
+     "Is usually open to new ideas and willing to learn their potential even if not acting on them right away",
+     "Inspired by others, may discover directions previously overlooked and adjust plans accordingly"
+    ]
+   }
+  },
+  "probe_authored_ne_vulnerable_vs_suggestive_03": {
+   "a": {
+    "markers": [
+     "Reacts with caution or fatigue to the many ideas others raise and tends to ask them first for clear, realistic steps",
+     "May worry that trying new directions wastes time, exposes shortcomings or brings consequences beyond control",
+     "More readily remembers reasons for rejecting or shelving new ideas than continuing to dig for possibilities in them"
+    ]
+   },
+   "b": {
+    "markers": [
+     "When unable to see a way out, actively finds people who can offer different ideas to discuss with",
+     "Wants others to help discover personal abilities, a project's potential or untapped resources",
+     "After hearing a new direction, usually does not reject it at once but asks about its room for growth and feasible next steps"
+    ]
+   }
+  },
+  "probe_authored_ne_vulnerable_vs_suggestive_04": {
+   "a": {
+    "markers": [
+     "In situations requiring unfamiliar approaches, tends to choose familiar paths unless others have shown the new approach to be reliable",
+     "May confine open-ended brainstorming to a very small scope to avoid generating too many unverified options",
+     "In retrospect cares more about controlling change and sticking to the original plan than trying different possible outcomes"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Invites others to imagine different options together and uses this to judge whether they have missed opportunities",
+     "Shows clear reliance on or appreciation for people who can offer new angles, especially when lacking direction",
+     "Even if no new option is finally adopted, feels that discussing the possibilities helped them see their choices"
+    ]
+   }
+  },
+  "probe_authored_ne_mobilising_vs_demonstrative_01": {
+   "a": {
+    "markers": [
+     "Tells how they actively asked others to brainstorm together, recommend directions or confirm whether a new attempt is worthwhile",
+     "Shows being fired up and eager to follow through on \"what else is possible\", but often develops it by drawing on others' inspiration",
+     "May mention wanting someone to see and support their not yet fully formed potential"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Naturally lists several alternative paths, hidden opportunities or directions worth developing",
+     "Usually does not treat uncovering possibilities as something needing others' encouragement but does it along the way",
+     "Narrative more likely centers on picking useful options to suit the situation than on showing how they were inspired"
+    ]
+   }
+  },
+  "probe_authored_ne_mobilising_vs_demonstrative_02": {
+   "a": {
+    "markers": [
+     "Describes that on meeting a promising but unfamiliar person or project, actively asks about the background, room for growth and others' views",
+     "Readily mentions that encouragement, being given opportunities or receiving concrete advice made them bolder about committing",
+     "Stresses wanting to develop some strength that has not yet been realized"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Quickly recognizes the extendable strengths and limits of a person or project",
+     "May explain how they quietly fit suitable people, resources or alternatives into arrangements",
+     "Does not especially need outside approval to confirm their judgment and does not necessarily cultivate such discoveries deliberately"
+    ]
+   }
+  },
+  "probe_authored_ne_mobilising_vs_demonstrative_03": {
+   "a": {
+    "markers": [
+     "Tells of actively trying new roles, tools or circles in order to open up a situation",
+     "May admit to being unsure at the start but keeps raising the effort by asking for advice, teaming up or getting feedback",
+     "Shows clear exploration and self-improvement in discovering \"what I can actually do\""
+    ]
+   },
+   "b": {
+    "markers": [
+     "Describes switching across fields and picking things up quickly as a natural ability demanded by the situation",
+     "Can clearly explain several feasible approaches but does not necessarily commit to them long term or seek recognition",
+     "Often highlights a practical grasp of windows of opportunity and of how replaceable people and resources are"
+    ]
+   }
+  },
+  "probe_authored_ne_mobilising_vs_demonstrative_04": {
+   "a": {
+    "markers": [
+     "Mentions telling scattered interests or ideas to a trusted person and using their help to screen, name or push them forward",
+     "With others' affirmation, challenge or resource support, finds it easier to turn possibilities into concrete action",
+     "May be concerned about whether they have failed to live up to some room for growth"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Easily distills several potential directions from scattered information and identifies which are mere fantasy",
+     "May privately keep several fallback options until they are needed",
+     "Does not particularly need others to confirm for them \"whether this path can be taken\""
+    ]
+   }
+  },
+  "probe_authored_si_vulnerable_vs_suggestive_01": {
+   "a": {
+    "markers": [
+     "Tells of pushing on while uncomfortable, even after the discomfort already affected work, and rarely adjusting on own initiative",
+     "Finds advice about routine, diet, temperature or rest troublesome, awkward or hard to carry out",
+     "Afterwards focuses on the task or external causes rather than summing up how to look after the body better"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Actively asks familiar people how to recover, rest or arrange daily care",
+     "Can say specifically how others' reminders, company or care helped them settle down",
+     "Tends to adopt the routine, diet and rest arrangements given by reliable people and feels reassured by them"
+    ]
+   }
+  },
+  "probe_authored_si_vulnerable_vs_suggestive_02": {
+   "a": {
+    "markers": [
+     "In unfamiliar or poor accommodation, offices or transport, tends to put up with it or avoid dealing with it rather than improving it actively",
+     "Describes environmental problems in general terms and often waits for others to handle them or for the chance to leave",
+     "Even when uncomfortable, may worry that making a request seems picky or causes trouble"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Finds someone who knows the situation to confirm how to make the environment fit for a long stay, for example asking colleagues, the landlord or family",
+     "Values the concrete arrangements others provide, such as seating, lighting, temperature, a place to rest or supplies",
+     "Relaxes visibly once looked after and remembers which measures worked for them"
+    ]
+   }
+  },
+  "probe_authored_si_vulnerable_vs_suggestive_03": {
+   "a": {
+    "markers": [
+     "Faced with recovery, upkeep or long-term life arrangements, tends to procrastinate, tough it out or deal with it passively only after problems become serious",
+     "Is reluctant to examine the link between daily rhythm and bodily reactions",
+     "If someone cares for them too much, may first show discomfort, resistance or a sense that it is unnecessary"
+    ]
+   },
+   "b": {
+    "markers": [
+     "With recurrent fatigue, disturbed sleep or slow recovery, is willing to ask a trusted person to help observe and plan",
+     "Turns others' experience into a fairly stable daily arrangement",
+     "Narrative often shows a wish for someone to provide suitable care, reminders or actionable life advice"
+    ]
+   }
+  },
+  "probe_authored_si_vulnerable_vs_suggestive_04": {
+   "a": {
+    "markers": [
+     "Can do the necessary tidying, resupplying and settling in but treats it as a chore that has to be done",
+     "Rarely discusses how to make daily life more comfortable or less effortful unless forced to deal with it",
+     "The emphasis may be on avoiding errors or finishing quickly rather than gaining stability and nourishment from it"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Actively cooperates with others to adjust living quarters, workstation or travel arrangements to make rest and recovery easier",
+     "Can specify steps taken on others' advice, such as preparing items, leaving time to rest or adjusting the pace",
+     "Keeps up the arrangements on own after improvement and sees them as an important condition for supporting own state"
+    ]
+   }
+  },
+  "probe_authored_si_mobilising_vs_demonstrative_01": {
+   "a": {
+    "markers": [
+     "Reviews where they fell short of being considerate or comfortable at the time",
+     "Mentions asking a familiar person for specific methods, reminders or demonstrations",
+     "After getting feedback, is willing to adjust routine, environment arrangements or daily habits",
+     "Usually needs outside prompting to keep it up fairly steadily"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Naturally describes how they arranged rest, food, environment or pace at the time",
+     "Needs little guidance or confirmation from others in handling these details",
+     "Often treats the related practices as incidental arrangements done along the way rather than a major achievement",
+     "May think these things are not worth special mention and even underestimates own skill"
+    ]
+   }
+  },
+  "probe_authored_si_mobilising_vs_demonstrative_02": {
+   "a": {
+    "markers": [
+     "Describes having worried about neglecting physical condition, rest or life arrangements",
+     "Actively asks others how to adjust pace, improve the environment or look after themselves",
+     "Readily remembers others' reminders and tries to put the advice into daily practice",
+     "When talking about this, focuses on whether they are doing it appropriately and whether further improvement is needed"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Directly takes practical measures to keep self or others comfortable and orderly",
+     "Can handle details such as food, rest, temperature and space without first discussing principles or asking permission",
+     "Cares more about whether things move forward smoothly than about repeatedly evaluating these arrangements themselves",
+     "May already have quietly done much caretaking work before others notice"
+    ]
+   }
+  },
+  "probe_authored_si_mobilising_vs_demonstrative_03": {
+   "a": {
+    "markers": [
+     "Mentions not always being sure in judging the effects of fatigue, diet, routine or environment",
+     "Tends to ask an experienced person what to deal with first",
+     "Treats others' concrete advice as a resource for building a stable method",
+     "May seek feedback again after carrying it out for a while to confirm whether it works"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Can quickly judge from the situation on the spot what needs adjusting and give concrete ways of handling it",
+     "Usually does not describe this judgment as difficult and does not stress how much attention it cost",
+     "Has a practical grasp of details of life rhythm, spatial arrangement or physical load",
+     "Others may find out only after seeing their actions that they had already noticed these problems"
+    ]
+   }
+  },
+  "probe_authored_si_mobilising_vs_demonstrative_04": {
+   "a": {
+    "markers": [
+     "With a clear goal or encouragement, can proactively set up a regular daily routine",
+     "Tries changing routine, diet, work intervals or spatial conditions and observes the actual effect",
+     "Values turning scattered advice into doable daily steps",
+     "May admit to having easily overlooked these issues in the past but is willing to master them gradually through practice"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Handles comfort, rhythm and daily upkeep offhand without listing them as dedicated goals",
+     "Even in complex or tense situations, naturally notices actual conditions and makes fine adjustments",
+     "Rarely credits this ability to training or others' teaching",
+     "May feel others discuss these details excessively, while they are just doing normal, easy things"
+    ]
+   }
+  },
+  "probe_authored_se_vulnerable_vs_suggestive_01": {
+   "a": {
+    "markers": [
+     "Avoids applying direct pressure or hard confrontation",
+     "Easily yields, softens or temporarily leaves when facing forceful people",
+     "Afterwards still keeps wondering whether they overstepped others' boundaries"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Actively looks for decisive people willing to push forward to help deal with the situation",
+     "Wants the other to state a position clearly, shield them from pressure or drive progress",
+     "Finds it easier to act after receiving forceful support"
+    ]
+   }
+  },
+  "probe_authored_se_vulnerable_vs_suggestive_02": {
+   "a": {
+    "markers": [
+     "Is reluctant to ask others to yield or follow their own arrangements",
+     "Tends to resolve resistance through explanation, negotiation or indirect routes",
+     "Under persistent obstruction, may give up pushing ahead rather than escalate the confrontation"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Looks for someone willing to step forward and help break through the resistance",
+     "Values whether the other person can clearly apply pressure and push others into action",
+     "Feels reassured or relieved when someone else pushes forcefully on their behalf"
+    ]
+   }
+  },
+  "probe_authored_se_vulnerable_vs_suggestive_03": {
+   "a": {
+    "markers": [
+     "Feels uncomfortable with open competition, fighting over resources or showing a tough attitude",
+     "Worries that their insistence will pressure others or provoke a bigger conflict",
+     "Prefers to accept a loss, wait for the right moment or protect themselves through rules"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Relies on a forceful person to win resources, space or clear boundaries",
+     "Admires the other person taking a decisive stand at the critical moment and bearing the pressure of confrontation",
+     "Rarely fights for things directly but actively moves close to those who can protect them and drive the situation forward"
+    ]
+   }
+  },
+  "probe_authored_se_mobilising_vs_demonstrative_01": {
+   "a": {
+    "markers": [
+     "Describes watching for others' support, approval or encouragement and gradually increasing the force of their action accordingly",
+     "When needing to hold a position, may first confirm that someone is on their side before applying pressure openly or pushing a decision",
+     "Mentions how the experience made them bolder about claiming space and resources"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Naturally explains how they judged how much force was needed and acted directly",
+     "Rarely stresses needing encouragement from others or a need to prove themselves",
+     "Cares more about whether the action works and the situation is under control than about appearing tough"
+    ]
+   }
+  },
+  "probe_authored_se_mobilising_vs_demonstrative_02": {
+   "a": {
+    "markers": [
+     "Tells how they deliberately practiced, tried out or took on more forceful actions to meet real-world pressure",
+     "May mention initial hesitation and fear of overdoing it, then building confidence through action",
+     "Tends to see the experience as a chance to train their ability to push ahead firmly"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Treats persistence, applying pressure or taking control of the scene as ordinary tools available on demand",
+     "Can say specifically when to increase force and when to back off, showing a steady sense of proportion",
+     "Is unlikely to describe the event as a major challenge to their ability or as growth training"
+    ]
+   }
+  },
+  "probe_authored_se_mobilising_vs_demonstrative_03": {
+   "a": {
+    "markers": [
+     "Describes how they drew courage and grounds for action from peers, superiors or the reactions on the spot",
+     "May first test the other side's limits, then state demands more clearly as support grows",
+     "Cares whether others see their persistence as reasonable and powerful"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Actively designs the situation, assigns roles or sets clear consequences so that others must respond",
+     "Has a clear grasp of initiative and tempo in a conflict",
+     "Takes direct responsibility for driving the situation even without others' prior approval"
+    ]
+   }
+  },
+  "probe_authored_se_mobilising_vs_demonstrative_04": {
+   "a": {
+    "markers": [
+     "Mentions later deliberately acting more firm and present to avoid being ignored or suppressed again",
+     "May describe proving they can hold their position by speaking up, stating demands clearly or taking risks",
+     "Focuses on whether they successfully mobilized their strength and got a response"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Steps up naturally to handle problems as the situation requires, without stressing personal presence or force",
+     "Usually describes the key actions, boundaries and results concisely rather than repeatedly explaining how they became stronger",
+     "Can be tough when necessary and keep a low profile when not, showing a steady sense of proportion"
+    ]
+   }
+  },
+  "probe_authored_ti_role_vs_ignoring_01": {
+   "a": {
+    "markers": [
+     "Tells of actively looking up, citing or relaying existing rules, procedures, definitions or precedents",
+     "Explains how they sorted matters into clear categories and handled them within set boundaries",
+     "Focuses on \"this way it is compliant, consistent and defensible\" and may ask the relevant people to confirm the standard"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Naturally sees the structure, boundaries and key conditions among matters, but does not necessarily show off this judgment",
+     "Adjusts the course of action to the people, resources, goals and constraints at the time",
+     "Focuses on making the arrangement actually work; points out the problem briefly only when a contradiction or misunderstanding arises"
+    ]
+   }
+  },
+  "probe_authored_ti_role_vs_ignoring_02": {
+   "a": {
+    "markers": [
+     "Actively organizes scattered requirements into items, steps or a unified line",
+     "Uses regulations, templates, past practice or authoritative statements to support their arrangements",
+     "Description focuses on consistency, clear responsibility and being open to checking"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Does not necessarily organize things into conspicuous items, yet quickly grasps which conditions change the outcome",
+     "Rearranges priorities, division of work or exception handling as the situation changes, rather than mechanically following the old way",
+     "Description focuses on how the parts fit together, where things get stuck, and how to restore smooth flow with less intervention"
+    ]
+   }
+  },
+  "probe_authored_ti_role_vs_ignoring_03": {
+   "a": {
+    "markers": [
+     "When someone makes an exception or acts inconsistently, actively points out where it departs from existing agreements",
+     "Tends to first clarify the scope of application, exception conditions and a reusable way of handling things",
+     "Mentions using commonly accepted grounds to reduce later disputes"
+    ]
+   },
+   "b": {
+    "markers": [
+     "When facing an exception, first judges whether it truly undermines the overall arrangement, without rushing to correct it publicly",
+     "Can distinguish surface inconsistency from substantive conflict and decides by context whether to step in",
+     "Mentions keeping flexibility, reducing friction or making local corrections where necessary"
+    ]
+   }
+  },
+  "probe_authored_te_role_vs_ignoring_01": {
+   "a": {
+    "markers": [
+     "When reviewing their approach, actively explains the basis, procedure, metrics or industry practice",
+     "Tends to bring verifiable data and common standards into the account to support how they handled things",
+     "Even when unfamiliar with a task, moves forward by relying on ready-made methods, data or success cases"
+    ]
+   },
+   "b": {
+    "markers": [
+     "When reviewing their approach, emphasizes the specific constraints, resources and on-site changes at the time",
+     "Does not rely much on fixed procedures; adjusts steps and arrangements promptly according to actual feedback",
+     "Usually does not volunteer talk of method systems or common standards, but completes tasks through on-the-spot judgment"
+    ]
+   }
+  },
+  "probe_authored_te_role_vs_ignoring_02": {
+   "a": {
+    "markers": [
+     "Actively compares the cost, output, speed or reliability of different approaches",
+     "Accounts often cite checkable grounds such as data, records, norms and experience cases",
+     "In uncertain situations, tends to first look for an established solution as a reference"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Reprioritizes according to staff, time, equipment or on-site feedback",
+     "Can abandon the original plan and explain which concrete changes prompted the adjustment",
+     "Judges results more by actual effect than by whether established practice was followed"
+    ]
+   }
+  },
+  "probe_authored_te_role_vs_ignoring_03": {
+   "a": {
+    "markers": [
+     "Actively explains to others why a certain method saves time, is more stable or is more reliable",
+     "Tends to cite previously verified procedures, public sources or team conventions to drive execution",
+     "When challenged, adds specific records, results or comparisons"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Focuses more on whether the task at hand can move forward and which links are blocking results",
+     "May rarely explain their method but solves problems through a series of small adjustments",
+     "In retrospect can point out which changing conditions affected the outcome, but does not necessarily turn them into fixed rules"
+    ]
+   }
+  },
+  "probe_authored_te_role_vs_ignoring_04": {
+   "a": {
+    "markers": [
+     "Breaks tasks into steps and explains the arrangement with clear completion conditions, timing or resource requirements",
+     "Tends to refer to existing norms, records of similar projects or mature tools to estimate outcomes",
+     "Actively points out the waste, delay or duplicated effort a given arrangement might cause"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Re-estimates the time, people and resources needed as work progresses",
+     "Values currently available resources and actual obstacles more than a preset complete procedure",
+     "Can take workable action first when information is incomplete, then keep correcting based on results"
+    ]
+   }
+  },
+  "probe_authored_fi_role_vs_ignoring_01": {
+   "a": {
+    "markers": [
+     "In recalling events, actively handles them according to a clear set of principles or boundaries for getting along",
+     "Explains how they told these principles to the people concerned, or made demands based on them",
+     "When judging whether others are suitable, often cites consistent standards, promises or agreements"
+    ]
+   },
+   "b": {
+    "markers": [
+     "In recalling events, does not stress fixed standards but adjusts their approach to both sides' state and how the interaction changes",
+     "Accurately catches subtle changes in the relationship and shifts distance or manner of response without much explanation",
+     "Shows judgment more through how things were actually handled, and rarely sums it up as a universal principle"
+    ]
+   }
+  },
+  "probe_authored_fi_role_vs_ignoring_02": {
+   "a": {
+    "markers": [
+     "Actively defines which behaviors fit or violate the principles of getting along that they endorse",
+     "When describing decisions, often mentions explicit standards such as fairness, promises, propriety, loyalty or duty",
+     "May tell the person concerned directly why they accept, refuse or end an arrangement"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Flexibly judges the manner of expression and the degree of action according to the specific person, occasion and immediate reaction",
+     "Does not necessarily explain a full system of principles, but can describe how they corrected their approach in time from interaction details",
+     "Treats different people differently, and can explain how this difference developed as events unfolded"
+    ]
+   }
+  },
+  "probe_authored_fi_role_vs_ignoring_03": {
+   "a": {
+    "markers": [
+     "When facing broken trust, boundary violations or inconsistent attitudes, actively takes a clear stand",
+     "Links their handling to long-held standards of conduct, existing agreements or responsibilities",
+     "Tends to let the people involved know which behaviors affect trust and what must be observed in future"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Quietly recognizes the level of trust and changes in the relationship within complex or ambiguous interactions",
+     "Adjusts their handling according to the other person's later behavior, rather than applying a fixed conclusion once and for all",
+     "May not comment on the other person publicly, but responds by reducing contact, changing how they cooperate or rearranging boundaries"
+    ]
+   }
+  },
+  "probe_authored_fe_role_vs_ignoring_01": {
+   "a": {
+    "markers": [
+     "Actively explains how they made the occasion seem proper, warm or not discourteous",
+     "Accounts often mention accepted practice, such as \"how it is usually done on such occasions\" or \"what reaction everyone would expect\"",
+     "May stress that they greeted, soothed, responded or livened things up by convention, but says little about subtle changes on the spot"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Can specifically reconstruct how the crowd's mood changed and what they adjusted as a result",
+     "Does not necessarily present their handling as a deliberate performance, often describing it naturally as handling things in passing",
+     "Focuses more on different people's reactions at the moment, the rhythm of the occasion and the later effect than on citing fixed rules"
+    ]
+   }
+  },
+  "probe_authored_fe_role_vs_ignoring_02": {
+   "a": {
+    "markers": [
+     "Describes explicit ways of maintaining a friendly, positive or fitting image in public",
+     "Often explains actions by the demands of the occasion, hospitality, team atmosphere or generally approved ways of presenting oneself",
+     "May mention preparing wording, expressions, openings or responses, and carrying them out by established pattern"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Explains how they changed their expression on the spot according to the audience's state, closeness of relationship and live feedback",
+     "Even when describing livening up the scene, rarely stresses that they were performing, and describes things as progressing naturally",
+     "Can point out why a certain detail changed the pace, tone or interaction arrangement"
+    ]
+   }
+  },
+  "probe_authored_fe_role_vs_ignoring_03": {
+   "a": {
+    "markers": [
+     "Actively mentions the words and actions they considered appropriate for comforting, encouraging or easing tension",
+     "Refers to commonly accepted propriety in social interaction, such as when to show concern and when to respond positively",
+     "The account may center on whether they carried out the expected expressions properly"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Can describe how the other person's emotions actually developed and how they changed their replies, pauses or way of keeping company accordingly",
+     "Handling appears low-key and fitted to the moment, without rushing to sum it up as a set of practices to follow",
+     "Attends to the actual change in the other person, bystanders and the overall scene after the intervention"
+    ]
+   }
+  },
+  "probe_authored_fe_role_vs_ignoring_04": {
+   "a": {
+    "markers": [
+     "Mentions how, when conflict broke out, they spoke in a fairly appropriate, civil or face-saving way",
+     "Often uses common rules of conduct to define which expressions would embarrass people and which are more proper",
+     "May emphasize that they fulfilled the duty of mediating, responding or keeping order"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Describes in detail the intensity of both sides' emotions, bystanders' reactions and the turning points of the situation",
+     "Explains why at a certain moment they interjected, stayed silent, changed the subject or shifted their tone",
+     "Handling is more like calibrating to how events evolve, and does not necessarily stress a fixed code of conduct"
+    ]
+   }
+  },
+  "probe_authored_ni_role_vs_ignoring_01": {
+   "a": {
+    "markers": [
+     "In reviewing the event, explains how they actively acted on a judgment about progress, deadlines or where things were heading",
+     "Tends to cite experience, convention or explicit standards formed in the past to explain why they ordered priorities that way",
+     "Treats judgments about future change as actionable grounds, rather than only describing what was happening at the moment"
+    ]
+   },
+   "b": {
+    "markers": [
+     "In reviewing the event, focuses on how they quietly observed changes and made adjustments at key points",
+     "Rarely volunteers a fixed basis, and emphasizes the specific conditions, on-site information and actual changes at the time",
+     "Often adds their judgment about later developments only when asked, and does not usually present such judgments as a conspicuous reason for action"
+    ]
+   }
+  },
+  "probe_authored_ni_role_vs_ignoring_02": {
+   "a": {
+    "markers": [
+     "Actively turns predictions about the later stages of events into arrangements, reminders, trade-offs or advance preparation",
+     "When explaining their judgments, often cites patterns, procedures or agreements left by similar past events",
+     "May step in early because they foresee later risks, even when there is no obvious problem yet"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Usually lets things unfold first and decides whether to step in by watching changes on the spot",
+     "More readily adjusts their approach on the spot according to people, resources, time or sudden developments",
+     "Accurately grasps the impact of changes, but does not necessarily present this judgment as a reusable set of principles"
+    ]
+   }
+  },
+  "probe_authored_ni_role_vs_ignoring_03": {
+   "a": {
+    "markers": [
+     "Actively explains which stage things are in and how they may develop next, and prompts others or themselves to act accordingly",
+     "Tends to use past experience, common patterns or existing practice to support judgments about what follows",
+     "Facing uncertainty, may first establish a fairly clear direction of advance, then arrange action around it"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Notices the actual signals that appear at different stages and changes their handling as the signals change",
+     "Does not necessarily propose a complete direction of advance in advance, but can usually respond in time when the situation turns",
+     "When explaining the process, more often uses specific situations and the constraints of the time than fixed patterns"
+    ]
+   }
+  },
+  "probe_authored_ni_role_vs_ignoring_04": {
+   "a": {
+    "markers": [
+     "Actively adjusts current priorities according to estimates of long-term results or direction of development",
+     "When discussing grounds, may mention precedents from similar events, team convention or previously verified ways of judging",
+     "Tends to make their judgment visible to others and use it to drive decisions or coordinate action"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Focuses more on detailed changes in the current situation and quietly corrects their actions when needed",
+     "Usually does not rush to offer long-term judgments or a unified framework, but first handles the most critical change at hand",
+     "Even if a prediction later proves accurate, may treat it only as an adjustment made to the on-site conditions at the time"
+    ]
+   }
+  },
+  "probe_authored_ne_role_vs_ignoring_01": {
+   "a": {
+    "markers": [
+     "When recalling a new proposal or direction emerging, actively puts forward several feasible paths and explains the team norms, industry practice or existing standards they relied on",
+     "When discussing uncertain future arrangements, links exploring new directions with observing existing rules",
+     "Can give specific examples of actively discussing potential opportunities and widening the team's thinking, but usually cites clear principles or boundaries"
+    ]
+   },
+   "b": {
+    "markers": [
+     "When recalling similar events, rarely widens the options on their own initiative, and instead waits for the concrete situation to appear and adjusts their handling to on-site changes",
+     "Focuses more on arrangements that can be carried out now, and is not inclined to talk about opportunities not yet formed or multiple paths of development",
+     "Can quickly find a workable approach when new situations arise, but does not usually describe this ability as actively exploring future directions"
+    ]
+   }
+  },
+  "probe_authored_ne_role_vs_ignoring_02": {
+   "a": {
+    "markers": [
+     "Describes how they actively brought new opportunities, alternatives or potential uses into the discussion, and screened them using organizational rules, professional standards or previously proven practice",
+     "Tends to organize undecided directions into several options while stating which boundaries cannot be crossed",
+     "Can explain how, when promoting a new idea, they used commonly accepted norms to help others understand why certain directions are worth pursuing"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Describes how, after conditions changed, they directly handled the problem at hand rather than listing many potential directions in advance",
+     "Judgment comes mainly from the information, resources and constraints available at the time, aiming to keep things moving in the current situation",
+     "Even when offering an alternative, it is more a response to on-site needs than actively unfolding a set of future ideas"
+    ]
+   }
+  },
+  "probe_authored_ne_role_vs_ignoring_03": {
+   "a": {
+    "markers": [
+     "Actively points out an opportunity or direction of development not yet taken seriously, and links it to the team's mission, working principles or existing experience",
+     "Facing multiple prospects, tends to propose routes to choose from while citing shared standards to explain the trade-offs",
+     "Tells how they helped others see the value of a new direction, rather than waiting for the direction to become clear by itself"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Usually steps in only after a problem or change becomes concrete, and does not actively predict many possibilities that have not yet occurred",
+     "Flexibly adjusts plans according to people, time, resources and on-site feedback, and cares whether current conditions allow",
+     "Judgments about new directions mostly form through actual trials and immediate feedback, rather than by citing norms to argue in advance"
+    ]
+   }
+  },
+  "probe_authored_si_role_vs_ignoring_01": {
+   "a": {
+    "markers": [
+     "Tells of actively arranging seating, temperature, food or rest by common sayings such as \"hospitality should be thoughtful\" and \"the occasion calls for propriety\"",
+     "Focuses on whether the expected care was provided, whether others would think them discourteous, and which usual practices they referred to",
+     "Adjustments rely fairly heavily on explicit standards, established procedures or practices approved by others"
+    ]
+   },
+   "b": {
+    "markers": [
+     "The account naturally brings in subtle adjustments to the state of the scene, without stressing that they were carrying out hospitality norms",
+     "Changes arrangements on the spot according to people's fatigue, environmental changes and actual reactions",
+     "Folds care into action, usually without special explanation and without needing to cite accepted rules"
+    ]
+   }
+  },
+  "probe_authored_si_role_vs_ignoring_02": {
+   "a": {
+    "markers": [
+     "Describes actively following common guidelines on \"how to care for someone who is ill, working overtime or traveling long distances\"",
+     "Often mentions appropriate routines, food, ways of resting or courtesy, and uses them to judge whether arrangements are adequate",
+     "If on-site conditions fall short of the standard, easily focuses on how to make up the missing elements"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Specifically explains how they watched the other person's state during the process and quietly changed food, pace, lighting, activity level or rest arrangements",
+     "Does not necessarily have a preset care procedure, and focuses more on which approach actually works at the moment",
+     "Even after doing a lot, may describe it as handled in passing rather than as an effort worth stressing"
+    ]
+   }
+  },
+  "probe_authored_si_role_vs_ignoring_03": {
+   "a": {
+    "markers": [
+     "Actively talks about the cleanliness, quiet, hygiene or order that \"should be maintained\" in formal settings, public spaces or workplaces",
+     "When evaluating events, often uses yardsticks such as whether something follows the rules, is professional, and meets basic requirements",
+     "Action aims to maintain outward propriety, and tends to refer to convention in deciding how far to go"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Can describe how they quietly dealt with things such as tabletops, ventilation, noise, seating or the pace of activity",
+     "Adjustments vary with the number of people, the weather, the duration and people's state, without sticking to a fixed practice",
+     "Even when the environment clearly improved, rarely packages it as having met some standard"
+    ]
+   }
+  },
+  "probe_authored_se_role_vs_ignoring_01": {
+   "a": {
+    "markers": [
+     "Reviews the responsibilities, agreements or existing requirements they relied on to explain why they stepped in",
+     "Actively draws lines of responsibility, makes clear demands and pushes others to cooperate",
+     "Accounts often contain grounds such as \"as agreed\", \"it is my responsibility\" and \"this line cannot be crossed\""
+    ]
+   },
+   "b": {
+    "markers": [
+     "Focuses on changes in the current situation, the other side's reaction and the resources that can be used",
+     "Usually observes the situation first, then adjusts their way of acting with little public declaration",
+     "Accounts often describe changing approach according to on-site reactions, temporary conditions or actual resistance"
+    ]
+   }
+  },
+  "probe_authored_se_role_vs_ignoring_02": {
+   "a": {
+    "markers": [
+     "Explains which prior agreements, work requirements or divisions of responsibility they acted on",
+     "Directly states their position, tells the other side to stop or adjust, and pushes to restore order",
+     "Links their actions to the standards of conduct the team accepts"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Describes how they changed their handling according to the atmosphere on the spot, people's state and time pressure",
+     "May not rush to declare a position, and instead solves the problem by sequencing, deploying people or seizing the moment",
+     "Emphasizes whether the action was effective, rather than repeatedly stating fixed requirements"
+    ]
+   }
+  },
+  "probe_authored_se_role_vs_ignoring_03": {
+   "a": {
+    "markers": [
+     "Explains their approach starting from boundaries, promises or procedures that both sides had already confirmed",
+     "Clearly points out what is unacceptable and requires the people concerned to take the corresponding responsibility",
+     "Describes how they made others recognize the consequences of overstepping"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Chooses the intensity of handling according to the other person's character, the risks on the spot and the room available to give way",
+     "May solve the problem with a brief reminder, rearranging contact or temporarily avoiding the conflict",
+     "Describes how they followed the shifting situation to find the most effortless effective way of handling it"
+    ]
+   }
+  },
+  "probe_authored_se_role_vs_ignoring_04": {
+   "a": {
+    "markers": [
+     "Takes a stand based on job responsibility, shared agreements or a previously confirmed way of handling things",
+     "Actively organizes people, assigns tasks or demands immediate action from key figures",
+     "Stresses holding clear boundaries and responsibilities even under pressure"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Quickly reads changes in the forces, risks and opportunities on the scene",
+     "Flexibly adjusts how they step in according to who is present, who can cooperate and where the situation is heading",
+     "May achieve practical results through low-key coordination, leveraging others or waiting for the right moment"
+    ]
+   }
+  },
+  "probe_authored_ti_leading_vs_creative_01": {
+   "a": {
+    "markers": [
+     "Tells how, from a longer stretch of experience, later developments or recurring problems, they gradually settled the division of work and the basis for judgment",
+     "Explains how the arrangement at the time left room for possible later changes in personnel, expansion or similar disputes",
+     "Often places a single handling within a continuous past-present-future evolution"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Emphasizes who was present, the goals and the constraints on the scene, and adjusts the division of work or the basis for judgment accordingly",
+     "Explains how they temporarily changed rules, order or boundaries of responsibility to keep that one collaboration going smoothly",
+     "Often explains their handling by whether it worked in the specific situation and was convenient to coordinate"
+    ]
+   }
+  },
+  "probe_authored_ti_leading_vs_creative_02": {
+   "a": {
+    "markers": [
+     "Talks about the effects, loopholes and changes in the scope of application that a rule accumulated at different stages",
+     "Actively compares the decision at hand with long-term consistency and sustainability",
+     "Describes how to fit the present case into an approach that can be continuously revised"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Focuses on the special conditions of this one matter, such as the parties' abilities, resources, deadlines or risks",
+     "Explains why the original approach did not suit the situation at the time and how they made a targeted workaround",
+     "Evaluates the change by present results and whether collaboration friction decreased"
+    ]
+   }
+  },
+  "probe_authored_ti_leading_vs_creative_03": {
+   "a": {
+    "markers": [
+     "Distills a stable way of classifying from many similar disputes and explains how it formed",
+     "Attends to how today's interpretation will affect consistency when handling similar cases later",
+     "Mentions how exceptions are recorded, tested and have their boundaries adjusted by later experience"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Divides priorities around the background of that particular dispute, with classification boundaries that can vary with the people and the task",
+     "Stresses first getting the parties to understand and accept a workable formulation",
+     "Describes exceptions as reasonable adjustments to current conditions"
+    ]
+   }
+  },
+  "probe_authored_te_leading_vs_creative_01": {
+   "a": {
+    "markers": [
+     "In reviewing the event, explains how the approach used at the time affected later progress or long-term results",
+     "Explains the current handling within earlier and later stages, cyclical change or accumulated experience",
+     "Tends to judge whether an approach is worth keeping by its continuously accumulated effect"
+    ]
+   },
+   "b": {
+    "markers": [
+     "In reviewing the event, highlights the specific conditions, resource limits and on-site changes at the time",
+     "Explains how they promptly adjusted steps or allocated resources according to information at hand",
+     "Tends to judge an approach by whether it can move things forward, save time or solve the problem right now"
+    ]
+   }
+  },
+  "probe_authored_te_leading_vs_creative_02": {
+   "a": {
+    "markers": [
+     "Compares output, time spent, input and later impact across different stages",
+     "Places one decision within a longer process and explains the relation between short-term cost and long-term benefit",
+     "Mentions stable criteria of judgment formed through repeated experience"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Compares the manpower, tools, time and constraints available on the spot",
+     "Describes how they recombined steps or resources in response to changes at the time",
+     "Ties effectiveness to the specific scenario, rather than generalizing it directly to all cases"
+    ]
+   }
+  },
+  "probe_authored_te_leading_vs_creative_03": {
+   "a": {
+    "markers": [
+     "Explains that before adopting a method they consulted similar past experience or long-accumulated data",
+     "Attends to whether the method remains effective at different stages and whether diminishing or delayed effects appear",
+     "Draws lessons from sustained trends rather than a single result"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Explains that before adopting a method they first looked at the actual situation at the time",
+     "Quickly changes execution order, tools or division of work according to on-site feedback",
+     "Stresses that the same method may need different handling under different conditions"
+    ]
+   }
+  },
+  "probe_authored_fi_leading_vs_creative_01": {
+   "a": {
+    "markers": [
+     "Reviewing a long-running relationship or collaboration, explains how they judged mutual reliability from repeated past experiences and how those experiences later shaped their decisions",
+     "Mentions a continuous record of long-term commitments, old agreements or changes in the relationship, not just a single interaction at the time"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Around a specific conflict or collaboration situation, explains how they adjusted their way of getting along and their level of trust according to both sides' behavior at the time",
+     "Focuses on describing judgments about on-site details, immediate reactions and the current situation, rather than unfolding a long timeline"
+    ]
+   }
+  },
+  "probe_authored_fi_leading_vs_creative_02": {
+   "a": {
+    "markers": [
+     "Explains how they strung together past promises, broken faith, kept promises or repeated patterns into a stable judgment of someone",
+     "Accounts for how the judgment accumulated, was revised or was confirmed over time, and how it influenced later choices"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Explains how they adjusted based on the tone, behavior, level of commitment or boundary-setting shown in one specific event",
+     "Stresses taking different approaches under different on-site conditions, and relies little on a long accumulated relationship trajectory"
+    ]
+   }
+  },
+  "probe_authored_fi_leading_vs_creative_03": {
+   "a": {
+    "markers": [
+     "Narrates from the before-and-after changes in a relationship, including the first impression, key turning points and the stable conclusion eventually formed",
+     "Compares the other person's behavior across stages and explains which long-term signs made them change or keep their original judgment"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Narrates from the interaction process in a specific scene, explaining how they changed their response immediately according to the other person's attitude and behavior at the time",
+     "Highlights differences between scenes and how they recalibrated distance, division of work or level of trust under different conditions"
+    ]
+   }
+  },
+  "probe_authored_fi_leading_vs_creative_04": {
+   "a": {
+    "markers": [
+     "Links past interactions, the responsibilities each side once bore and turning points in the relationship to explain why they hold their current position",
+     "Cares more about whether a judgment holds up over a long time against later experience"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Describes how, facing specific people and specific occasions, they flexibly adjusted their expression, boundaries of cooperation or degree of closeness",
+     "Cares more about whether current information is enough to support the present decision, and may quickly change their approach when new circumstances arise"
+    ]
+   }
+  },
+  "probe_authored_fe_leading_vs_creative_01": {
+   "a": {
+    "markers": [
+     "Reviewing a longer process, explains how they watched the group atmosphere change gradually from one stage to another",
+     "Mentions foreseeing a turn, rise or deterioration in the atmosphere and arranging their expression and interaction pace in advance",
+     "Describes how they deliberately steered the emotional course of different stages, rather than only responding to present reactions"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Focuses on how the people present, the occasion and immediate reactions shaped their way of expressing themselves",
+     "Explains how they promptly adjusted tone, expression, topic or intensity of interaction according to subtle changes in the atmosphere",
+     "Rarely unfolds long-term change, and stresses more how they fit the specific situation to handle the atmosphere of the moment"
+    ]
+   }
+  },
+  "probe_authored_fe_leading_vs_creative_02": {
+   "a": {
+    "markers": [
+     "Explains changes in atmosphere within a continuous before-and-after timeline",
+     "Can point out early signs, developmental nodes and the different things they did at each stage",
+     "Attends to how their handling changed the emotional course over the following days, weeks or the whole project"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Around a specific scene, explains how they adjusted their handling according to others' expressions, reactions or level of participation",
+     "Stresses changes in conditions at the time and immediate responses, rather than designing a complete long-term rhythm in advance",
+     "Can give details of temporarily changing their manner of expression or interaction distance on different occasions"
+    ]
+   }
+  },
+  "probe_authored_fe_leading_vs_creative_03": {
+   "a": {
+    "markers": [
+     "Describes how they judged the emotional trend of a conflict, celebration or group discussion",
+     "Links present expression to later impact and explains why they stepped in or changed the pace at a certain point",
+     "Attends to continuously sustaining, raising, easing or shifting the overall atmosphere"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Describes how they adjusted to the mix of people, the demands of the scene and immediate reactions at the time",
+     "Attends to visible on-site changes such as silence, excitement, awkwardness or resistance, and changes their behavior accordingly",
+     "Stresses more flexibly handling the situation at hand and using different approaches in different specific settings"
+    ]
+   }
+  },
+  "probe_authored_ni_leading_vs_creative_01": {
+   "a": {
+    "markers": [
+     "In reviewing the event, places their judgment at the time within a longer timeline, explaining how change accumulated step by step toward the outcome",
+     "Can point out key turning points, the tempo of development and signals that may have appeared early, not just what was happening at the moment",
+     "Explains how they arranged action according to the overall course of events, and how their original judgment was later corrected or confirmed by developments"
+    ]
+   },
+   "b": {
+    "markers": [
+     "In reviewing the event, focuses on how they adjusted judgments and arrangements to the constantly changing situation on the spot",
+     "Can describe specifically which new information, people's reactions or environmental changes made them change the original way of proceeding",
+     "Rarely unfolds a long-term thread, and more often shows how they flexibly handled the situation at hand in different stages"
+    ]
+   }
+  },
+  "probe_authored_ni_leading_vs_creative_02": {
+   "a": {
+    "markers": [
+     "Organizes the account by continuous change before and after the event, explaining links between stages",
+     "Can explain why a certain moment was right to push on, wait or change direction, and ties the choice at that time to later results",
+     "Attends to changes in trend, rhythm and direction, and can look back on whether they saw earlier warning signs at the time"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Explains how they changed their approach around a specific scene and immediate feedback",
+     "Can point out what new measures they took once on-site conditions changed and how those measures affected the next step",
+     "Stresses grasping and adjusting to the situation of the moment, rather than laying out the full long-term evolution of the event"
+    ]
+   }
+  },
+  "probe_authored_ni_leading_vs_creative_03": {
+   "a": {
+    "markers": [
+     "Describes several paths the event might have taken and how, as time passed, they judged which path was taking shape",
+     "Can string together early signs, mid-course changes and the final outcome, explaining the relation between action and the course of development",
+     "Tends to look back on their choices from the overall process and future impact, rather than only from the performance of a single moment"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Describes the specific changes observable at the time and how they changed the next arrangement accordingly",
+     "Can give several on-site details showing how they re-estimated the situation from actual feedback at different stages",
+     "Focuses on the effectiveness of responding to current conditions and on how things continued after the adjustment"
+    ]
+   }
+  },
+  "probe_authored_ne_leading_vs_creative_01": {
+   "a": {
+    "markers": [
+     "In reviewing the event, strings together multiple paths of development that had not yet appeared at the time",
+     "Explains how they sensed early that a certain possibility would gradually take shape and acted on it",
+     "Attends to how change evolves from its start to later results, rather than only describing what appeared on the scene"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Mainly relies on the people, resources, constraints and on-site feedback at the time to quickly spot workable alternatives",
+     "Explains how they adjusted the original arrangement after the specific situation changed",
+     "Rarely unfolds long-term evolution, and focuses on how current conditions opened up new ways of doing things"
+    ]
+   }
+  },
+  "probe_authored_ne_leading_vs_creative_02": {
+   "a": {
+    "markers": [
+     "Describes the continuous changes a plan, relationship or situation might go through over a period of time",
+     "Can point out how signals from an earlier stage foreshadowed later turns",
+     "The basis for action involves future processes and potential outcomes, not limited to present convenience"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Describes how, after specific conditions changed, they recombined existing resources into a new approach",
+     "Stresses making immediate use of on-site information, others' reactions or sudden constraints",
+     "Attends to which possibility best suited the situation at the time, rather than tracing its full long-term development"
+    ]
+   }
+  },
+  "probe_authored_ne_leading_vs_creative_03": {
+   "a": {
+    "markers": [
+     "Observes a person's ability, a project's potential or the course of a relationship over a longer process",
+     "Can explain how early, unobvious signs were later confirmed or changed",
+     "Tends to work backward from possible future situations to the steps to take now"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Finds new ways of using things from the specific interpersonal arrangements, material conditions or task requirements at the time",
+     "Can explain how they switched plans as details of the situation changed",
+     "Judges possibilities more by the combination of the current situation than by continuous long-term prediction"
+    ]
+   }
+  },
+  "probe_authored_si_leading_vs_creative_01": {
+   "a": {
+    "markers": [
+     "Understands the present state within the period before it and the stages that follow",
+     "Attends to how rhythm accumulates, continues, recovers or gradually changes",
+     "Explains the links between the current arrangement and past experience and future plans"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Mainly adjusts arrangements according to the state of the people present, the environment and specific constraints",
+     "Recombines steps for the current situation, without necessarily continuing the original rhythm",
+     "Stresses immediate corrections prompted by on-site changes"
+    ]
+   }
+  },
+  "probe_authored_si_leading_vs_creative_02": {
+   "a": {
+    "markers": [
+     "Compares states before, during and after the event across different stages",
+     "Attends to how a person's state or an arrangement changes gradually over time",
+     "Uses a longer time span to explain why a certain adjustment was made"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Flexibly arranges things according to who is present and the specific environment",
+     "Values whether present conditions allow a certain approach",
+     "Describes how they quickly changed the original plan when facing a new situation"
+    ]
+   }
+  },
+  "probe_authored_si_leading_vs_creative_03": {
+   "a": {
+    "markers": [
+     "Looks for changes in rhythm and cumulative effects within a continuous experience",
+     "Can explain how a decision was influenced by past experience and later expectations",
+     "Tends to maintain or re-establish a stable order across stages"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Adjusts around the specific people, places, resources and constraints at the time",
+     "Tends to turn a plan into a form that suits the current scene",
+     "Highlights that different arrangements are needed in different situations"
+    ]
+   }
+  },
+  "probe_authored_se_leading_vs_creative_01": {
+   "a": {
+    "markers": [
+     "Reviews an experience that required them to drive the situation, explaining how they judged the timing of stepping in, how many stages the action unfolded in, and how each step affected later progress",
+     "Describes an experience of continuously exerting influence to make things develop in the expected direction, explaining how they watched the situation change and adjusted the pace of pushing",
+     "Tells of an experience where they saw in advance how the situation might evolve and so actively changed staffing or the order of action, explaining which changes they used to judge the long-term course"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Reviews an experience that required them to drive the situation, explaining how they quickly adjusted their approach to changes in the people, resources and resistance on the spot",
+     "Describes an experience of suddenly gaining a new opportunity or room for action and using it at once to change the outcome, explaining exactly which conditions they seized",
+     "Tells of an experience where the original plan failed in execution and they promptly switched to another way of pushing ahead, explaining which on-site changes prompted the change of action"
+    ]
+   }
+  },
+  "probe_authored_se_leading_vs_creative_02": {
+   "a": {
+    "markers": [
+     "Describes the event within a longer process, explaining how early actions created conditions for later stages",
+     "Attends to how the degree of control changed over time, explaining when to push harder, when to leave room, and how this arrangement affected the final result",
+     "Can point out several key turning points and link the choices made at the time to the opportunities, resistance or results that later appeared"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Focuses on the conditions available at the moment, such as who is present, what resources are at hand and what the other side is doing",
+     "Explains how they changed the force, direction or manner of action according to on-site feedback",
+     "Rarely unfolds long-term evolution, and mainly explains their decisions by the opportunities and resistance visible at the time"
+    ]
+   }
+  },
+  "probe_authored_se_leading_vs_creative_03": {
+   "a": {
+    "markers": [
+     "Explains how they estimated what the other side or the environment would do next and made arrangements in advance",
+     "Attends to methods for sustaining influence, not just overcoming the obstacle at hand",
+     "Can look back at the gap between the original expectation and actual developments, and explain how they revised their plan of advance at different stages"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Explains the basis for action starting from the specific gap, opportunity or obstacle that appeared at the time",
+     "Stresses on-the-spot judgment and immediate adjustment, explaining how new information directly changed the next step",
+     "Cares more about achieving results under current conditions than about planning a longer process in advance"
+    ]
+   }
+  },
+  "probe_authored_se_leading_vs_creative_04": {
+   "a": {
+    "markers": [
+     "Describes how they fit a short-term action into a longer goal or trajectory of development",
+     "Explains how the current trade-off might affect later initiative, cooperative relationships or allocation of resources",
+     "Can compare the focus of action at different stages and explain why the way of pushing ahead changed over time"
+    ]
+   },
+   "b": {
+    "markers": [
+     "Describes how they used an advantageous position that had formed, the other side's hesitation or available resources",
+     "Explains that action was mainly triggered by the specific environment at the time and corrected immediately according to feedback",
+     "Can specifically point out which on-site conditions made them choose to speed up, pause, bypass or change direction"
+    ]
+   }
+  }
+ }
+}

@@ -28,6 +28,7 @@ from socionics_agent.langsmith_tracing import (
     redact_trace_payload,
     redact_trace_value,
     )
+from tests.helpers import PRIVATE_COHORT_PRESENT
 
 
 class _FakeClient:
@@ -462,6 +463,9 @@ class LangSmithTracingTests(unittest.TestCase):
         self.assertEqual(args.langsmith_endpoint, "https://project.example.test/")
         self.assertTrue(args.langsmith_hide_io)
 
+    @unittest.skipUnless(
+        PRIVATE_COHORT_PRESENT, "private corpus file not present"
+    )
     def test_real_main_preflight_suppresses_ambient_tracing_without_constructing_client(self) -> None:
         """The process entrypoint must protect every offline Runnable probe."""
 

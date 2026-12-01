@@ -16,13 +16,17 @@ metadata.
 
 from __future__ import annotations
 
+import os
+# Evaluation data is Chinese; keep prompts/placeholders comparable with earlier runs.
+# Run with SOCIONICS_LANGUAGE=en to evaluate the English path instead.
+os.environ.setdefault("SOCIONICS_LANGUAGE", "zh")
+
 import argparse
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from functools import lru_cache
 import hashlib
 import json
-import os
 from pathlib import Path
 import re
 import shutil

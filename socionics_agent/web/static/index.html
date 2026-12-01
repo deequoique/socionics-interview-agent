@@ -1,19 +1,20 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Socionics 测试</title>
+<title>Socionics</title>
 <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
 <header class="app-header">
 <a class="app-header__brand" href="/interview" data-nav>socionics</a>
 <nav class="app-header__nav" id="primary-nav" hidden>
-<a href="/interview" data-nav>访谈</a>
-<a href="/history" data-nav>历史记录</a>
-<button type="button" id="logout-button" class="link-button">退出登录</button>
+<a href="/interview" data-nav id="nav-interview"></a>
+<a href="/history" data-nav id="nav-history"></a>
+<button type="button" id="logout-button" class="link-button"></button>
 </nav>
+<div class="language-toggle" id="language-toggle" role="group"></div>
 </header>
 <main id="app" tabindex="-1"></main>
 <script type="module" src="/static/app.js"></script>

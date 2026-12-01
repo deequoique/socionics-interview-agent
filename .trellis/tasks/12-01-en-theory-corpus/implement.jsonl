@@ -1,0 +1,7 @@
+{"file": ".trellis/tasks/12-01-english-locale/prd.md", "reason": "parent requirements and child map"}
+{"file": ".trellis/tasks/12-01-english-locale/design.md", "reason": "shared design: language source, text layout, _zh field names, per-language limits"}
+{"file": ".trellis/tasks/12-01-english-locale/implement.md", "reason": "file ownership between parallel children, validation commands, review gates"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "language crosses config, prompts, data files and frontend"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "backend tests and quality rules"}
+{"file": ".trellis/tasks/12-01-english-locale/research/panel-scribe-theory.md", "reason": "corpus ids, doc parsing, probe markers, translation volume"}
+{"file": ".trellis/spec/backend/theory-knowledge-mcp.md", "reason": "MCP server and corpus contracts"}

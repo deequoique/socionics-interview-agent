@@ -4,6 +4,8 @@
 // view, remembering the route the user was trying to reach (PRD R8).
 
 import { api } from "./api.js";
+import { mountLanguageToggle } from "./components/language-toggle.js";
+import { STRINGS } from "./strings.js";
 import { renderLogin } from "./pages/login.js";
 import { renderInterviewPage } from "./pages/interview.js";
 import { renderHistoryPage } from "./pages/history.js";
@@ -12,6 +14,13 @@ import { renderReportPage } from "./pages/report.js";
 const APP_ROOT = document.getElementById("app");
 const NAV = document.getElementById("primary-nav");
 const LOGOUT_BUTTON = document.getElementById("logout-button");
+
+// Static shell text comes from STRINGS so index.html holds no fixed wording.
+document.title = STRINGS.documentTitle;
+document.getElementById("nav-interview").textContent = STRINGS.nav.interview;
+document.getElementById("nav-history").textContent = STRINGS.nav.history;
+LOGOUT_BUTTON.textContent = STRINGS.nav.logout;
+mountLanguageToggle(document.getElementById("language-toggle"));
 
 const KNOWN_ROUTES = new Set(["/", "/interview", "/history"]);
 const DEFAULT_ROUTE = "/interview";

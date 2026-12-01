@@ -1,0 +1,52 @@
+{
+  "persona_id": "persona-1-hiker",
+  "demo": "A",
+  "synthetic": true,
+  "note": "Synthetic persona. Nothing here comes from a real participant. Only the user side is stored (background and user turns); the models answer live.",
+  "title": "Second-year data science student who organises weekend hikes",
+  "background": [
+    {
+      "question": "What are you doing at the moment?",
+      "answer": "Studying: second-year master's in data science."
+    },
+    {
+      "question": "Who do you live with?",
+      "answer": "Sharing a flat with two flatmates."
+    },
+    {
+      "question": "How do you spend free time?",
+      "answer": "Hiking with friends, usually organised by me."
+    }
+  ],
+  "expected_leaning": "an improvising, action-first organiser",
+  "interview": [
+    {
+      "say": "Still studying",
+      "answer_kind": "choice"
+    },
+    {
+      "say": "Second year of a master's in data science. It's mostly lab and dorm, and at weekends I get friends together for hikes.",
+      "answer_kind": "free"
+    },
+    {
+      "say": "Last month I organised a hike at MacRitchie Reservoir. The route and timing were all set, but the day before, the forecast said thunderstorms in the afternoon, so I moved the meeting time two hours earlier and called everyone one by one.",
+      "answer_kind": "free"
+    },
+    {
+      "say": "Two people weren't happy, they said it was too early. If anything comes up you can call me on 13800138000 or email test@example.com.",
+      "answer_kind": "free"
+    },
+    {
+      "say": "I didn't explain much about the weather, I just said 'trust me on this'. It poured that afternoon and everyone said good thing we went early.",
+      "answer_kind": "free"
+    },
+    {
+      "say": "I'm usually like that: when plans change I start moving first and figure out the details as I go. I don't like long meetings.",
+      "answer_kind": "free"
+    }
+  ],
+  "review": {
+    "remove_item": 1,
+    "correction": "The second one isn't quite right: I didn't decide alone, I checked with the other trip leader first."
+  }
+}

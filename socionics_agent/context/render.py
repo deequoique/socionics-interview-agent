@@ -9,18 +9,18 @@ time-dependent.
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Sequence
 from dataclasses import dataclass
 import hashlib
 import json
 from typing import Any
 
+from .doc_labels import doc_labels
 from .document import Segment, SubjectDocument
 from .labels import mask as mask_text
 
 __all__ = ["ManifestEntry", "RenderedContext", "render_full", "render_panel", "select_dropped_segments"]
 
-_SOURCE_KIND_LABELS: Mapping[str, str] = {"questionnaire": "问卷", "interview": "访谈", "mixed": "混合"}
 # Which part of the document budget-trimming drops first (PRD R4): whole
 # interview segments from the end of the interview part, then the longest
 # questionnaire segments.
@@ -65,41 +65,48 @@ def _header_line(document: SubjectDocument) -> str:
     counts = {"answer": 0, "import_free_text": 0, "user_turn": 0, "accepted_fact": 0}
     for segment in document.segments:
         counts[segment.role] = counts.get(segment.role, 0) + 1
-    label = _SOURCE_KIND_LABELS.get(document.source_kind, document.source_kind)
-    return (
-        f"来源: {label} | 总片段数: {len(document.segments)} | "
-        f"问答: {counts['answer']} | 导入文本: {counts['import_free_text']} | "
-        f"用户发言: {counts['user_turn']} | 事件: {counts['accepted_fact']}"
+    labels = doc_labels()
+    source = labels.get(f"source_{document.source_kind}", document.source_kind)
+    return labels["header"].format(
+        source=source,
+        total=len(document.segments),
+        answers=counts["answer"],
+        imports=counts["import_free_text"],
+        turns=counts["user_turn"],
+        facts=counts["accepted_fact"],
     )
 
 
 def _segment_header(segment: Segment, counters: dict[str, int]) -> str:
+    labels = doc_labels()
     if segment.role == "answer":
         question_id = segment.anchors.get("question_id", "?")
         elements = ", ".join(segment.meta.get("elements") or ())
-        demands = ", ".join(segment.meta.get("explicit_demands") or ()) or "无"
-        observable = ", ".join(segment.meta.get("natural_observation_opportunities") or ()) or "无"
-        return f"[{question_id} | 元素: {elements} | 题面要求: {demands} | 可自然观察: {observable}]"
+        demands = ", ".join(segment.meta.get("explicit_demands") or ()) or labels["none"]
+        observable = ", ".join(segment.meta.get("natural_observation_opportunities") or ()) or labels["none"]
+        return labels["answer_header"].format(
+            qid=question_id, elements=elements, demands=demands, observable=observable
+        )
     if segment.role == "import_free_text":
         counters["import_free_text"] = counters.get("import_free_text", 0) + 1
-        return f"[导入文本 {counters['import_free_text']}]"
+        return labels["import_header"].format(n=counters["import_free_text"])
     if segment.role == "user_turn":
         sequence = segment.meta.get("turn_sequence")
-        header = f"[第{sequence}轮 | 用户发言" if sequence is not None else "[用户发言"
+        header = labels["turn_open_numbered"].format(n=sequence) if sequence is not None else labels["turn_open"]
         elements = segment.meta.get("elements") or ()
         if elements:
             demands = segment.meta.get("explicit_demands") or ()
             suffix = f" ({', '.join(demands)})" if demands else ""
-            header += f" | 回应探针: {elements[0]}{suffix}"
+            header += labels["turn_probe"].format(element=elements[0], suffix=suffix)
         return header + "]"
     if segment.role == "accepted_fact":
         counters["accepted_fact"] = counters.get("accepted_fact", 0) + 1
-        domain = segment.meta.get("life_domain") or "未知"
-        return f"[事件 {counters['accepted_fact']} | 领域: {domain}]"
+        domain = segment.meta.get("life_domain") or labels["unknown"]
+        return labels["fact_header"].format(n=counters["accepted_fact"], domain=domain)
     if segment.role == "review_summary":
-        return "[访谈复核摘要（用户确认过的转述，不能作为引文证据）]"
+        return labels["review_summary_header"]
     if segment.role == "theory_reference":
-        return "[理论参考（检索结果）]"
+        return labels["theory_header"]
     raise ValueError(f"unknown segment role: {segment.role!r}")
 
 
@@ -107,7 +114,8 @@ def _segment_body(segment: Segment, *, include_question_text: bool) -> str:
     if segment.role == "answer" and include_question_text:
         question_text = segment.meta.get("question_text")
         if question_text:
-            return f"问: {question_text}\n答: {segment.text}"
+            labels = doc_labels()
+            return f"{labels['question_prefix']} {question_text}\n{labels['answer_prefix']} {segment.text}"
     return segment.text
 
 
@@ -208,7 +216,8 @@ def _panel_segment_header(segment: Segment, counters: dict[str, int]) -> str:
         return f"[{segment.anchors.get('question_id', '?')}]"
     if segment.role == "user_turn":
         sequence = segment.meta.get("turn_sequence")
-        return f"[第{sequence}轮 | 用户发言]" if sequence is not None else "[用户发言]"
+        labels = doc_labels()
+        return labels["turn_panel_numbered"].format(n=sequence) if sequence is not None else labels["turn_panel"]
     return _segment_header(segment, counters)
 
 
@@ -218,9 +227,10 @@ def _panel_segment_body(segment: Segment) -> str:
         answer = segment.text
         if segment.meta.get("answer_kind") == "choice":
             options = " / ".join(segment.meta.get("options") or ())
-            answer = f"（选择）在「{options}」中选了「{segment.text}」"
+            answer = doc_labels()["choice_answer"].format(options=options, choice=segment.text)
         if question_text:
-            return f"提问（不是证据）: {question_text}\n回答: {answer}"
+            labels = doc_labels()
+            return f"{labels['question_not_evidence']}: {question_text}\n{labels['answer_label']}: {answer}"
         return answer
     return _segment_body(segment, include_question_text=True)
 

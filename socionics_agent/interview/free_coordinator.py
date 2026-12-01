@@ -45,9 +45,8 @@ from .interviewer import DeterministicInterviewer, ProviderInterviewer, build_in
 from .models import ConversationTurn, InterviewAuditEvent, InterviewResult, InterviewState, NaturalResponse
 from .natural_flow import _label_reference_type
 from .orchestrator import InterviewCoordinator, _timed_turn
+from . import texts as ftexts
 from .review import (
-    LEAD_CORRECTED,
-    LEAD_REMOVED,
     DeterministicReviewer,
     ProviderReviewer,
     build_review_request,
@@ -56,10 +55,11 @@ from .review import (
     validate_items,
 )
 
-RESUME_TEXT = "好，我们慢慢来。想接着聊刚才的，或者换个轻松的话题，都可以。"
-CLOSING_TEXT = "好，谢谢你愿意聊这么多。我这就整理评审材料，报告生成后你可以在这里查看。"
-EMPTY_CLOSING_TEXT = "好，那我们就先到这里。谢谢你抽时间来聊。"
-GENERIC_REVIEW_ITEM = "你和我聊了一些近况。"
+# zh aliases for tests and old imports; the coordinator reads ``ftexts`` at call time.
+RESUME_TEXT = ftexts.RESUME_TEXT["zh"]
+CLOSING_TEXT = ftexts.CLOSING_TEXT["zh"]
+EMPTY_CLOSING_TEXT = ftexts.EMPTY_CLOSING_TEXT["zh"]
+GENERIC_REVIEW_ITEM = ftexts.GENERIC_REVIEW_ITEM["zh"]
 
 
 def _interviewer_summary(out: Mapping[str, Any]) -> dict[str, Any]:
@@ -175,7 +175,7 @@ class FreeInterviewCoordinator(InterviewCoordinator):
     def resume_support(self) -> InterviewResult:
         if self.state.status != "paused_for_support":
             return self._error_result("support_pause_not_active")
-        response = NaturalResponse(kind="conversation", text=RESUME_TEXT, style=self.context.style)
+        response = NaturalResponse(kind="conversation", text=ftexts.text(ftexts.RESUME_TEXT), style=self.context.style)
         state = self._with_response(replace(self.state, status="awaiting_next_narrative"), response)
         return self._commit_response(state, response)
 
@@ -356,7 +356,7 @@ class FreeInterviewCoordinator(InterviewCoordinator):
                 state.conversation_id, turn_kind="conversation_control",
             ))
         if user_turn_count(state) == 0:
-            response = NaturalResponse(kind="closing", text=EMPTY_CLOSING_TEXT, style=self.context.style)
+            response = NaturalResponse(kind="closing", text=ftexts.text(ftexts.EMPTY_CLOSING_TEXT), style=self.context.style)
             state = self._with_response(replace(state, status="completed"), response)
             return self._commit_response(state, response)
         texts = self._review_texts(state, removed=())
@@ -374,7 +374,7 @@ class FreeInterviewCoordinator(InterviewCoordinator):
         try:
             return validate_items(DeterministicReviewer().generate(request), state)
         except ValueError:
-            return [GENERIC_REVIEW_ITEM]
+            return [ftexts.text(ftexts.GENERIC_REVIEW_ITEM)]
 
     def _present_review(self, state: InterviewState, *, lead: str | None) -> InterviewResult:
         kwargs = {} if lead is None else {"lead": lead}
@@ -395,7 +395,7 @@ class FreeInterviewCoordinator(InterviewCoordinator):
         removed = tuple(item["text"] for item in previous["items"] if item["removed"])
         review = new_review(self._review_texts(state, removed=removed), previous)
         state = replace(state, progress=replace(state.progress, review=review))
-        return self._present_review(state, lead=LEAD_CORRECTED)
+        return self._present_review(state, lead=ftexts.text(ftexts.LEAD_CORRECTED))
 
     def _review_remove(self, item_id: str) -> InterviewResult:
         review = self.state.progress.review
@@ -412,14 +412,14 @@ class FreeInterviewCoordinator(InterviewCoordinator):
             return self._error_result("review_item_unknown")
         target["removed"] = True
         state = replace(self.state, progress=replace(self.state.progress, review={**review, "items": items}))
-        return self._present_review(state, lead=LEAD_REMOVED)
+        return self._present_review(state, lead=ftexts.text(ftexts.LEAD_REMOVED))
 
     def _review_confirm(self) -> InterviewResult:
         review = self.state.progress.review
         if self.state.status != "awaiting_final_review" or review is None:
             return self._error_result("review_not_active")
         self._drain_analyst()
-        response = NaturalResponse(kind="closing", text=CLOSING_TEXT, style=self.context.style)
+        response = NaturalResponse(kind="closing", text=ftexts.text(ftexts.CLOSING_TEXT), style=self.context.style)
         progress = replace(self.state.progress, review={**review, "confirmed": True})
         state = self._with_response(replace(self.state, status="completed", progress=progress), response)
         return self._commit_response(state, response)

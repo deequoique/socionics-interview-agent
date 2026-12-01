@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from ..locale import language
 from .normalize import normalize_for_matching
 from .pii import redact
 from .rules import load_rules
@@ -60,7 +61,8 @@ def reply_for(decision: GuardrailDecision) -> str:
     """Fixed reply text for a ``block``/``pause`` decision."""
 
     rules = load_rules()
-    reply = rules.replies[decision.reply_key or decision.category]
+    lang = language()
+    reply = rules.reply_text(decision.reply_key or decision.category, lang)
     if decision.action == "pause":
-        reply = f"{reply}\n\n{rules.helpline_text}"
+        reply = f"{reply}\n\n{rules.helpline(lang)}"
     return reply

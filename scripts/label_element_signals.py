@@ -34,6 +34,11 @@ Progress goes to stderr; one JSON summary line goes to stdout.
 
 from __future__ import annotations
 
+import os
+# Evaluation data is Chinese; keep prompts/placeholders comparable with earlier runs.
+# Run with SOCIONICS_LANGUAGE=en to evaluate the English path instead.
+os.environ.setdefault("SOCIONICS_LANGUAGE", "zh")
+
 import argparse
 from collections.abc import Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor, as_completed

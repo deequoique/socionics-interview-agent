@@ -1,0 +1,52 @@
+{
+  "persona_id": "persona-3-nurse",
+  "demo": "extra",
+  "synthetic": true,
+  "note": "Synthetic persona. Nothing here comes from a real participant. Only the user side is stored (background and user turns); the models answer live.",
+  "title": "Surgical ward nurse who plans carefully and watches the team's mood",
+  "background": [
+    {
+      "question": "What are you doing at the moment?",
+      "answer": "Working as a nurse on a surgical ward."
+    },
+    {
+      "question": "How do you spend days off?",
+      "answer": "Family, baking, quiet catch-up time."
+    },
+    {
+      "question": "What matters most at work?",
+      "answer": "That nobody on the team feels left behind."
+    }
+  ],
+  "expected_leaning": "a careful planner who reads the emotional climate",
+  "interview": [
+    {
+      "say": "Working, I'm a nurse on a surgical ward.",
+      "answer_kind": "free"
+    },
+    {
+      "say": "A typical week is three or four twelve-hour shifts, and I spend my days off catching up with family and baking.",
+      "answer_kind": "free"
+    },
+    {
+      "say": "Last month a new colleague was overwhelmed on her first night shift. I rewrote the handover checklist that evening and sat with her during the first rounds so she wouldn't feel alone.",
+      "answer_kind": "free"
+    },
+    {
+      "say": "I was worried about how the team would take the change, so I asked two senior nurses for feedback before I shared it with the others.",
+      "answer_kind": "free"
+    },
+    {
+      "say": "It took longer than just announcing it, but nobody felt ambushed, and the new checklist is still in use.",
+      "answer_kind": "free"
+    },
+    {
+      "say": "I usually plan ahead and check how everyone is feeling before I decide anything. I get uneasy when the mood in the room is tense.",
+      "answer_kind": "free"
+    }
+  ],
+  "review": {
+    "remove_item": 1,
+    "correction": null
+  }
+}

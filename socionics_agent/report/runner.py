@@ -33,7 +33,7 @@ import threading
 import time
 from typing import TYPE_CHECKING, Any
 
-from .. import config
+from .. import config, locale
 from ..context.build_interview import from_interview_state
 from ..context.build_questionnaire import from_import, load_question_bank
 from ..context.document import SubjectDocument, merge
@@ -193,9 +193,9 @@ class ReportRunner:
             with _web_db().transaction(conn):
                 moment = _now_str()
                 conn.execute(
-                    "INSERT INTO reports (run_id, status, attempts, created_at, updated_at) "
-                    "VALUES (?, 'pending', 0, ?, ?) ON CONFLICT(run_id) DO NOTHING",
-                    (run_id, moment, moment),
+                    "INSERT INTO reports (run_id, status, attempts, created_at, updated_at, language) "
+                    "VALUES (?, 'pending', 0, ?, ?, ?) ON CONFLICT(run_id) DO NOTHING",
+                    (run_id, moment, moment, locale.language()),
                 )
         finally:
             conn.close()
@@ -223,9 +223,23 @@ class ReportRunner:
 
     # -- generation -------------------------------------------------------
 
+    def _stored_language(self, run_id: str) -> str:
+        """Language recorded when the report was enqueued; NULL (a row from
+        before the column existed) means Chinese. Retries and restart resumes
+        reuse it, so a later request's language never overwrites it."""
+
+        conn = _web_db().connect(self._settings.db_path)
+        try:
+            row = conn.execute("SELECT language FROM reports WHERE run_id = ?", (run_id,)).fetchone()
+        finally:
+            conn.close()
+        stored = row["language"] if row is not None else None
+        return stored if stored in locale.LANGUAGES else "zh"
+
     def _generate(self, run_id: str) -> None:
         try:
-            self._generate_unsafe(run_id)
+            with locale.use(self._stored_language(run_id)):
+                self._generate_unsafe(run_id)
         except Exception as exc:
             # Belt and suspenders: every step below already turns its own
             # failure into a ``reports`` status update; this only guards

@@ -1,5 +1,7 @@
-// Fixed Chinese UI strings for the whole frontend (PRD R1: "Chinese UI
-// strings in one strings.js"). Mirrors the server's own fixed wording
+// Fixed UI strings for the whole frontend (PRD R1: "UI strings in one
+// strings.js"). This file holds the Chinese table (ZH) and picks the table
+// for the browser's language; the English table lives in strings.en.js with
+// an identical key structure (tests/test_web_locale_frontend.py checks it). Mirrors the server's own fixed wording
 // (socionics_agent/web/texts.py, socionics_agent/report/texts_zh.py) where a
 // string names the same concept, so the browser never invents new copy for
 // something the backend already has fixed text for.
@@ -22,8 +24,28 @@ export const SOCIONICS_TYPE_CODES = [
   "LIE", "LII", "LSE", "LSI", "SEE", "SEI", "SLE", "SLI",
 ];
 
-export const STRINGS = {
+import { EN } from "./strings.en.js";
+
+// The browser's EN / 中文 choice. Every storage access is guarded: private
+// modes and blocked storage throw, and the default is English.
+export const LANGUAGE_STORAGE_KEY = "socionics.language";
+export const LANGUAGES = ["en", "zh"];
+
+function readLanguage() {
+  try {
+    const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    return LANGUAGES.includes(saved) ? saved : "en";
+  } catch {
+    return "en";
+  }
+}
+
+export const LANGUAGE = readLanguage();
+document.documentElement.lang = LANGUAGE;
+
+const ZH = {
   brand: "socionics",
+  documentTitle: "Socionics 测试",
   nav: {
     interview: "访谈",
     history: "历史记录",
@@ -48,6 +70,8 @@ export const STRINGS = {
     consentPrefix: "我已阅读并同意",
     consentLinkText: "《用户协议与数据使用授权》",
     consentRequired: "请先勾选同意用户协议后再继续。",
+    // Whole-sentence template: word order and punctuation differ per language.
+    consentSentence: (prefix, link, notice) => `${prefix}${link}。${notice}`,
     consentProviderNotice: "你的回答会发送给多家模型服务商（如 DeepSeek、阿里通义千问、智谱 GLM，经硅基流动平台中转）进行分析。",
   },
   interview: {
@@ -222,6 +246,35 @@ export const STRINGS = {
       toolLine: (kind, query) => `${kind}「${query}」`,
       factsTotalLabel: "已记下",
       factsTotalValue: (n) => `确认的事实 ${n} 条`,
+      // Technical-details body (thinking.js renderInternals), formerly hard-coded.
+      raw: {
+        backgroundThread: (role) => `${role}（后台）`,
+        none: "无",
+        gateLine: (open, missing, targets) =>
+          `${open ? "已开放" : "未开放"}；缺少：${missing}；下一个探测目标：${targets}`,
+        plannerGeneric: "通用追问",
+        judgementLine: (top3, confidence, cited, undecided) =>
+          `top3: ${top3}；置信度 ${confidence}；引用 ${cited} 条${undecided ? `；未决：${undecided}` : ""}`,
+        pairwiseLine: (a, b, element, posA, posB) => `${a} / ${b}：${element}（${posA} vs ${posB}）`,
+        shadowLine: (top3, entropy, margin) => `${top3}；熵 ${entropy}；margin ${margin}`,
+        guardrailAction: (value) => `动作：${value}`,
+        guardrailCategory: (value) => `类别：${value}`,
+        guardrailRules: (value) => `规则：${value}`,
+        guardrailRedacted: (value) => `已脱敏：${value}`,
+        judgeStatus: (value) => `判别器：${value}`,
+        judgeLabel: (value) => `标签：${value}`,
+        judgeConfidence: (value) => `置信度：${value}`,
+        judgeOverrode: "已覆盖路由结果",
+        statusRuntime: (value) => `运行状态：${value}`,
+        statusReplyKind: (value) => `回复类型：${value}`,
+        statusFallback: "已回退到模板表达",
+        statusError: (value) => `错误码：${value}`,
+        acceptedFact: (id, situation, action, outcome) => `${id}：${situation} → ${action} → ${outcome}`,
+        withdrawnFact: (id, reason) => `${id}（${reason}）`,
+        newObservation: (element, attitude, marker, confidence, source, span) =>
+          `${element}/${attitude}/${marker}（置信度 ${confidence}，来源 ${source}）："${span}"`,
+        substitutionHint: (element, observed, probe) => `${element}：${observed}（探测项 ${probe}）`,
+      },
     },
     thinkingNoData: "暂无数据。",
     thinkingDisabledNotice: "思考面板当前未开放。",
@@ -253,6 +306,8 @@ export const STRINGS = {
     },
   },
   history: {
+    // Locale for Date#toLocaleString.
+    dateLocale: "zh-CN",
     title: "历史记录",
     empty: "还没有测试记录。",
     continueLabel: "继续",
@@ -297,6 +352,11 @@ export const STRINGS = {
     // Single-model path: "5 次独立判定中 5 次" (K of N valid samples).
     singleShareSentence: (total, count) => `${total} 次独立判定中 ${count} 次`,
     candidateCount: (count, total) => `${count} / ${total} 次`,
+    typeWithName: (code, name) => `${code}（${name}）`,
+    gridAriaLabel: (from, to, because) => `${from} → ${to}。${because}`,
+    listSeparator: "、",
+    clauseSeparator: "；",
+    checkedClaim: (status, note) => `${status}：${note}`,
     gridWho: "评审",
     gridAbsent: "未给出有效意见",
     gridEnded: "讨论在上一轮已达成一致",
@@ -349,5 +409,7 @@ export const STRINGS = {
     "generic": "出错了，请稍后重试。",
   },
 };
+
+export const STRINGS = LANGUAGE === "zh" ? ZH : EN;
 
 export default STRINGS;

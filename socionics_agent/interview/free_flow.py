@@ -12,6 +12,8 @@ from collections.abc import Mapping
 import re
 from typing import Any
 
+from ..locale import language
+
 # Safety valve: after this many user turns the interviewer offers to wrap up
 # even if the analyst never says there is enough to type. The user can always
 # decline and continue, or finish at any time.
@@ -24,9 +26,12 @@ WRAP_UP_COOLDOWN_TURNS = 4
 # once the analyst reports the user has told a concrete episode.
 GET_TO_KNOW_TURNS = 3
 # R13: this many consecutive user replies of at most SHORT_REPLY_CHARS chars
-# count as "very short"; the interviewer may then ask what to talk about.
+# (Chinese) or SHORT_REPLY_WORDS words (English: a character count would make
+# one ordinary word "short") count as "very short"; the interviewer may then
+# ask what to talk about.
 SHORT_REPLY_STREAK = 3
 SHORT_REPLY_CHARS = 8
+SHORT_REPLY_WORDS = 3
 
 KNOWN_COMMANDS = frozenset({"continue", "finish", "review_remove", "review_confirm", "label", "retry"})
 _COMMAND_RE = re.compile(r"^:([A-Za-z][A-Za-z_]*)(?:\s+(.*))?$", re.DOTALL)
@@ -55,10 +60,16 @@ def interview_phase(analysis: Mapping[str, Any] | None, user_turns: int) -> str:
     return "getting_to_know"
 
 
+def _is_short_reply(text: str) -> bool:
+    if language() == "en":
+        return len(text.split()) <= SHORT_REPLY_WORDS
+    return len(text) <= SHORT_REPLY_CHARS
+
+
 def replies_are_short(state: Any) -> bool:
     texts = [turn.text.strip() for turn in state.turns if turn.speaker == "user" and turn.turn_kind == "narrative"]
     recent = texts[-SHORT_REPLY_STREAK:]
-    return len(recent) == SHORT_REPLY_STREAK and all(len(text) <= SHORT_REPLY_CHARS for text in recent)
+    return len(recent) == SHORT_REPLY_STREAK and all(_is_short_reply(text) for text in recent)
 
 
 def interest_map(analysis: Mapping[str, Any] | None) -> dict[str, Any] | None:

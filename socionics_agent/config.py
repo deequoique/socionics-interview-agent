@@ -127,6 +127,16 @@ def _blank_to_none(value: str | None) -> str | None:
     return stripped or None
 
 
+def language_fallback() -> str | None:
+    """Internal channel: language used when no request language is set.
+
+    Set by our own code (MCP subprocess env) and tests, never documented in
+    ``.env.example``; ``locale.language()`` validates it.
+    """
+
+    return _blank_to_none(_raw("SOCIONICS_LANGUAGE"))
+
+
 # --- Connection ------------------------------------------------------------
 STRUCTURED_OUTPUT_MODES = ("json_schema", "tool", "chat")
 

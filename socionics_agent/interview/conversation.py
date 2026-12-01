@@ -59,11 +59,24 @@ class ConversationRoute:
             raise ValueError("direct conversation controls require their dedicated route")
 
 
-_ASSENT = re.compile(r"^(?:是的?|对|没错|可以|好|嗯|yes|yeah|yep|sure|确认|confirm)[。.!！]?$", re.I)
+_ASSENT = re.compile(
+    r"^(?:是的?|对|没错|可以|好|嗯|yes|yeah|yep|sure|确认|confirm"
+    r"|yup|ok(?:ay)?|correct|right|exactly|(?:yes,? )?please|sounds good|looks good|that'?s (?:right|correct)"
+    r"|all good|no changes|go ahead|fine)[。.!！]?$", re.I)
 _CORRECTION = re.compile(r"^(?:不是|不对|不准确|no)[，,:： ]*(结果|行动|情境|考虑|因素|outcome|action|situation|factors)[是为：: ]*(.+)$", re.I)
-_TOPIC_INSTRUCTION = re.compile(r"换个话题|我想聊|我们聊|聊点别的|先不聊这个|改变话题|别的事情|change.*topic|talk about something else|^(?:let's|can we|i want to) talk about", re.I)
-_FINISH_INSTRUCTION = re.compile(r"结束|就到这|差不多了|不聊了|先到这|finish|that's all|wrap up", re.I)
-_SKIP_INSTRUCTION = re.compile(r"先跳过|不想说|不方便说|先不说|^(?:please )?skip|^i (?:don't want to|would rather not) (?:say|answer|discuss)", re.I)
+_TOPIC_INSTRUCTION = re.compile(
+    r"换个话题|我想聊|我们聊|聊点别的|先不聊这个|改变话题|别的事情|change.*topic|talk about something else|"
+    r"^(?:let's|can we|i want to) talk about|change the subject|(?:different|another|new) topic|"
+    r"^(?:can|could) we (?:change|switch|move on)|^let'?s (?:change|switch|move on)|"
+    r"^(?:i'd|i would) (?:rather|prefer to) talk about", re.I)
+# English finish phrases are anchored: a bare "finish" would fire on "I finished my exam".
+_FINISH_INSTRUCTION = re.compile(
+    r"结束|就到这|差不多了|不聊了|先到这|^(?:finish|stop|done)[.!]?$|that's all|wrap up|"
+    r"\bi(?:'m| am) (?:done|finished)\b|\bthat'?s enough\b|^(?:let's|let us|can we|could we|i want to|i'd like to) "
+    r"(?:stop|finish|end)\b|\bend (?:the|this) (?:interview|chat|conversation)\b", re.I)
+_SKIP_INSTRUCTION = re.compile(
+    r"先跳过|不想说|不方便说|先不说|^(?:please )?skip|^i (?:don't want to|would rather not) (?:say|answer|discuss)|"
+    r"^(?:i'd|i would) rather not|^(?:i )?(?:prefer not to|don't want to talk about)|^pass\b", re.I)
 _CONVERSATION_INSTRUCTION = re.compile(r"^(?:请|能否|可以)?(?:解释|聊聊|谈谈|讨论)|^(?:please )?(?:explain|discuss|talk about)\b", re.I)
 
 
@@ -81,9 +94,9 @@ def route_user_text(text: str, *, awaiting_confirmation: bool = False) -> Conver
         return ConversationRoute("correction", correction_field=names[correction[1].lower()], correction_value=replacement)
     if _ASSENT.fullmatch(value):
         return ConversationRoute("assent")
-    if re.fullmatch(r"(?:不是|不对|不准确|no)[。.!！]?", value, re.I):
+    if re.fullmatch(r"(?:不是|不对|不准确|no|nope|incorrect|not right|that'?s (?:wrong|not right|incorrect))[。.!！]?", value, re.I):
         return ConversationRoute("denial")
-    if re.match(r"(?:我)?(?:不确定|不知道|不想说|拒绝|不方便|先跳过|没想好|难受|痛苦|崩溃|不适用)|(?:i )?(?:uncertain|not sure|don't know|rather not|help|not applicable|skip)\b", value, re.I):
+    if re.match(r"(?:我)?(?:不确定|不知道|不想说|拒绝|不方便|先跳过|没想好|难受|痛苦|崩溃|不适用)|(?:i(?:'d| would)? )?(?:uncertain|not sure|don't know|rather not|prefer not to|no idea|help|not applicable|skip|pass)\b", value, re.I):
         return ConversationRoute("support")
     if _FINISH_INSTRUCTION.search(value):
         return ConversationRoute("finish")

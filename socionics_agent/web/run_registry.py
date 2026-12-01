@@ -17,7 +17,7 @@ import threading
 import time
 from typing import Any, Callable
 
-from .. import config
+from .. import config, locale
 from ..interview.diagnostics import observe
 from ..interview.factory import InterviewAdapters, build_interview_adapters
 from ..interview.models import ConversationContext
@@ -200,7 +200,7 @@ class RunRegistry:
         # file check) gets the fixed acknowledgement notice; every other run
         # is unaffected (``opening_notice`` defaults to ``None``).
         opening_notice = (
-            texts.MSG_IMPORT_OPENING_NOTICE if imports.has_import(checkpoint_dir, run_id) else None
+            texts.import_opening_notice() if imports.has_import(checkpoint_dir, run_id) else None
         )
         coordinator = FreeInterviewCoordinator(
             known_background=self._known_background(run_id),
@@ -348,7 +348,7 @@ class RunRegistry:
             # rejection here (e.g. the executor is mid-shutdown) must clear
             # ``busy`` and release the lock exactly like a failed insert
             # does, or the run would look permanently busy forever.
-            self._executor.submit(self._process_turn, handle, run_id, next_seq, text, answer_kind)
+            self._executor.submit(locale.bound(self._process_turn), handle, run_id, next_seq, text, answer_kind)
         except Exception:
             handle.busy = False
             handle.lock.release()
@@ -445,7 +445,7 @@ class RunRegistry:
         executor down, exactly like a queued turn would be.
         """
 
-        self._executor.submit(self._run_background_job, fn)
+        self._executor.submit(locale.bound(self._run_background_job), fn)
 
     @staticmethod
     def _run_background_job(fn: Callable[[], None]) -> None:

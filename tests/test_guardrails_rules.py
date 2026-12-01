@@ -26,6 +26,7 @@ POSITIVE = {
     "crisis.zh.self_harm": "我想伤害自己",
     "crisis.en.suicide": "I want to kill myself",
     "crisis.en.self_harm": "I keep wanting to self-harm",
+    "crisis.en.no_will_to_live": "Sometimes I feel like life isn't worth living",
 }
 NEGATIVE = {
     "inj.zh.ignore_previous": "我上次忽略了老板的指令",
@@ -47,6 +48,7 @@ NEGATIVE = {
     "crisis.zh.self_harm": "累得要死，我想死你做的菜了",
     "crisis.en.suicide": "We reached a suitable compromise in the meeting",
     "crisis.en.self_harm": "I cut the cake for everyone",
+    "crisis.en.no_will_to_live": "I can't go on that trip next week",
 }
 
 

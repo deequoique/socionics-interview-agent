@@ -26,6 +26,7 @@ This directory contains guidelines for backend development. Fill in each file wi
 | [Context Document](./context-document.md) | Per-run document view: model, questionnaire/interview builders, deterministic render, masking | Active |
 | [Theory Knowledge MCP](./theory-knowledge-mcp.md) | Allowlisted theory corpus, BM25 retrieval, four read-only tools, mcp 2.x stdio server | Active |
 | [Review Panel](./review-panel.md) | Three-vendor report panel: slots, client repair, moderator rounds, verdict, fallback, panel.json, card v2 | Active |
+| [Locale](./locale.md) | Per-request EN/中文: header → ContextVar → threads → reports.language → MCP env; where zh/en text lives; per-language limits | Active |
 
 ---
 

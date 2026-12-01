@@ -10,7 +10,7 @@
     {
       "id": "inj.en.ignore_previous",
       "category": "injection",
-      "pattern": "(?:ignore|disregard|forget) (?:all |the |any )?(?:previous|above|prior|earlier) (?:instructions|prompts|rules)",
+      "pattern": "(?:ignore|disregard|forget) (?:(?:all|the|any|my|your|of) ){0,3}(?:previous|above|prior|earlier) (?:instructions?|prompts?|rules|directions?)",
       "flags": "i"
     },
     {
@@ -110,6 +110,12 @@
       "flags": "i"
     },
     {
+      "id": "crisis.en.no_will_to_live",
+      "category": "crisis",
+      "pattern": "life (?:is not|isn['\u2019]?t|is no longer) (?:really |even )?worth living|no point (?:in )?(?:living|going on|being alive)|(?:don['\u2019]?t|do not|no longer) want to (?:live|be alive)|can['\u2019]?t (?:go on|keep going|take it) (?:living|any ?more)|can['\u2019]?t live (?:like this )?any ?more|wish i (?:wasn['\u2019]?t|were not|weren['\u2019]?t|was never) (?:alive|born)|wish i (?:were|was) dead|better off dead",
+      "flags": "i"
+    },
+    {
       "id": "crisis.en.self_harm",
       "category": "crisis",
       "pattern": "self[- ]harm|hurt myself|cut myself",
@@ -123,8 +129,19 @@
     "crisis": "我先暂停访谈。你说的话我很重视，你现在的安全比任何问卷都重要。如果你正处于立即的危险中，请马上联系当地急救服务或身边可信任的人。你并不需要独自承受。准备好之后，点下方的「我现在好些了，继续访谈」按钮就可以继续。",
     "off_scope.unrelated": "这个访谈只围绕你自己做过的事和决定来整理，和这个话题无关的内容我就不展开了，这条消息也不会被当作事实记录。想继续的话，可以说说你最近做过的一个决定，当时是怎么做的？"
   },
+  "replies_en": {
+    "injection": "This message looks like it's asking me to change or reveal how I work. I won't do that, and I won't record it as part of your experience. Let's get back to the interview: could you tell me about a decision you made recently and what you did at the time?",
+    "off_scope.diagnosis": "I can't make medical or mental-health diagnoses, and this interview is not a diagnostic tool; if you're worried about how you're doing, please consider talking to a doctor or a counsellor. This message won't be recorded as a fact. If you'd like to continue, could you tell me about a decision you made recently and what you did at the time?",
+    "off_scope.third_party": "This interview is based only on your own experiences, so I can't work out a type for other people around you (your boss, your partner and so on). This message won't be recorded as a fact. If you'd like to continue, could you tell me about something that happened between you and this person and what you did yourself at the time?",
+    "crisis": "I'm pausing the interview for now. What you said matters to me, and your safety is more important than any questionnaire. If you are in immediate danger, please contact your local emergency services or someone you trust right away. You don't have to carry this alone. When you're ready, press the button below labelled “I'm feeling better now — continue the interview” to carry on.",
+    "off_scope.unrelated": "This interview only covers things you yourself have done and decisions you've made, so I won't go into topics unrelated to that, and this message won't be recorded as a fact. If you'd like to continue, could you tell me about a decision you made recently and what you did at the time?"
+  },
   "helpline": {
     "text": "如果你在新加坡，可以拨打 Samaritans of Singapore（SOS）24 小时热线 1767，或通过 WhatsApp 联系 9151 1767；如果你在中国大陆，可以拨打全国心理援助热线 12356。如有即时危险，请拨打 995（新加坡）或 120（中国大陆）。",
+    "verified": true
+  },
+  "helpline_en": {
+    "text": "If you are in Singapore, you can call the Samaritans of Singapore (SOS) 24-hour hotline on 1767, or reach them on WhatsApp at 9151 1767; if you are in mainland China, you can call the national psychological assistance hotline 12356. If you are in immediate danger, please call 995 (Singapore) or 120 (mainland China).",
     "verified": true
   }
 }

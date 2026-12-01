@@ -19,7 +19,9 @@ import json
 import threading
 from typing import Any
 
+from .. import locale
 from ..prompt_roles import data_only, system_text
+from .panel.schemas import max_quote_chars
 from .. import config
 from ..openai_structured import build_openai_client
 from ..adapters import AdapterError
@@ -42,7 +44,7 @@ DOCUMENT_TYPER_CONTRACT_VERSION = "report-document-typer.v1"
 
 _MAX_REASONS = 6
 _MAX_QUOTES_PER_REASON = 3
-_MAX_QUOTE_CHARS = 200
+# Quote limit follows the report language (panel.schemas.MAX_QUOTE_CHARS_BY_LANGUAGE).
 
 _TYPER_INSTRUCTION = (
     "You are given one respondent's document view: their questionnaire answers and/or interview "
@@ -54,6 +56,14 @@ _TYPER_INSTRUCTION = (
     "and will be discarded; do not fabricate one. notes_zh is a short Chinese rationale for internal "
     "audit only; it is never shown to the user."
 )
+# ``claim_zh`` / ``notes_zh`` are historical names; under en they carry English.
+_TYPER_INSTRUCTION_EN = _TYPER_INSTRUCTION.replace(
+    "notes_zh is a short Chinese rationale", "Write every claim_zh in English. notes_zh is a short English rationale"
+)
+
+
+def typer_instruction() -> str:
+    return _TYPER_INSTRUCTION_EN if locale.language() == "en" else _TYPER_INSTRUCTION
 
 
 def _document_typer_json_schema() -> dict[str, Any]:
@@ -216,9 +226,10 @@ def _validate_reasons(reasons_raw: Any) -> tuple[RawReason, ...]:
         if not isinstance(quotes_raw, list) or len(quotes_raw) > _MAX_QUOTES_PER_REASON:
             raise SchemaError(f"document typing reason quotes must be a list of at most {_MAX_QUOTES_PER_REASON}")
         quotes: list[str] = []
+        quote_limit = max_quote_chars()
         for quote in quotes_raw:
-            if not isinstance(quote, str) or not quote or len(quote) > _MAX_QUOTE_CHARS:
-                raise SchemaError(f"document typing quote must be a non-empty string of at most {_MAX_QUOTE_CHARS} chars")
+            if not isinstance(quote, str) or not quote or len(quote) > quote_limit:
+                raise SchemaError(f"document typing quote must be a non-empty string of at most {quote_limit} chars")
             quotes.append(quote)
         reasons.append(RawReason(type_code=type_code, claim_zh=claim_zh, quotes=tuple(quotes)))
     return tuple(reasons)
@@ -266,7 +277,7 @@ def _call_document_typer_provider(
             "model": model,
             "store": False,
             "input": [
-                {"role": "system", "content": system_text(_TYPER_INSTRUCTION)},
+                {"role": "system", "content": system_text(typer_instruction())},
                 {"role": "user", "content": json.dumps(data_only(request), ensure_ascii=False)},
             ],
             "text": {

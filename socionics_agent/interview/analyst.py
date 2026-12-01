@@ -26,9 +26,11 @@ from typing import Any
 from .. import config
 from ..constants import SOCIONICS_TYPES
 from ..label_safety import contains_type_label
+from ..locale import pick
 from ..theory_vocab import ELEMENTS
 from .diagnostics import measured, observe
 from .observations import locate_verbatim_span
+from . import analyst_prompts, texts
 
 MAX_TOOL_CALLS = 4
 ANALYST_TIMEOUT_SECONDS = 90
@@ -39,34 +41,15 @@ SUBMIT_TOOL_NAME = "submit_analysis"
 
 _THEORY_WORD_RE = re.compile(r"(?<![A-Za-z])(?:Ti|Te|Fi|Fe|Ni|Ne|Si|Se)(?![A-Za-z])")
 
-SYSTEM_PROMPT = (
-    "你是一名索奇尼克（Socionics）判型分析员，在后台阅读访谈对话，不直接和用户说话。"
-    "你的任务：判断目前最可能是哪几个类型，找出还分不清的地方，并给访谈者一个“下一步想了解什么”的问题意图。\n"
-    "规则：\n"
-    "1. 只根据用户的原话判断。访谈者的话不是证据。key_evidence 里的 quote 必须逐字摘自用户的话，不要改写。\n"
-    "2. 你可以调用工具：search_theory / get_element / get_model_a_position / get_type_profile 查理论；"
-    "probe_intents 查某个信息元素或对比项“想观察什么”。只参考它想看到的线索，不要照搬题面。"
-    f"最多调用工具 {MAX_TOOL_CALLS} 次，不必每次都调用；写 leaning 之前，建议先用 search_theory 或 get_type_profile 核对一次相关理论段落。\n"
-    "3. next_intent 不是一句问话，而是说明“想了解什么、什么样的经历能看出来”。要日常、具体、好回答："
-    "优先顺着用户刚讲过的某件事追问一个点（anchor 里逐字引用用户的话），其次请用户讲一件相关的具体经历。"
-    "learn、kind_of_experience、anchor 里用大白话，不要出现类型代码、信息元素名（如 Ne、Fi）或理论术语。\n"
-    "4. 如果用户这一轮表示不想聊、敷衍或在求建议，仍要给出一个更轻、更容易回答的意图（换一个日常小切入点），不要逼问。\n"
-    "5. 如果用户拒绝或回避过某个话题（例如说“不想聊这个”），整份分析都不要围绕它：unresolved 的 why、next_intent（learn、kind_of_experience、anchor）永远不要再指向或描述它，改从其他日常经历入手；"
-    "拒绝之前已经说过的话可以留在 key_evidence，但不要据此规划下一步。\n"
-    "6. 指代用户时一律写“用户”，不要假设性别，不要写“他”或“她”。\n"
-    "7. 证据太少时 leaning 可以为空或把握很低，不要硬判。enough_to_type 只在证据足以区分最前面两个类型时才为 true。\n"
-    "8. 生活状况（年龄、职业、家庭、地区等）只是背景，本身不能作为类型证据，只用来找话题（例如“程序员”不能推出逻辑型）；"
-    "只有用户在具体经历里的做法、反应和想法才算证据。request.known_background 若有，只用来选话题，不要写进 key_evidence。\n"
-    "9. 兴趣地图：根据用户自己提过的内容，在 life_domains 里列出用户的生活领域（如学业、实习、运动、家人），"
-    "engagement 写 high/medium/low（哪个话题回得多、聊得起劲就是 high），note 用大白话一句；"
-    "main_thread 写一条建议深聊的主线（短语，没有就填 null）。episode_told 在用户已讲过一件具体的经历（有过程、有做法或反应）时为 true。\n"
-    "10. next_intent 必须锚定在用户自己提过的生活领域或经历里，优先在 main_thread 上往深里聊，不要凭空换到用户没提过的场景。"
-    "如果拿不出有意义的下一步，learn 写“没有合适的下一步，可以问用户想聊什么”。用户连续几轮回得很短时同理。\n"
-    "11. dialogue 里带 answer_kind=choice 的用户消息是点选了访谈者给的选项，选项文字不是用户的原话：只算较弱的信号，不能引用为 quote 或 anchor；"
-    "遇到这类回答，下一步意图优先请用户举一个对应的具体经历。\n"
-    "12. 完成后必须调用函数 " + SUBMIT_TOOL_NAME + " 提交，不要用普通文本回答。"
-)
-NUDGE = f"请调用函数 {SUBMIT_TOOL_NAME} 提交。"
+
+def system_prompt() -> str:
+    template = pick({"zh": analyst_prompts.ZH, "en": analyst_prompts.EN})
+    return template.format(max_tool_calls=MAX_TOOL_CALLS, submit_tool=SUBMIT_TOOL_NAME)
+
+
+# zh aliases for tests and old imports; calls use ``system_prompt()`` / ``texts``.
+SYSTEM_PROMPT = analyst_prompts.ZH.format(max_tool_calls=MAX_TOOL_CALLS, submit_tool=SUBMIT_TOOL_NAME)
+NUDGE = texts.NUDGE["zh"].format(tool=SUBMIT_TOOL_NAME)
 
 
 class AnalysisInvalid(ValueError):
@@ -76,7 +59,7 @@ class AnalysisInvalid(ValueError):
 def _short_text(value: Any, name: str, *, limit: int, required: bool = False) -> str:
     if not isinstance(value, str) or not value.strip():
         if required:
-            raise AnalysisInvalid(f"{name} 不能为空")
+            raise AnalysisInvalid(texts.text(texts.ANALYSIS_EMPTY, name=name))
         return ""
     return value.strip()[:limit]
 
@@ -93,8 +76,8 @@ def _normalize_domains(raw: Any) -> list[dict[str, str]]:
     for entry in raw or ():
         if not isinstance(entry, Mapping):
             continue
-        domain = _short_text(entry.get("domain"), "domain", limit=20)
-        note = _short_text(entry.get("note"), "note", limit=80)
+        domain = _short_text(entry.get("domain"), "domain", limit=texts.limit("analyst_domain"))
+        note = _short_text(entry.get("note"), "note", limit=texts.limit("analyst_note"))
         engagement = entry.get("engagement")
         if not domain or engagement not in ENGAGEMENTS or _mentions_theory(f"{domain} {note}"):
             continue
@@ -112,13 +95,14 @@ def normalize_analysis(raw: Any, user_texts: Sequence[str]) -> dict[str, Any]:
     """
 
     if not isinstance(raw, Mapping):
-        raise AnalysisInvalid("提交内容必须是对象")
+        raise AnalysisInvalid(texts.text(texts.ANALYSIS_NOT_OBJECT))
     intent = raw.get("next_intent")
     if not isinstance(intent, Mapping):
-        raise AnalysisInvalid("next_intent 必须是对象")
-    learn = _short_text(intent.get("learn"), "next_intent.learn", limit=200, required=True)
-    kind = _short_text(intent.get("kind_of_experience"), "next_intent.kind_of_experience", limit=200)
-    anchor_raw = _short_text(intent.get("anchor"), "next_intent.anchor", limit=200)
+        raise AnalysisInvalid(texts.text(texts.ANALYSIS_INTENT_NOT_OBJECT))
+    long_limit = texts.limit("analyst_long")
+    learn = _short_text(intent.get("learn"), "next_intent.learn", limit=long_limit, required=True)
+    kind = _short_text(intent.get("kind_of_experience"), "next_intent.kind_of_experience", limit=long_limit)
+    anchor_raw = _short_text(intent.get("anchor"), "next_intent.anchor", limit=long_limit)
     anchor = None
     if anchor_raw:
         for text in user_texts:
@@ -126,7 +110,7 @@ def normalize_analysis(raw: Any, user_texts: Sequence[str]) -> dict[str, Any]:
             if anchor:
                 break
     if _mentions_theory(f"{learn} {kind}"):
-        raise AnalysisInvalid("next_intent 里不要出现类型代码或信息元素名，请改成大白话")
+        raise AnalysisInvalid(texts.text(texts.ANALYSIS_THEORY_WORDS))
 
     leaning: list[dict[str, Any]] = []
     for entry in raw.get("leaning") or ():
@@ -146,7 +130,7 @@ def normalize_analysis(raw: Any, user_texts: Sequence[str]) -> dict[str, Any]:
         if quote is None:
             observe("analyst", "evidence_not_verbatim")
             continue
-        evidence.append({"quote": quote, "points_to": _short_text(entry.get("points_to"), "points_to", limit=20)})
+        evidence.append({"quote": quote, "points_to": _short_text(entry.get("points_to"), "points_to", limit=texts.limit("analyst_points_to"))})
 
     unresolved: list[dict[str, Any]] = []
     valid_labels = set(ELEMENTS) | set(SOCIONICS_TYPES)
@@ -154,13 +138,13 @@ def normalize_analysis(raw: Any, user_texts: Sequence[str]) -> dict[str, Any]:
         if not isinstance(entry, Mapping):
             continue
         between = entry.get("between")
-        why = _short_text(entry.get("why"), "why", limit=200)
+        why = _short_text(entry.get("why"), "why", limit=texts.limit("analyst_long"))
         if (not isinstance(between, Sequence) or isinstance(between, str) or len(between) != 2
                 or any(item not in valid_labels for item in between) or not why):
             continue
         unresolved.append({"between": list(between), "why": why})
 
-    main_thread = _short_text(raw.get("main_thread"), "main_thread", limit=40) or None
+    main_thread = _short_text(raw.get("main_thread"), "main_thread", limit=texts.limit("analyst_main_thread")) or None
     if main_thread and _mentions_theory(main_thread):
         main_thread = None
     return {
@@ -216,15 +200,15 @@ class DeterministicAnalyst:
     def analyze(self, request: Mapping[str, Any]) -> dict[str, Any]:
         users = request_user_texts(request)
         last = users[-1] if users else ""
-        anchor = last if 0 < len(last) <= 40 else None
+        anchor = last if 0 < len(last) <= texts.limit("analyst_fixture_anchor") else None
         return normalize_analysis(
             {
                 "leaning": [],
                 "key_evidence": [],
                 "unresolved": [],
                 "next_intent": {
-                    "learn": "了解他遇到突发变化时先做什么、怎么想",
-                    "kind_of_experience": "最近一次计划被打乱的小事",
+                    "learn": texts.text(texts.ANALYST_FIXTURE_LEARN),
+                    "kind_of_experience": texts.text(texts.ANALYST_FIXTURE_KIND),
                     "anchor": anchor,
                 },
                 "enough_to_type": len(users) >= 4,
@@ -379,7 +363,7 @@ class ProviderAnalyst:
 
         submit_only = [t for t in tools if t["function"]["name"] == SUBMIT_TOOL_NAME]
         messages: list[dict[str, Any]] = [
-            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "system", "content": system_prompt()},
             {"role": "user", "content": json.dumps(request, ensure_ascii=False)},
         ]
         nudged = repaired = False
@@ -394,7 +378,7 @@ class ProviderAnalyst:
                 if nudged:
                     raise AnalysisInvalid("analyst did not submit")
                 nudged = True
-                messages.append({"role": "user", "content": NUDGE})
+                messages.append({"role": "user", "content": texts.text(texts.NUDGE, tool=SUBMIT_TOOL_NAME)})
                 continue
             submit_call = None
             for call in calls:
@@ -412,7 +396,7 @@ class ProviderAnalyst:
                 repaired = True
                 messages.append({
                     "role": "tool", "tool_call_id": submit_call.id,
-                    "content": f"上一次提交未通过校验：{exc}。请只修正这个问题，并重新调用 {SUBMIT_TOOL_NAME}。",
+                    "content": texts.text(texts.ANALYSIS_REPAIR, error=exc, tool=SUBMIT_TOOL_NAME),
                 })
         raise AnalysisInvalid("analyst did not submit")
 
@@ -423,12 +407,12 @@ class ProviderAnalyst:
         try:
             arguments = _parse_arguments(call.function.arguments)
         except ValueError:
-            return {"role": "tool", "tool_call_id": call.id, "content": "参数不是合法 JSON"}
+            return {"role": "tool", "tool_call_id": call.id, "content": texts.text(texts.TOOL_BAD_JSON)}
         if client is None or name not in run.tool_names:
-            return {"role": "tool", "tool_call_id": call.id, "content": f"未知工具 {name}"}
+            return {"role": "tool", "tool_call_id": call.id, "content": texts.text(texts.TOOL_UNKNOWN, name=name)}
         if len(run.calls) >= MAX_TOOL_CALLS:
             return {"role": "tool", "tool_call_id": call.id,
-                    "content": f"工具调用次数已用完，请调用 {SUBMIT_TOOL_NAME} 提交。"}
+                    "content": texts.text(texts.TOOL_BUDGET_SPENT, tool=SUBMIT_TOOL_NAME)}
         run.calls.append(_call_summary(name, arguments))
         try:
             with measured(f"analyst_tool_{name}"):
@@ -439,7 +423,7 @@ class ProviderAnalyst:
                     run.titles[passage["id"]] = str(passage.get("title", passage["id"]))
             content = payload if isinstance(payload, str) else json.dumps(payload, ensure_ascii=False)
         except Exception as exc:
-            content = f"工具调用失败：{type(exc).__name__}"
+            content = texts.text(texts.TOOL_FAILED, error=type(exc).__name__)
         return {"role": "tool", "tool_call_id": call.id, "content": content}
 
 

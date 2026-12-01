@@ -3,10 +3,12 @@
 // backend requires (spec/backend/web-service.md "CSRF"); every request is
 // same-origin only.
 
-import { STRINGS } from "./strings.js";
+import { LANGUAGE, STRINGS } from "./strings.js";
 
 const CSRF_HEADER_NAME = "X-Requested-With";
 const CSRF_HEADER_VALUE = "soc-web";
+// The server answers, analyses and writes reports in this request's language.
+const LANGUAGE_HEADER_NAME = "X-Socionics-Language";
 const UNSAFE_METHODS = new Set(["POST", "PUT", "DELETE", "PATCH"]);
 
 export class ApiError extends Error {
@@ -46,7 +48,7 @@ export async function request(path, { method = "GET", body, headers = {}, signal
   const init = {
     method,
     credentials: "same-origin",
-    headers: { ...headers },
+    headers: { ...headers, [LANGUAGE_HEADER_NAME]: LANGUAGE },
     signal,
   };
   if (UNSAFE_METHODS.has(method.toUpperCase())) {

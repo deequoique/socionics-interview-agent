@@ -49,7 +49,7 @@ class _Env:
 
 
 class BuildInterviewAdaptersTests(unittest.TestCase):
-    def test_fake_returns_deterministic_adapters_with_no_fallback_notice(self):
+    def test_fake_returns_deterministic_adapters(self):
         adapters = build_interview_adapters("fake")
         self.assertIsInstance(adapters, InterviewAdapters)
         self.assertIsInstance(adapters.extractor, DeterministicFactExtractor)
@@ -57,23 +57,22 @@ class BuildInterviewAdaptersTests(unittest.TestCase):
         self.assertIsInstance(adapters.judge, DeterministicJudge)
         self.assertIsInstance(adapters.observation_extractor, DeterministicObservationExtractor)
         self.assertEqual(adapters.label, "fake offline fixture")
-        self.assertIsNone(adapters.fallback_notice)
 
-    def test_openai_without_credentials_falls_back_with_notice(self):
+    def test_openai_without_credentials_raises_naming_the_variable(self):
         with _Env(OPENAI_API_KEY=None, OPENAI_BASE_URL=None, SOCIONICS_SILICONFLOW_API_KEY=None):
-            adapters = build_interview_adapters("openai")
-        self.assertIsInstance(adapters.extractor, DeterministicFactExtractor)
-        self.assertEqual(adapters.label, "fake offline fixture")
-        self.assertIsNotNone(adapters.fallback_notice)
-        self.assertIn("OPENAI_API_KEY", adapters.fallback_notice)
-        self.assertIn("fake", adapters.fallback_notice)
-
-    def test_factory_itself_never_prints(self):
-        with _Env(OPENAI_API_KEY=None, OPENAI_BASE_URL=None, SOCIONICS_SILICONFLOW_API_KEY=None):
-            captured = StringIO()
-            with redirect_stderr(captured):
+            with self.assertRaises(AdapterError) as ctx:
                 build_interview_adapters("openai")
-        self.assertEqual(captured.getvalue(), "")
+        self.assertEqual(ctx.exception.code, "provider_credentials_missing")
+        self.assertIn("SOCIONICS_SILICONFLOW_API_KEY", str(ctx.exception))
+        self.assertIn("OPENAI_API_KEY", str(ctx.exception))
+
+    def test_openai_with_key_builds_provider_adapters(self):
+        from socionics_agent.interview.extractor import ProviderFactExtractor as Provider
+
+        with _Env(OPENAI_API_KEY="sk-dummy", OPENAI_BASE_URL=None, SOCIONICS_SILICONFLOW_API_KEY=None):
+            adapters = build_interview_adapters("openai")
+        self.assertIsInstance(adapters.extractor, Provider)
+        self.assertIn("openai provider", adapters.label)
 
     def test_other_adapter_configuration_failures_are_not_swallowed(self):
         with _Env(OPENAI_API_KEY="sk-test"), patch.object(
@@ -100,24 +99,60 @@ class CliWrapperTests(unittest.TestCase):
         self.assertIsInstance(observation_extractor, DeterministicObservationExtractor)
         self.assertEqual(label, "fake offline fixture")
 
-    def test_wrapper_prints_the_fallback_notice_the_factory_itself_withholds(self):
+    def test_wrapper_raises_without_credentials(self):
         from socionics_agent.cli import _build_interview_adapters
 
         with _Env(OPENAI_API_KEY=None, OPENAI_BASE_URL=None, SOCIONICS_SILICONFLOW_API_KEY=None):
-            captured = StringIO()
-            with redirect_stderr(captured):
+            with self.assertRaises(AdapterError):
                 _build_interview_adapters("openai")
-        self.assertIn("OPENAI_API_KEY", captured.getvalue())
-        self.assertIn("fake", captured.getvalue())
 
-    def test_wrapper_prints_nothing_when_there_is_no_fallback(self):
-        from socionics_agent.cli import _build_interview_adapters
+
+class ServeStartupTests(unittest.TestCase):
+    def _serve(self, **env):
+        from socionics_agent.cli import main as cli_main
 
         captured = StringIO()
-        with redirect_stderr(captured):
-            _build_interview_adapters("fake")
-        self.assertEqual(captured.getvalue(), "")
+        with _Env(**env), patch("socionics_agent.config.load_local_env"), patch(
+            "uvicorn.run"
+        ) as run, redirect_stderr(captured):
+            code = cli_main(["serve"])
+        return code, run, captured.getvalue()
 
+    def test_serve_without_key_exits_nonzero_before_binding(self):
+        code, run, err = self._serve(
+            SOCIONICS_INTERVIEW_ADAPTER="openai",
+            OPENAI_API_KEY=None,
+            OPENAI_BASE_URL=None,
+            SOCIONICS_SILICONFLOW_API_KEY=None,
+        )
+        self.assertNotEqual(code, 0)
+        run.assert_not_called()
+        self.assertIn("SOCIONICS_SILICONFLOW_API_KEY", err)
+        self.assertNotIn("Traceback", err)
 
-if __name__ == "__main__":
-    unittest.main()
+    def test_serve_with_key_starts(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as root:
+            code, run, _err = self._serve(
+                SOCIONICS_INTERVIEW_ADAPTER="openai",
+                OPENAI_API_KEY="sk-dummy",
+                OPENAI_BASE_URL=None,
+                SOCIONICS_WEB_DIR=root,
+            )
+        self.assertEqual(code, 0)
+        run.assert_called_once()
+
+    def test_serve_with_explicit_fake_starts_without_key(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as root:
+            code, run, _err = self._serve(
+                SOCIONICS_INTERVIEW_ADAPTER="fake",
+                OPENAI_API_KEY=None,
+                OPENAI_BASE_URL=None,
+                SOCIONICS_SILICONFLOW_API_KEY=None,
+                SOCIONICS_WEB_DIR=root,
+            )
+        self.assertEqual(code, 0)
+        run.assert_called_once()

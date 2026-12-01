@@ -647,17 +647,13 @@ def _build_interview_adapters(adapter: str) -> tuple[Any, Any, Any, Any, str]:
     """Thin CLI wrapper around ``interview.factory.build_interview_adapters``.
 
     The factory itself never prints (it is shared with the future web
-    service); this wrapper prints ``fallback_notice`` to stderr when present
-    -- the exact one-line notice this CLI has always printed -- and unpacks
-    to the 5-tuple shape existing callers (this module, ``tests.
+    service) and unpacks to the 5-tuple shape existing callers (this module, ``tests.
     test_interview_cli_config``) expect.
     """
 
     from .interview.factory import build_interview_adapters
 
     adapters = build_interview_adapters(adapter)
-    if adapters.fallback_notice:
-        print(adapters.fallback_notice, file=sys.stderr)
     return (
         adapters.extractor,
         adapters.theory_adapter,
@@ -814,6 +810,13 @@ def _serve(args: argparse.Namespace) -> int:
 
     app = create_app()
     host, port = config.web_host(), config.web_port()
+    # Fail before binding (after the cheaper config checks above): a server
+    # without a model key would only fail on the first interview. create_app
+    # stays key-free so tests can inject adapters.
+    if config.interview_adapter() == "openai":
+        from .interview.factory import require_model_key
+
+        require_model_key()
     print(f"[web] 单进程单 worker，监听 {host}:{port}", file=sys.stderr)
     print(f"[web] 数据目录：{config.web_dir()}", file=sys.stderr)
     run_kwargs: dict[str, Any] = {

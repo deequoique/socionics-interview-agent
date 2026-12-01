@@ -12,21 +12,43 @@ from ..constants import SOCIONICS_TYPES
 from ..probe_bank import CONTRAST_KEYS, load_probe_bank
 from ..theory_vocab import ELEMENTS, POSITIONS
 from .bm25 import BM25Index
-from .corpus import Passage, get_corpus
+from .. import locale
+from .corpus import Passage, get_corpus, probe_item_markers
 
 __all__ = ["get_element", "get_model_a_position", "get_type_profile", "probe_intents", "search_theory"]
 
 MAX_K = 10
 
 
-@functools.lru_cache(maxsize=1)
-def _index() -> BM25Index:
+@functools.lru_cache(maxsize=None)
+def _index_for(lang: str) -> BM25Index:
     return BM25Index(get_corpus())
 
 
-@functools.lru_cache(maxsize=1)
-def _by_id() -> dict[str, Passage]:
+@functools.lru_cache(maxsize=None)
+def _by_id_for(lang: str) -> dict[str, Passage]:
     return {p.id: p for p in get_corpus()}
+
+
+def _index() -> BM25Index:
+    return _index_for(locale.language())
+
+
+def _by_id() -> dict[str, Passage]:
+    return _by_id_for(locale.language())
+
+
+def _element_doc_id(element: str) -> str | None:
+    """Id of the element row in the information-theory doc.
+
+    The id embeds the section heading, which differs per language, so it is
+    looked up by its (shared) shape instead of being hard-coded.
+    """
+    suffix = f"/{element}"
+    return next(
+        (i for i in _by_id() if i.startswith("doc:information-theory/") and i.endswith(suffix) and i.count("/") == 2),
+        None,
+    )
 
 
 def _error(name: str, value: Any, valid: tuple[str, ...]) -> dict[str, str]:
@@ -49,7 +71,7 @@ def search_theory(query: str, k: int = 5) -> dict[str, Any]:
 def get_element(element: str) -> dict[str, Any]:
     if element not in ELEMENTS:
         return _error("element", element, ELEMENTS)
-    ids = [f"rules:information-theory/element/{element}", f"doc:information-theory/02-信息元素/{element}"]
+    ids = [f"rules:information-theory/element/{element}", _element_doc_id(element)]
     return {"passages": [_by_id()[i].to_dict() for i in ids if i in _by_id()]}
 
 
@@ -63,13 +85,6 @@ def get_type_profile(type: str) -> dict[str, Any]:  # noqa: A002 - public tool a
     if type not in SOCIONICS_TYPES:
         return _error("type", type, tuple(SOCIONICS_TYPES))
     return {"passages": [_by_id()[f"type:{type}"].to_dict()]}
-
-
-def _probe_markers(item: Any) -> list[str]:
-    observed = item.expected_observations
-    if item.role == "element_probe":
-        return list(observed.get("markers", ()))
-    return [marker for side in ("a", "b") for marker in observed.get(side, {}).get("markers", ())]
 
 
 def probe_intents(element: str | None = None, contrast: str | None = None, limit: int = 5) -> dict[str, Any]:
@@ -102,7 +117,7 @@ def probe_intents(element: str | None = None, contrast: str | None = None, limit
                 "role": item.role,
                 "contrast": item.contrast_key,
                 "attitude_contrast": dict(item.attitude_contrast) if item.attitude_contrast else None,
-                "markers": _probe_markers(item),
+                "markers": probe_item_markers(item),
             }
         )
         if len(intents) == limit:

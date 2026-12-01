@@ -267,6 +267,8 @@ class CurrentUserEdgeCaseTests(unittest.TestCase):
     def test_unknown_cookie_value_is_401(self):
         with TemporaryDirectory() as root:
             client, _app, _settings_obj = _logged_in_client(Path(root))
+            # Clear first: newer HTTP clients keep the login cookie (domain-scoped) beside a bare one.
+            client.cookies.clear()
             client.cookies.set("soc_session", "not-a-real-token")
             response = client.get("/api/me")
             self.assertEqual(response.status_code, 401)

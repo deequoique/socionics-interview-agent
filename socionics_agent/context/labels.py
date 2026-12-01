@@ -19,11 +19,18 @@ from __future__ import annotations
 
 import re
 
+from .. import locale
 from ..constants import SOCIONICS_TYPES
 
-__all__ = ["MASK_TOKEN", "mask"]
+__all__ = ["MASK_TOKEN", "mask", "mask_token"]
 
+# Chinese token, kept under its old name; the language-aware form is mask_token().
 MASK_TOKEN = "[类型代码]"
+_MASK_TOKENS = {"zh": MASK_TOKEN, "en": "[type code]"}
+
+
+def mask_token() -> str:
+    return locale.pick(_MASK_TOKENS)
 
 MBTI_TYPES: tuple[str, ...] = (
     "ISTJ", "ISFJ", "INFJ", "INTJ",
@@ -47,8 +54,8 @@ _MASK_RE = re.compile(
 def mask(text: str) -> str:
     """Replace every Socionics (16, 3-letter, case-sensitive/uppercase-only)
     or MBTI (16, 4-letter, case-insensitive) type code in ``text`` with
-    :data:`MASK_TOKEN`."""
+    :func:`mask_token`."""
 
     if not text:
         return text
-    return _MASK_RE.sub(MASK_TOKEN, text)
+    return _MASK_RE.sub(mask_token(), text)

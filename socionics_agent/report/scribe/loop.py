@@ -19,12 +19,14 @@ import time
 from collections.abc import Collection, Mapping
 from typing import Any
 
-from ... import config
+from ... import config, locale
 from ...interview.diagnostics import measured
 from ..panel.client import slot_completions
 from ..panel.slots import ALL_SLOTS, SCRIBE_MAX_TOKENS, PanelSlot, budget_kwargs
 from . import result as result_module
 from .input import panel_refs
+from .prompts import messages as loop_messages
+from .prompts import refs_instruction, system_prompt
 from .result import ScribeResult
 from .schema import SUBMIT_TOOL_NAME, ScribeOutputInvalid, submit_schema, validate_sections
 
@@ -42,7 +44,10 @@ SCRIBE_TIMEOUT_SECONDS = 120
 SCRIBE_SLOT_PREFERENCE = ("deepseek", "qwen", "claude", "gpt")
 # Model turns: every MCP call may need its own turn, plus nudge, repair and submit.
 _MAX_MODEL_TURNS = MAX_TOOL_CALLS + 5
+# Internal channel read by ``config.language_fallback()`` in the MCP subprocess.
+_LANGUAGE_ENV = "SOCIONICS_LANGUAGE"
 
+# Chinese prompt under its old name; the loop uses ``prompts.system_prompt()``.
 SYSTEM_PROMPT = (
     "你是一名索奇尼克（Socionics）报告撰写助手。评审结论已经确定，你不能更改结论。"
     "请用理论检索工具查证后，为报告写两部分：理论依据（每条是一个理论论断，并引用你检索到的段落编号）"
@@ -65,8 +70,16 @@ def mcp_available() -> bool:
 
 def _server_params() -> Any:
     from mcp import StdioServerParameters
+    from mcp.client.stdio import get_default_environment
 
-    return StdioServerParameters(command=sys.executable, args=["-m", "socionics_agent.knowledge.mcp_server"])
+    # The MCP SDK passes a subprocess only a short allow-list of variables, so
+    # the language is handed over explicitly (the server reads it in
+    # ``locale.language()``). The server is spawned per call, so it always gets
+    # the language in force now.
+    env = {**get_default_environment(), _LANGUAGE_ENV: locale.language()}
+    return StdioServerParameters(
+        command=sys.executable, args=["-m", "socionics_agent.knowledge.mcp_server"], env=env
+    )
 
 
 def convert_tools(mcp_tools: list[Any], valid_refs: Collection[str] = ()) -> list[dict[str, Any]]:
@@ -185,7 +198,7 @@ class ScribeLoop:
     ) -> dict[str, Any]:
         submit_only = [t for t in tools if t["function"]["name"] == SUBMIT_TOOL_NAME]
         messages: list[dict[str, Any]] = [
-            {"role": "system", "content": SYSTEM_PROMPT + _refs_instruction(refs)},
+            {"role": "system", "content": system_prompt(MAX_TOOL_CALLS, SUBMIT_TOOL_NAME) + refs_instruction(refs)},
             {"role": "user", "content": json.dumps(scribe_input, ensure_ascii=False)},
         ]
         summary_required = bool(scribe_input.get("changes") or scribe_input.get("panel_theory_claims"))
@@ -213,7 +226,7 @@ class ScribeLoop:
                 if nudged:
                     raise _Failure("no_submit")
                 nudged = True
-                messages.append({"role": "user", "content": NUDGE})
+                messages.append({"role": "user", "content": loop_messages()["nudge"].format(submit=SUBMIT_TOOL_NAME)})
                 continue
 
             submit_call = None
@@ -231,12 +244,13 @@ class ScribeLoop:
                     seen_ids=state.titles.keys(),
                     valid_refs=refs,
                     summary_required=summary_required,
+                    final=repaired,
                 )
             except ScribeOutputInvalid as exc:
                 if repaired:
                     raise _Failure(f"validation_failed:{exc}"[:200]) from exc
                 repaired = True
-                feedback = f"上一次提交未通过校验：{exc}。请只修正这个问题，并重新调用 {SUBMIT_TOOL_NAME}。"
+                feedback = loop_messages()["repair"].format(error=exc, submit=SUBMIT_TOOL_NAME)
                 messages.append({"role": "tool", "tool_call_id": submit_call.id, "content": feedback})
                 continue
             state.dropped = dropped
@@ -248,11 +262,11 @@ class ScribeLoop:
         try:
             arguments = _parse_arguments(call.function.arguments)
         except ScribeOutputInvalid as exc:
-            return {"role": "tool", "tool_call_id": call.id, "content": f"参数不是合法 JSON：{exc}"}
+            return {"role": "tool", "tool_call_id": call.id, "content": loop_messages()["bad_args"].format(error=exc)}
         if len(state.calls) >= MAX_TOOL_CALLS:
-            return {"role": "tool", "tool_call_id": call.id, "content": f"工具调用次数已用完，请调用 {SUBMIT_TOOL_NAME} 提交。"}
+            return {"role": "tool", "tool_call_id": call.id, "content": loop_messages()["calls_used_up"].format(submit=SUBMIT_TOOL_NAME)}
         if name not in state.tool_names:
-            return {"role": "tool", "tool_call_id": call.id, "content": f"未知工具 {name}"}
+            return {"role": "tool", "tool_call_id": call.id, "content": loop_messages()["unknown_tool"].format(name=name)}
         started = time.perf_counter()
         ids: list[str] = []
         is_error = False
@@ -268,7 +282,7 @@ class ScribeLoop:
             content = payload if isinstance(payload, str) else json.dumps(payload, ensure_ascii=False)
         except Exception as exc:
             is_error = True
-            content = f"工具调用失败：{type(exc).__name__}"
+            content = loop_messages()["tool_failed"].format(error=type(exc).__name__)
         state.calls.append(
             {
                 "name": name,
@@ -322,19 +336,13 @@ def _run_with_deadline(fn: Any, timeout: float) -> Any:
     return box["value"]
 
 
-def _refs_instruction(refs: Collection[str]) -> str:
-    if not refs:
-        return "输入中没有评审理由，不要提交 checked_claims。"
-    return f"checked_claims 的 ref 只能取这些值：{', '.join(sorted(refs))}；用不上就不要提交 checked_claims。"
-
-
 def _parse_arguments(raw: Any) -> Any:
     if isinstance(raw, Mapping):
         return dict(raw)
     try:
         return json.loads(raw or "{}")
     except (TypeError, ValueError) as exc:
-        raise ScribeOutputInvalid("参数不是合法 JSON") from exc
+        raise ScribeOutputInvalid(loop_messages()["json_error"]) from exc
 
 
 def _assistant_message(message: Any, calls: list[Any]) -> dict[str, Any]:

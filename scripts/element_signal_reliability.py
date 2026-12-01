@@ -17,6 +17,11 @@ perturbation variant has cached runs for the perturb-manifest units.
 
 from __future__ import annotations
 
+import os
+# Evaluation data is Chinese; keep prompts/placeholders comparable with earlier runs.
+# Run with SOCIONICS_LANGUAGE=en to evaluate the English path instead.
+os.environ.setdefault("SOCIONICS_LANGUAGE", "zh")
+
 import argparse
 from collections.abc import Sequence
 from datetime import datetime, timezone

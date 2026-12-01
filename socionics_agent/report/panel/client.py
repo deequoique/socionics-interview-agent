@@ -18,16 +18,52 @@ from typing import Any, Callable, Mapping
 
 import jsonschema
 
-from ... import config
+from ... import config, locale
+from .schemas import strip_cjk
 from .slots import MODE_AUTO_TOOL, MODE_FORCED_TOOL, MODE_JSON_SCHEMA, PANEL_MAX_TOKENS, PanelSlot
 
 TOOL_DESCRIPTION = "Submit the structured answer."
+# Chinese texts under their old names; the live ones are picked by language.
 AUTO_TOOL_INSTRUCTION = "必须调用函数 {name} 提交答案，不要用普通文本回答。"
+_AUTO_TOOL_INSTRUCTIONS = {
+    "zh": AUTO_TOOL_INSTRUCTION,
+    "en": "You must call the function {name} to submit the answer; do not answer in plain text.",
+}
 _FENCE_RE = re.compile(r"```(?:json)?\s*(.*?)```", re.DOTALL | re.IGNORECASE)
 
 TRUNCATED_REPAIR_PROMPT = (
     "上一次输出因过长被截断。请重新提交一个更短的完整答案：最多 3 条理由，每条理由只给 1 段简短引文，claim_zh 不超过 40 字，notes_zh 留空。"
 )
+_TRUNCATED_REPAIR_PROMPTS = {
+    "zh": TRUNCATED_REPAIR_PROMPT,
+    "en": (
+        "Your previous output was cut off for being too long. Submit a shorter, complete answer: at most 3 reasons, "
+        "only 1 short quote per reason, claim_zh at most 120 characters, and leave notes_zh empty."
+    ),
+}
+# Messages of ``_OutputInvalid`` (they reach the repair prompt and panel.json).
+_INVALID_MESSAGES = {
+    "zh": {
+        "truncated": "输出被长度上限截断",
+        "invalid_json": "输出不是合法 JSON",
+        "empty": "输出为空",
+        "not_object": "输出必须是 JSON 对象",
+        "repair_feedback": "上一次输出未通过校验：{error}。请只修正这个问题并重新提交完整答案。",
+    },
+    "en": {
+        "truncated": "the output was cut off by the length limit",
+        "invalid_json": "the output is not valid JSON",
+        "empty": "the output is empty",
+        "not_object": "the output must be a JSON object",
+        "repair_feedback": (
+            "Your previous output failed validation: {error}. Fix only that problem and resubmit the complete answer."
+        ),
+    },
+}
+
+
+def _invalid(key: str) -> str:
+    return locale.pick(_INVALID_MESSAGES)[key]
 
 SemanticValidator = Callable[[Mapping[str, Any]], None]
 # Applied to parsed output before the semantic validator; returns (output, tags).
@@ -155,7 +191,7 @@ class PanelistClient:
             request["tool_choice"] = "auto"
             request["messages"] = [
                 *messages[:-1],
-                {**messages[-1], "content": f"{messages[-1]['content']}\n\n{AUTO_TOOL_INSTRUCTION.format(name=name)}"},
+                {**messages[-1], "content": f"{messages[-1]['content']}\n\n{locale.pick(_AUTO_TOOL_INSTRUCTIONS).format(name=name)}"},
             ]
         else:
             raise ValueError(f"unknown panel mode: {slot.mode}")
@@ -180,12 +216,13 @@ class PanelistClient:
 
         box: dict[str, Any] = {}
         context = contextvars.copy_context()
+        run_bound = locale.bound(self._call)
         deadline_at = time.monotonic() + self._deadline_seconds
 
         def target() -> None:
             try:
                 box["value"] = context.run(
-                    self._call, system, user, schema, name, semantic_validator, normalizer, deadline_at
+                    run_bound, system, user, schema, name, semantic_validator, normalizer, deadline_at
                 )
             except BaseException as exc:  # handed to the caller below
                 box["error"] = exc
@@ -240,8 +277,8 @@ class PanelistClient:
             raw = _raw_output(response)
             try:
                 if _finish_reason(response) == "length":
-                    raise _OutputInvalid("truncated", "输出被长度上限截断")
-                output, normalized = _parse_and_validate(raw, schema, semantic_validator, normalizer)
+                    raise _OutputInvalid("truncated", _invalid("truncated"))
+                output, normalized = _parse_and_validate(raw, schema, semantic_validator, normalizer, final=attempt == 1)
             except _OutputInvalid as exc:
                 if attempt == 1:
                     detail = str(exc)
@@ -253,14 +290,14 @@ class PanelistClient:
                 repaired = True
                 if exc.code == "truncated":
                     # The cut-off partial answer is not echoed back; ask for a shorter one.
-                    messages = [*messages, {"role": "user", "content": TRUNCATED_REPAIR_PROMPT}]
+                    messages = [*messages, {"role": "user", "content": locale.pick(_TRUNCATED_REPAIR_PROMPTS)}]
                 else:
                     messages = [
                         *messages,
                         {"role": "assistant", "content": raw or ""},
                         {
                             "role": "user",
-                            "content": f"上一次输出未通过校验：{exc}。请只修正这个问题并重新提交完整答案。",
+                            "content": _invalid("repair_feedback").format(error=exc),
                         },
                     ]
                 continue
@@ -360,7 +397,7 @@ def _load_json(text: str) -> tuple[Any, list[str]]:
     try:
         data, _end = json.JSONDecoder().raw_decode(candidate)
     except json.JSONDecodeError:
-        raise _OutputInvalid("invalid_json", "输出不是合法 JSON") from None
+        raise _OutputInvalid("invalid_json", _invalid("invalid_json")) from None
     return data, ["json_trailing_text"]
 
 
@@ -369,12 +406,14 @@ def _parse_and_validate(
     schema: Mapping[str, Any],
     semantic_validator: SemanticValidator | None,
     normalizer: Normalizer | None = None,
+    *,
+    final: bool = False,
 ) -> tuple[dict[str, Any], list[str]]:
     if raw is None or not raw.strip():
-        raise _OutputInvalid("empty_output", "输出为空")
+        raise _OutputInvalid("empty_output", _invalid("empty"))
     data, tags = _load_json(raw.strip())
     if not isinstance(data, dict):
-        raise _OutputInvalid("schema_invalid", "输出必须是 JSON 对象")
+        raise _OutputInvalid("schema_invalid", _invalid("not_object"))
     try:
         jsonschema.validate(data, schema)
     except jsonschema.ValidationError as exc:
@@ -383,6 +422,10 @@ def _parse_and_validate(
     if normalizer is not None:
         data, normalize_tags = normalizer(data)
         tags = [*tags, *normalize_tags]
+    if final:
+        # After the one repair, Chinese free text (English locale) is dropped, not fatal.
+        data, strip_tags = strip_cjk(data)
+        tags = [*tags, *strip_tags]
     if semantic_validator is not None:
         try:
             semantic_validator(data)

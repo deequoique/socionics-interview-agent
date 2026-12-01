@@ -14,7 +14,7 @@ import re
 from collections.abc import Collection, Mapping
 from typing import Any
 
-from .schemas import MAX_QUOTE_CHARS, MAX_QUOTES_PER_REASON, MAX_REASONS, MAX_REBUTTALS
+from .schemas import MAX_QUOTES_PER_REASON, max_quote_chars, MAX_REASONS, MAX_REBUTTALS
 
 __all__ = ["normalize_output", "normalize_reason_ref"]
 
@@ -56,7 +56,8 @@ def _trim_reasons(output: dict[str, Any], notes: list[str]) -> None:
         if not isinstance(quotes, list):
             continue
         # A quote must stay verbatim, so an over-long one is dropped, not cut.
-        kept = [q for q in quotes if not (isinstance(q, str) and len(q) > MAX_QUOTE_CHARS)]
+        limit = max_quote_chars()
+        kept = [q for q in quotes if not (isinstance(q, str) and len(q) > limit)]
         if len(kept) != len(quotes):
             notes.append("quote_too_long_dropped")
         if len(kept) > MAX_QUOTES_PER_REASON:

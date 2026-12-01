@@ -80,7 +80,7 @@ class CreateAppTests(unittest.TestCase):
             health = client.get("/api/health")
             self.assertEqual(health.status_code, 200)
             self.assertEqual(health.json()["status"], "ok")
-            self.assertEqual(health.json()["schema_version"], "0005_reports")
+            self.assertEqual(health.json()["schema_version"], "0006_report_language")
 
             index = client.get("/")
             self.assertEqual(index.status_code, 200)
@@ -132,11 +132,11 @@ class MigrationTests(unittest.TestCase):
             conn.close()
 
         self.assertEqual(
-            first, ["0001_base", "0002_auth_users", "0003_runs", "0004_imports", "0005_reports"]
+            first, ["0001_base", "0002_auth_users", "0003_runs", "0004_imports", "0005_reports", "0006_report_language"]
         )
         self.assertEqual(second, [])
         self.assertEqual(
-            versions, {"0001_base", "0002_auth_users", "0003_runs", "0004_imports", "0005_reports"}
+            versions, {"0001_base", "0002_auth_users", "0003_runs", "0004_imports", "0005_reports", "0006_report_language"}
         )
 
     def test_migrations_are_idempotent_across_a_fresh_connection(self):
@@ -537,6 +537,8 @@ class ServeProxyHeadersTests(unittest.TestCase):
     ``SOCIONICS_WEB_FORWARDED_ALLOW_IPS`` is set (auth-and-users R3)."""
 
     def _serve_kwargs(self, **env) -> dict:
+        # Explicit test-only fake adapter: serve's model-key check is not what these tests cover.
+        env.setdefault("SOCIONICS_INTERVIEW_ADAPTER", "fake")
         with TemporaryDirectory() as root, _Env(SOCIONICS_WEB_DIR=str(Path(root) / "web"), **env), patch(
             "uvicorn.run"
         ) as run:

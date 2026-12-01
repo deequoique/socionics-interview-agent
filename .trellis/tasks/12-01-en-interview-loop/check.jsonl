@@ -1,0 +1,8 @@
+{"file": ".trellis/tasks/12-01-english-locale/prd.md", "reason": "parent requirements and child map"}
+{"file": ".trellis/tasks/12-01-english-locale/design.md", "reason": "shared design: language source, text layout, _zh field names, per-language limits"}
+{"file": ".trellis/tasks/12-01-english-locale/implement.md", "reason": "file ownership between parallel children, validation commands, review gates"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "language crosses config, prompts, data files and frontend"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "backend tests and quality rules"}
+{"file": ".trellis/tasks/12-01-english-locale/research/interview-and-guardrails.md", "reason": "interview and guardrail inventory, ordered file list in 5(b)"}
+{"file": ".trellis/spec/backend/conversation-first-interview.md", "reason": "free-conversation interview contracts"}
+{"file": ".trellis/spec/backend/assessment-policy-runtime.md", "reason": "guardrail and routing runtime rules"}

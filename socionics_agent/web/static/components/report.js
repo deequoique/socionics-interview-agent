@@ -53,7 +53,7 @@ export function humanizeReasonRefs(text, panel) {
 
 function typeLabel(candidate) {
   const name = candidate.display ? candidate.display.name_zh : null;
-  return name ? `${candidate.type_code}（${name}）` : candidate.type_code;
+  return name ? STRINGS.report.typeWithName(candidate.type_code, name) : candidate.type_code;
 }
 
 // A type code with its Chinese display name when the card already carries
@@ -245,7 +245,7 @@ function renderGridCell(panel, cell, hasPrevious) {
     pos.type = "button";
     pos.classList.add("panel-grid__pos--changed");
     pos.title = because.detail || because.text;
-    pos.setAttribute("aria-label", `${cell.change.from} → ${cell.top1}。${because.text}`);
+    pos.setAttribute("aria-label", STRINGS.report.gridAriaLabel(cell.change.from, cell.top1, because.text));
     const label = el("span", "panel-grid__because", because.text);
     if (because.detail) label.title = because.detail;
     wrap.appendChild(label);
@@ -316,7 +316,7 @@ function renderPanelGrid(report) {
   if (panel.minority) {
     const minority = el("div", "report-card__minority");
     minority.appendChild(el("h4", null, STRINGS.report.panelMinorityTitle));
-    const who = panel.minority.labels.map((label) => vendorName(panel, label)).join("、");
+    const who = panel.minority.labels.map((label) => vendorName(panel, label)).join(STRINGS.report.listSeparator);
     minority.appendChild(el("p", null, STRINGS.report.panelMinoritySentence(who, typeWithName(report, panel.minority.type))));
     const list = el("ul", "report-card__quotes");
     for (const reason of panel.minority.reasons || []) {
@@ -370,7 +370,7 @@ function renderCandidates(rows) {
 function passageNode(passages) {
   const node = el("small", "report-card__passages");
   (passages || []).forEach((passage, index) => {
-    if (index > 0) node.append("；");
+    if (index > 0) node.append(STRINGS.report.clauseSeparator);
     const span = el("span", null, passage.title);
     span.title = passage.id;
     node.appendChild(span);
@@ -401,7 +401,7 @@ function renderScribeBlocks(card, scribe, panel) {
     for (const item of scribe.checked_claims) {
       const li = el("li");
       const status = STRINGS.report.scribeCheckStatus[item.status] || item.status;
-      li.appendChild(el("p", null, `${status}：${humanizeReasonRefs(item.note_zh, panel)}`));
+      li.appendChild(el("p", null, STRINGS.report.checkedClaim(status, humanizeReasonRefs(item.note_zh, panel))));
       li.appendChild(passageNode(item.passages));
       list.appendChild(li);
     }

@@ -65,10 +65,10 @@ class SmtpCodeSender:
 
     def send(self, contact: str, code: str) -> None:
         message = EmailMessage()
-        message["Subject"] = texts.EMAIL_SUBJECT
+        message["Subject"] = texts.email_subject()
         message["From"] = self._sender
         message["To"] = contact
-        message.set_content(texts.EMAIL_BODY_TEMPLATE.format(code=code))
+        message.set_content(texts.email_body(code))
         with smtplib.SMTP(self._host, self._port, timeout=10) as client:
             if self._use_starttls:
                 client.starttls()

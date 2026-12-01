@@ -22,7 +22,11 @@ defaults below are in place before *any* code under test can read them.
   (``_blank_to_none``), so this changes nothing for any test that already
   manages ``OPENAI_API_KEY`` itself via an explicit context manager.
 
-Both use ``setdefault`` so a value already exported by the caller's shell
+- ``SOCIONICS_LANGUAGE=zh``: existing tests assert Chinese output, so the
+  fallback language is Chinese; English tests opt in with
+  ``locale.use("en")`` or the ``X-Socionics-Language`` request header.
+
+All use ``setdefault`` so a value already exported by the caller's shell
 (or a platform CI secret) is never overridden.
 """
 
@@ -32,3 +36,4 @@ import os
 
 os.environ.setdefault("SOCIONICS_REPORT_ENABLED", "0")
 os.environ.setdefault("OPENAI_API_KEY", "")
+os.environ.setdefault("SOCIONICS_LANGUAGE", "zh")

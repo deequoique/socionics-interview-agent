@@ -111,7 +111,7 @@ export function renderLogin(container, { step: initialStep = "contact", intended
     consentInput.type = "checkbox";
     consentInput.id = "consent-checkbox";
     consentLabel.htmlFor = "consent-checkbox";
-    const consentText = el("span", null, `${STRINGS.login.consentPrefix}${STRINGS.login.consentLinkText}。${STRINGS.login.consentProviderNotice}`);
+    const consentText = el("span", null, STRINGS.login.consentSentence(STRINGS.login.consentPrefix, STRINGS.login.consentLinkText, STRINGS.login.consentProviderNotice));
     consentLabel.append(consentInput, consentText);
 
     const submit = el("button", "button button--primary", pending ? STRINGS.login.verifying : STRINGS.login.verify);
@@ -168,7 +168,7 @@ export function renderLogin(container, { step: initialStep = "contact", intended
     consentInput.type = "checkbox";
     consentInput.id = "consent-checkbox-fallback";
     consentLabel.htmlFor = "consent-checkbox-fallback";
-    const consentText = el("span", null, `${STRINGS.login.consentPrefix}${STRINGS.login.consentLinkText}。${STRINGS.login.consentProviderNotice}`);
+    const consentText = el("span", null, STRINGS.login.consentSentence(STRINGS.login.consentPrefix, STRINGS.login.consentLinkText, STRINGS.login.consentProviderNotice));
     consentLabel.append(consentInput, consentText);
 
     const submit = el("button", "button button--primary", pending ? STRINGS.login.verifying : STRINGS.login.verify);

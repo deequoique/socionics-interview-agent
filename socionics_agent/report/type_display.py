@@ -4,6 +4,10 @@ See ``docs/theory/type-display-reference.md`` for how the draft content in
 ``data/rules/type-display.v0.1.json`` was constructed and why it needs owner
 review before release; this module only validates shape (exactly 16 known
 codes, non-empty strings), never wording.
+
+Language: ``name_zh`` / ``one_line_zh`` are historical key names (JSON contract,
+report cards, tests). Under the English locale the loader fills them from
+``name_en`` / ``one_line_en`` instead, so callers never change.
 """
 
 from __future__ import annotations
@@ -13,6 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import json
 
+from .. import locale
 from ..constants import SOCIONICS_TYPES
 from ..errors import SchemaError, ValidationError
 
@@ -33,7 +38,8 @@ class TypeDisplay:
 
 def load_type_display(path: str | Path = DEFAULT_TYPE_DISPLAY_PATH) -> Mapping[str, TypeDisplay]:
     """Load and validate the type-display registry: exactly the 16 frozen
-    codes, each with non-empty ``name_zh``/``one_line_zh`` (PRD AC6). Not
+    codes, each with non-empty ``name_zh``/``one_line_zh`` (PRD AC6), plus
+    ``name_en``/``one_line_en`` when the current language is English. Not
     cached: this is a small file, read at most once per report."""
 
     source = Path(path)
@@ -62,6 +68,14 @@ def load_type_display(path: str | Path = DEFAULT_TYPE_DISPLAY_PATH) -> Mapping[s
             raise SchemaError(f"type display entry {code} name_zh must be a non-empty string")
         if not isinstance(one_line_zh, str) or not one_line_zh.strip():
             raise SchemaError(f"type display entry {code} one_line_zh must be a non-empty string")
+        if locale.language() == "en":
+            name_en = item.get("name_en")
+            one_line_en = item.get("one_line_en")
+            if not isinstance(name_en, str) or not name_en.strip():
+                raise SchemaError(f"type display entry {code} name_en must be a non-empty string")
+            if not isinstance(one_line_en, str) or not one_line_en.strip():
+                raise SchemaError(f"type display entry {code} one_line_en must be a non-empty string")
+            name_zh, one_line_zh = name_en, one_line_en
         parsed[code] = TypeDisplay(code=code, name_zh=name_zh, one_line_zh=one_line_zh)
 
     missing = set(SOCIONICS_TYPES) - set(parsed)

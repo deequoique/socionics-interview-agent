@@ -16,11 +16,13 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from typing import Any
 
+from ... import locale
 from ...context.document import SubjectDocument
 from ...interview.diagnostics import measured
 from .client import PanelistAbstained
 from .evidence import evidence_bodies, evidence_quote
 from .normalize import normalize_output
+from .prompts import ZH_DISCUSSION_SYSTEM, ZH_ROUND0_SYSTEM, discussion_system, round0_system, scaffold
 from .schemas import discussion_schema, round0_schema, validate_discussion, validate_round0
 
 __all__ = [
@@ -37,21 +39,10 @@ LABELS = ("A", "B", "C")
 FALLBACK_TOO_FEW_VALID = "fewer_than_two_valid_panelists"
 MIN_VALID_PANELISTS = 2
 
-ROUND0_SYSTEM = (
-    "你是一名社会人格学（Socionics）评审。请只根据受访者自己的回答判断其类型，输出概率最高的三个类型及各自概率"
-    "（概率之和不超过 1）。文档中标注“提问（不是证据）”或以“问:”开头的行是提问文字，不是证据，不能作为引文。"
-    "每条理由必须逐字引用文档中受访者的原话（每条理由最多 3 段、每段不超过 200 字），不要改写或概括引文。"
-    "生活状况（年龄、职业、家庭、地区等）只是背景，本身不能作为类型证据；只有受访者在具体经历里的做法、反应和想法才算证据。标注“（选择）”的回答是受访者点选了提问方给的选项，选项文字不是受访者的原话，不能作为引文。"
-)
-DISCUSSION_SYSTEM = (
-    "你是一名社会人格学（Socionics）评审，正在与其他匿名评审讨论同一份文档。请只根据受访者自己的回答判断；"
-    "提问文字不是证据。你会看到自己上一轮的结论，以及其他评审（以 A/B/C 标记）最新的结论和理由（带编号）。"
-    "请决定 keep 或 change：如果第一名与你上一轮不同，必须选 change，并在 changed_because 中给出说服你的理由编号"
-    "（reason_ref）或文档中受访者原话的逐字引文（quote）。你也可以在 rebuttals 中用理由编号质疑他人的引文或论证。"
-    "引文必须逐字出自受访者的回答。reason_ref 只能填“可引用的理由编号”清单中的编号原文（例如 B-r0-1，不加方括号），"
-    "不能引用自己的理由；rebuttals 最多 3 条。"
-    "生活状况（年龄、职业、家庭、地区等）只是背景，本身不能作为类型证据；只有受访者在具体经历里的做法、反应和想法才算证据。"
-)
+# Chinese prompts under their old names; the live prompts come from
+# ``prompts.round0_system()`` / ``discussion_system()`` in the current language.
+ROUND0_SYSTEM = ZH_ROUND0_SYSTEM
+DISCUSSION_SYSTEM = ZH_DISCUSSION_SYSTEM
 
 
 @dataclass(frozen=True)
@@ -139,19 +130,20 @@ def _with_reason_ids(output: Mapping[str, Any], label: str, round_index: int) ->
 
 
 def _format_position(output: Mapping[str, Any]) -> str:
-    return "；".join(f"{item['type']} {item['probability']:.2f}" for item in output["top3"])
+    return scaffold()["position_joiner"].join(f"{item['type']} {item['probability']:.2f}" for item in output["top3"])
 
 
 def _format_reasons(output: Mapping[str, Any], *, with_ids: bool = True) -> str:
     """Own reasons are shown without ids: ids are for citing *others*, and models
     cited their own when they were visible (2026-11-30 analysis)."""
 
+    text = scaffold()
     lines = []
     for number, reason in enumerate(output["reasons"], start=1):
         tag = f"[{reason['id']}] " if with_ids else f"({number}) "
-        lines.append(f"{tag}{reason['type']}：{reason['claim_zh']}")
-        lines.extend(f"    引文：「{quote}」" for quote in reason["quotes"])
-    return "\n".join(lines) if lines else "（无）"
+        lines.append(text["reason_line"].format(tag=tag, type=reason["type"], claim=reason["claim_zh"]))
+        lines.extend(text["quote_line"].format(quote=quote) for quote in reason["quotes"])
+    return "\n".join(lines) if lines else text["none"]
 
 
 class Moderator:
@@ -177,28 +169,27 @@ class Moderator:
     # -- prompts ---------------------------------------------------------
 
     def round0_prompt(self) -> tuple[str, str]:
-        return ROUND0_SYSTEM, f"文档如下：\n\n{self.document_text}"
+        return round0_system(), scaffold()["document_intro"].format(document=self.document_text)
 
     def discussion_prompt(self, label: str, latest: Mapping[str, Mapping[str, Any]]) -> tuple[str, str]:
+        text = scaffold()
         own = latest[label]
         parts = [
-            f"你是评审 {label}。",
-            f"你上一轮的结论：{_format_position(own)}\n你上一轮的理由：\n{_format_reasons(own, with_ids=False)}",
+            text["you_are"].format(label=label),
+            text["own_position"].format(position=_format_position(own), reasons=_format_reasons(own, with_ids=False)),
         ]
         for other in sorted(latest):
             if other == label:
                 continue
             parts.append(
-                f"评审 {other} 的最新结论：{_format_position(latest[other])}\n评审 {other} 的理由：\n"
-                f"{_format_reasons(latest[other])}"
+                text["other_position"].format(
+                    label=other, position=_format_position(latest[other]), reasons=_format_reasons(latest[other])
+                )
             )
         citable = [r["id"] for other in sorted(latest) if other != label for r in latest[other]["reasons"]]
-        parts.append(
-            "可引用的理由编号（reason_ref 只能从中选择，不能引用你自己的理由）："
-            + (", ".join(citable) if citable else "（无）")
-        )
-        parts.append(f"文档如下：\n\n{self.document_text}")
-        return DISCUSSION_SYSTEM, "\n\n".join(parts)
+        parts.append(text["citable"].format(ids=", ".join(citable) if citable else text["none"]))
+        parts.append(text["document_intro"].format(document=self.document_text))
+        return discussion_system(), "\n\n".join(parts)
 
     # -- running ---------------------------------------------------------
 
@@ -257,7 +248,7 @@ class Moderator:
     ) -> list[PanelTurn]:
         with ThreadPoolExecutor(max_workers=max(1, len(labels))) as pool:
             futures = [
-                pool.submit(contextvars.copy_context().run, self._call_one, round_index, label, latest)
+                pool.submit(contextvars.copy_context().run, locale.bound(self._call_one), round_index, label, latest)
                 for label in labels
             ]
             return [future.result() for future in futures]

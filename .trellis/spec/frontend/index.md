@@ -21,6 +21,8 @@ This directory contains guidelines for frontend development. Fill in each file w
 | [Quality Guidelines](./quality-guidelines.md) | Code standards, forbidden patterns | To fill |
 | [Type Safety](./type-safety.md) | Type patterns, validation | To fill |
 
+UI language: `strings.js` (ZH) + `strings.en.js` (EN, same key shape), chosen from `localStorage` and sent as `X-Socionics-Language`; new UI text goes into BOTH tables. Contract in [backend/locale.md](../backend/locale.md).
+
 ---
 
 ## How to Fill These Guidelines

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import lru_cache
 import json
 from pathlib import Path
@@ -32,6 +32,17 @@ class Rules:
     replies: dict[str, str]
     helpline_text: str
     helpline_verified: bool
+    # English wording (``replies_en`` / ``helpline_en``); the rules themselves are shared.
+    # Empty for files that predate the English locale (v1).
+    replies_en: dict[str, str] = field(default_factory=dict)
+    helpline_text_en: str = ""
+
+    def reply_text(self, key: str, lang: str) -> str:
+        table = self.replies_en if lang == "en" else self.replies
+        return table[key]
+
+    def helpline(self, lang: str) -> str:
+        return self.helpline_text_en if lang == "en" else self.helpline_text
 
 
 def parse_rules(payload: dict) -> Rules:
@@ -44,6 +55,14 @@ def parse_rules(payload: dict) -> Rules:
     if (not isinstance(helpline, dict) or not isinstance(helpline.get("text"), str)
             or not helpline["text"].strip() or not isinstance(helpline.get("verified"), bool)):
         raise ValueError("guardrail rules: helpline needs text and boolean verified")
+    replies_en = payload.get("replies_en", {})
+    helpline_en = payload.get("helpline_en")
+    if replies_en and (set(replies_en) != set(replies)
+                       or not all(isinstance(v, str) and v.strip() for v in replies_en.values())):
+        raise ValueError("guardrail rules: replies_en must cover the same keys as replies")
+    if helpline_en is not None and (not isinstance(helpline_en, dict) or not isinstance(helpline_en.get("text"), str)
+                                    or not helpline_en["text"].strip()):
+        raise ValueError("guardrail rules: helpline_en needs text")
     rules: list[Rule] = []
     seen: set[str] = set()
     for item in payload.get("rules", ()):
@@ -63,7 +82,8 @@ def parse_rules(payload: dict) -> Rules:
                           re.compile(item["pattern"], flags)))
     if not rules:
         raise ValueError("guardrail rules: no rules")
-    return Rules(payload["version"], tuple(rules), dict(replies), helpline["text"], helpline["verified"])
+    return Rules(payload["version"], tuple(rules), dict(replies), helpline["text"], helpline["verified"],
+                 dict(replies_en), helpline_en["text"] if helpline_en else "")
 
 
 @lru_cache(maxsize=2)

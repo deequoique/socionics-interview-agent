@@ -39,7 +39,9 @@
     "11-30-extraction-schema-robustness",
     "11-30-easier-questions",
     "11-30-free-conversation-interview",
-    "11-30-report-path"
+    "11-30-report-path",
+    "12-01-english-locale",
+    "12-01-no-silent-offline"
   ],
   "parent": null,
   "relatedFiles": [],
