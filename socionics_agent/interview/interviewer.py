@@ -47,6 +47,7 @@ REWRITE_NOTE = texts.REWRITE_NOTE["zh"]
 
 
 def system_prompt() -> str:
+    """The interviewer system prompt in the active interface language."""
     return pick({"zh": interviewer_prompts.ZH, "en": interviewer_prompts.EN})
 
 
@@ -56,6 +57,10 @@ def build_interviewer_request(
     phase: str = "deepen", known_background: Mapping[str, str] | None = None,
     interest_map: Mapping[str, Any] | None = None, replies_short: bool = False,
 ) -> dict[str, Any]:
+    """Assemble the data-only request for one interviewer reply.
+
+    Only user/assistant dialogue is included (verification and blocked turns are application bookkeeping), limited to the most recent turns.
+    """
     dialogue = [
         {"speaker": turn.speaker, "text": turn.text}
         for turn in state.turns
@@ -86,6 +91,7 @@ class DeterministicInterviewer:
     model_version = "deterministic-interviewer.v1"
 
     def reply(self, request: Mapping[str, Any], retry_note: str | None = None) -> dict[str, Any]:
+        """Offline reply for tests and demos, chosen from fixed texts by opening, phase, wrap-up offer and route hint."""
         context = request["context"]
         intent = context.get("intent")
         if context.get("is_opening"):
@@ -128,6 +134,7 @@ class ProviderInterviewer:
         self.model_version = model
 
     def reply(self, request: Mapping[str, Any], retry_note: str | None = None) -> dict[str, Any]:
+        """Ask the model for a structured reply; ``retry_note`` appends a correction to the prompt after a rejected first attempt."""
         prompt = system_prompt()
         instruction = prompt if retry_note is None else f"{prompt}\n{retry_note}"
         raw = self.client.responses.create(

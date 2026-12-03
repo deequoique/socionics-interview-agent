@@ -75,4 +75,5 @@ def build_scribe_input(
 
 
 def panel_refs(scribe_input: Mapping[str, Any]) -> set[str]:
+    """The reason refs the panel's theory claims use, i.e. what the scribe may legitimately cite."""
     return {claim["ref"] for claim in scribe_input.get("panel_theory_claims", ())}

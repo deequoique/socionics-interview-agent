@@ -89,6 +89,7 @@ _EN_SCAFFOLD: Mapping[str, str] = {
 
 
 def scaffold() -> Mapping[str, str]:
+    """The per-language text fragments used to assemble discussion prompts."""
     return locale.pick({"zh": _ZH_SCAFFOLD, "en": _EN_SCAFFOLD})
 
 
@@ -105,10 +106,12 @@ def _fill(zh: str, en: str) -> str:
 
 
 def round0_system() -> str:
+    """System prompt for round 0 (independent typing) in the active language."""
     return _fill(_ZH_ROUND0, _EN_ROUND0)
 
 
 def discussion_system() -> str:
+    """System prompt for the discussion rounds in the active language."""
     return _fill(_ZH_DISCUSSION, _EN_DISCUSSION)
 
 

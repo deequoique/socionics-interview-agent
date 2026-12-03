@@ -69,16 +69,19 @@ _MESSAGES = {
 
 
 def messages() -> Mapping[str, str]:
+    """The loop's nudge and repair messages in the active language."""
     return locale.pick(_MESSAGES)
 
 
 def system_prompt(max_calls: int, submit: str) -> str:
+    """The scribe system prompt in the active language, with the tool-call budget and submit tool name filled in."""
     return locale.pick(_SYSTEM).format(
         max_calls=max_calls, submit=submit, max_summary_chars=schema.max_summary_chars()
     )
 
 
 def refs_instruction(refs: Collection[str]) -> str:
+    """Tell the model which panel refs it may cite, or that there are none."""
     table = messages()
     if not refs:
         return table["refs_none"]

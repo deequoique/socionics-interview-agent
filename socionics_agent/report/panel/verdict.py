@@ -28,6 +28,8 @@ _MAX_CANDIDATES = 3
 
 @dataclass(frozen=True)
 class PanelVerdict:
+    """The panel's verdict with its candidates, vote split, minority view and reasons."""
+
     verdict: Verdict
     candidates: tuple[Candidate, ...]
     agreement: str  # "3-0" | "2-1" | "1-1-1" | "2-0" | "1-1"
@@ -37,6 +39,7 @@ class PanelVerdict:
     reasons: tuple[Reason, ...]
 
     def to_dict(self) -> dict[str, Any]:
+        """JSON-ready form of the verdict for the report card and ``panel.json``."""
         return {
             "verdict": self.verdict.to_dict(),
             "candidates": [c.to_dict() for c in self.candidates],

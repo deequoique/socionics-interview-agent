@@ -56,6 +56,7 @@ def _error(name: str, value: Any, valid: tuple[str, ...]) -> dict[str, str]:
 
 
 def search_theory(query: str, k: int = 5) -> dict[str, Any]:
+    """BM25 search over the corpus; ``k`` is clamped to 1..``MAX_K``. Bad arguments return an ``error`` dict instead of raising, so the model can correct itself."""
     if not isinstance(query, str):
         return {"error": "query must be a string"}
     if isinstance(k, bool) or not isinstance(k, int):
@@ -69,6 +70,7 @@ def search_theory(query: str, k: int = 5) -> dict[str, Any]:
 
 
 def get_element(element: str) -> dict[str, Any]:
+    """The passages for one information element, or an ``error`` listing the valid values."""
     if element not in ELEMENTS:
         return _error("element", element, ELEMENTS)
     ids = [f"rules:information-theory/element/{element}", _element_doc_id(element)]
@@ -76,12 +78,14 @@ def get_element(element: str) -> dict[str, Any]:
 
 
 def get_model_a_position(position: str) -> dict[str, Any]:
+    """The Model A passage for one function position, or an ``error`` listing the valid values."""
     if position not in POSITIONS:
         return _error("position", position, POSITIONS)
     return {"passages": [_by_id()[f"rules:model-a/position/{position}"].to_dict()]}
 
 
 def get_type_profile(type: str) -> dict[str, Any]:  # noqa: A002 - public tool argument name
+    """The profile passage for one of the 16 types, or an ``error`` listing the valid values."""
     if type not in SOCIONICS_TYPES:
         return _error("type", type, tuple(SOCIONICS_TYPES))
     return {"passages": [_by_id()[f"type:{type}"].to_dict()]}

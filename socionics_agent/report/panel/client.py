@@ -85,6 +85,8 @@ MIN_ATTEMPT_SECONDS = 5.0
 
 
 class PanelistAbstained(Exception):
+    """Raised when a panelist gives no valid answer (after the allowed retry and repair); the panel then continues without it."""
+
     def __init__(self, error_code: str, detail: str = "", retries: int = 0) -> None:
         super().__init__(error_code)
         self.error_code = error_code
@@ -100,6 +102,8 @@ class _OutputInvalid(Exception):
 
 @dataclass(frozen=True)
 class PanelistResult:
+    """A validated panelist answer plus call metadata (latency, token usage, whether it needed repair)."""
+
     output: dict[str, Any]
     elapsed_ms: int
     usage: dict[str, int] = field(default_factory=dict)
@@ -129,6 +133,11 @@ def slot_completions(slot: PanelSlot, *, timeout: float | None = None, max_retri
 
 
 class PanelistClient:
+    """Chat Completions client for one panel slot.
+
+    One repair attempt and a bounded transient-error retry loop sit inside a single per-call deadline; after that the panelist abstains.
+    """
+
     def __init__(
         self,
         slot: PanelSlot,
@@ -161,6 +170,7 @@ class PanelistClient:
         *,
         max_tokens: int = PANEL_MAX_TOKENS,
     ) -> dict[str, Any]:
+        """Build the request kwargs for this slot's structured-output mode: JSON schema, forced tool, or auto tool with an added instruction."""
         slot = self.slot
         request: dict[str, Any] = {"model": slot.model, "messages": messages, **slot.budget_kwargs(max_tokens)}
         effort = slot.reasoning_effort()

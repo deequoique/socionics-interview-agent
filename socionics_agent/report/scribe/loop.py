@@ -61,6 +61,7 @@ SUBMIT_DESCRIPTION = "Submit the report's theory basis and discussion summary. C
 
 
 def mcp_available() -> bool:
+    """True when the optional ``mcp`` package can be imported."""
     try:
         import mcp  # noqa: F401
     except ImportError:
@@ -304,6 +305,7 @@ class _State:
         self.tool_names: list[str] = []
 
     def remaining(self) -> float:
+        """Seconds left before the loop deadline, floored above zero."""
         # Floor keeps a request timeout positive; the outer deadline still wins.
         return max(0.001, self.deadline - time.monotonic())
 
@@ -372,6 +374,7 @@ class LiveScribe:
         return None
 
     def run(self, scribe_input: Mapping[str, Any]) -> ScribeResult:
+        """Run the scribe with a live model, or return a ``skipped`` result when MCP or a model slot is unavailable, so the report still renders without it."""
         if not mcp_available():
             return ScribeResult(status=result_module.STATUS_SKIPPED, reason="scribe_unavailable:mcp_missing")
         slot = self._pick_slot()

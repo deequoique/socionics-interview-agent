@@ -75,6 +75,7 @@ _MESSAGES = {
 
 
 def max_summary_chars() -> int:
+    """Maximum length of the discussion summary in the active language."""
     return locale.pick(MAX_SUMMARY_CHARS_BY_LANGUAGE)
 
 

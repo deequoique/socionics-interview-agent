@@ -67,6 +67,7 @@ def _is_short_reply(text: str) -> bool:
 
 
 def replies_are_short(state: Any) -> bool:
+    """True when the last few narrative replies were all short, so the interviewer should ask lighter, easier questions."""
     texts = [turn.text.strip() for turn in state.turns if turn.speaker == "user" and turn.turn_kind == "narrative"]
     recent = texts[-SHORT_REPLY_STREAK:]
     return len(recent) == SHORT_REPLY_STREAK and all(_is_short_reply(text) for text in recent)
@@ -103,6 +104,10 @@ def intent_for_reply(analysis: Mapping[str, Any] | None) -> dict[str, Any] | Non
 
 
 def should_offer_wrap_up(progress: Any, user_turns: int, *, enough_to_type: bool) -> bool:
+    """Decide whether this turn may offer to wrap up.
+
+    Only once there is enough to type (or the turn cap is hit), and not again until the cooldown has passed since the last offer.
+    """
     if not (enough_to_type or user_turns >= MAX_USER_TURNS):
         return False
     offered_at = progress.wrap_up_offered_at

@@ -27,6 +27,8 @@ STATUS_FAILED = "failed"
 
 @dataclass(frozen=True)
 class ScribeResult:
+    """Outcome of one scribe run: status, model identity, tool trace and the validated output."""
+
     status: str
     reason: str | None = None
     vendor: str | None = None
@@ -67,6 +69,7 @@ class ScribeResult:
         return block
 
     def to_dict(self) -> dict[str, Any]:
+        """Full form for ``scribe.json``, including the tool trace."""
         return {
             "schema_version": SCRIBE_SCHEMA_VERSION,
             "status": self.status,
@@ -81,6 +84,7 @@ class ScribeResult:
 
 
 def store(directory: Path, result: ScribeResult) -> None:
+    """Write ``scribe.json`` atomically in the run's private directory."""
     _write_atomic(
         directory / "scribe.json",
         json.dumps(result.to_dict(), ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8"),
@@ -88,6 +92,7 @@ def store(directory: Path, result: ScribeResult) -> None:
 
 
 def load(directory: Path) -> dict[str, Any] | None:
+    """Read ``scribe.json``, or ``None`` if absent; raises ``ValueError`` for an unknown schema version."""
     path = directory / "scribe.json"
     if not path.exists():
         return None

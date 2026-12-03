@@ -62,6 +62,7 @@ class PanelTurn:
     normalized: tuple[str, ...] = ()  # tags of auxiliary-field fixes (see normalize.py)
 
     def to_dict(self) -> dict[str, Any]:
+        """JSON-ready form of one panelist turn, for ``panel.json``."""
         return {
             "round": self.round,
             "label": self.label,
@@ -91,6 +92,7 @@ class PanelOutcome:
     fallback_reason: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
+        """JSON-ready form of the whole discussion, for ``panel.json``."""
         return {
             "run_id": self.run_id,
             "labels": self.labels,
@@ -147,6 +149,11 @@ def _format_reasons(output: Mapping[str, Any], *, with_ids: bool = True) -> str:
 
 
 class Moderator:
+    """Deterministic moderator: runs round 0 and the discussion rounds and records the outcome.
+
+    Panelists are called in parallel within a round and addressed only by anonymous labels.
+    """
+
     def __init__(
         self,
         run_id: str,
@@ -164,14 +171,17 @@ class Moderator:
 
     @property
     def labels(self) -> dict[str, dict[str, str]]:
+        """Label to ``{vendor, model}`` mapping, recorded for audit but never shown to panelists."""
         return {label: dict(zip(("vendor", "model"), _identity(p))) for label, p in self.panelists.items()}
 
     # -- prompts ---------------------------------------------------------
 
     def round0_prompt(self) -> tuple[str, str]:
+        """The (system, user) prompt for independent typing from the document alone."""
         return round0_system(), scaffold()["document_intro"].format(document=self.document_text)
 
     def discussion_prompt(self, label: str, latest: Mapping[str, Mapping[str, Any]]) -> tuple[str, str]:
+        """The (system, user) prompt for one panelist: own position, the others' positions, and the reason ids it may cite."""
         text = scaffold()
         own = latest[label]
         parts = [
@@ -194,6 +204,10 @@ class Moderator:
     # -- running ---------------------------------------------------------
 
     def run(self) -> PanelOutcome:
+        """Run the panel and return the outcome.
+
+        Falls back when too few round-0 answers are valid; stops early on top-1 agreement, drops panelists that fail a round, and records every position change with its stated reason.
+        """
         round0 = self._run_round(0, list(self.panelists), None)
         rounds: list[tuple[PanelTurn, ...]] = [tuple(round0)]
         latest = {t.label: t.output for t in round0 if t.status == "valid"}

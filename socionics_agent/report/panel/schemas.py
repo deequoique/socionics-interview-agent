@@ -46,6 +46,7 @@ _ENGLISH_NOTE = {"description": "Write this in English."}
 
 
 def max_quote_chars() -> int:
+    """Maximum length of one quoted evidence span in the active language."""
     return locale.pick(MAX_QUOTE_CHARS_BY_LANGUAGE)
 
 
@@ -124,6 +125,7 @@ def _reasons_schema() -> dict[str, Any]:
 
 
 def round0_schema() -> dict[str, Any]:
+    """Structural JSON schema for a round-0 answer (top-3, reasons, notes)."""
     return {
         "type": "object",
         "properties": {"top3": _top3_schema(), "reasons": _reasons_schema(), "notes_zh": _text_field()},
@@ -133,6 +135,7 @@ def round0_schema() -> dict[str, Any]:
 
 
 def discussion_schema() -> dict[str, Any]:
+    """Structural JSON schema for a discussion answer (keep or change, top-3, rebuttals, reasons)."""
     nullable_string = {"type": ["string", "null"]}
     return {
         "type": "object",
@@ -234,6 +237,7 @@ def strip_cjk(output: Mapping[str, Any]) -> tuple[dict[str, Any], list[str]]:
 
 
 def validate_round0(output: Mapping[str, Any]) -> None:
+    """Check the bounds a JSON schema cannot express; raises ``ValueError`` with a message reused in the repair prompt."""
     _validate_top3(output["top3"])
     _validate_reasons(output["reasons"])
     _validate_language(output)

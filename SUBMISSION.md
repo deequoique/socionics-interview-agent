@@ -1,5 +1,7 @@
 # CA6123 code submission
 
+Start with [README.md](README.md) for what the system does, how it is built and why. This file is how to install, run and reproduce it.
+
 ## What the project is
 
 An agentic personality interviewer for Socionics. Instead of a fixed questionnaire, the app holds a natural conversation. Every message goes through guardrails and PII masking and an intent router (Perceive). A background typing analyst decides what to learn next and an interviewer turns that into one easy question (Reason). Agents act through tools on our own MCP theory server (Action). After the user reviews and confirms what was noted (human in the loop), a panel of three models from different vendors debates the type in up to two rounds, and a scribe writes a grounded explanation. The evaluations of routing, guardrails and the panel feed back into the design (Learn). The web app runs in English by default and has an EN/中文 toggle.
@@ -55,7 +57,7 @@ With these, every role uses SiliconFlow: the interviewer, analyst, router and gu
 7. Scribe over MCP: [socionics_agent/report/scribe/loop.py](socionics_agent/report/scribe/loop.py); the MCP server and its corpus: [socionics_agent/knowledge/mcp_server.py](socionics_agent/knowledge/mcp_server.py), [tools.py](socionics_agent/knowledge/tools.py).
 8. Report card: [socionics_agent/report/builder.py](socionics_agent/report/builder.py).
 
-The EN/中文 mechanism is in [socionics_agent/locale.py](socionics_agent/locale.py). Design notes are in [.trellis/spec/backend/](.trellis/spec/backend/).
+The EN/中文 mechanism is in [socionics_agent/locale.py](socionics_agent/locale.py). Design notes are in [.trellis/spec/backend/](.trellis/spec/backend/) and in the README's design section.
 
 ## Evaluation results
 

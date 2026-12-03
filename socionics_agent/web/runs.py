@@ -84,6 +84,11 @@ def owned_run(
 
 
 class TurnCreate(BaseModel):
+    """Request body for posting one user turn.
+
+    ``client_turn_id`` is an optional idempotency key (id-safe characters only) so a retried request is not applied twice.
+    """
+
     text: str = Field(min_length=1, max_length=_TEXT_MAX_LENGTH)
     client_turn_id: str | None = Field(default=None, max_length=_CLIENT_TURN_ID_MAX_LENGTH)
     # "choice" is honoured only when the text equals one of the latest

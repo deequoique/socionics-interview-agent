@@ -696,7 +696,7 @@ def _print_shadow_reveal(final_report: dict[str, Any], run_id: str) -> None:
 
 
 def _interview(args: argparse.Namespace) -> int:
-    """Run the new fact-gated three-layer interview in a local terminal."""
+    """Run the free-conversation interview (interviewer plus background typing analyst) in a terminal."""
 
     _enable_line_editing()
     _enable_diagnostics_logging()
@@ -742,7 +742,7 @@ def _interview(args: argparse.Namespace) -> int:
             _print(result.to_dict(safe=True))
         return exit_code
 
-    print("架构：fact-gated three-layer interview（新事实闸门入口）", file=sys.stderr)
+    print("架构：free-conversation interview（访谈者 + 后台判型分析员）", file=sys.stderr)
     print(
         "兼容边界：interactive / graph-interactive 仍是旧 24Q 路径；本命令不迁移旧数据，也不自动确认候选。",
         file=sys.stderr,
@@ -1154,7 +1154,10 @@ def _print_single_turn_summary(
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Local Socionics tools: new fact-gated interview plus legacy 24Q compatibility paths"
+        description=(
+            "Socionics interview agent: the free-conversation interview and the web service, "
+            "plus historical 24Q and fact-gated tools kept for reference"
+        )
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
@@ -1162,10 +1165,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     interview = subparsers.add_parser(
         "interview",
-        help="run the new fact-gated three-layer interview (not the legacy 24Q path)",
+        help="run the free-conversation interview in the terminal (the graded path; not the legacy 24Q path)",
         description=(
-            "New fact-gated three-layer interview. Confirm one displayed event naturally; "
-            "explicit confirm/deny/correct commands remain available; old 24Q checkpoints are not migrated. "
+            "Free-conversation interview: the interviewer answers each message while a typing analyst "
+            "works in the background; before the report you review what was noted; old 24Q checkpoints "
+            "are not migrated. "
             "Every operational setting (adapter, model, style, checkpoint dir, reveal type, reasoning effort, "
             "posterior mode, tracing) lives in an environment variable -- see `socionics-agent config` and "
             "`.env.example`, not a flag here."

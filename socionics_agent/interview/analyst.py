@@ -43,6 +43,7 @@ _THEORY_WORD_RE = re.compile(r"(?<![A-Za-z])(?:Ti|Te|Fi|Fe|Ni|Ne|Si|Se)(?![A-Za-
 
 
 def system_prompt() -> str:
+    """The analyst system prompt in the active interface language, with the tool budget and submit-tool name filled in."""
     template = pick({"zh": analyst_prompts.ZH, "en": analyst_prompts.EN})
     return template.format(max_tool_calls=MAX_TOOL_CALLS, submit_tool=SUBMIT_TOOL_NAME)
 
@@ -182,6 +183,7 @@ def build_analyst_request(
 
 
 def request_user_texts(request: Mapping[str, Any]) -> tuple[str, ...]:
+    """The user's own free-text messages from an analyst request."""
     # A clicked option is the interviewer's wording, not the user's: never a verbatim source.
     return tuple(
         item["text"] for item in request["dialogue"]
@@ -198,6 +200,7 @@ class DeterministicAnalyst:
     model_version = "deterministic-analyst.v1"
 
     def analyze(self, request: Mapping[str, Any]) -> dict[str, Any]:
+        """Offline analysis for tests and demos: no leaning, a fixed next-intent, and ``enough_to_type`` after four user turns."""
         users = request_user_texts(request)
         last = users[-1] if users else ""
         anchor = last if 0 < len(last) <= texts.limit("analyst_fixture_anchor") else None
@@ -279,6 +282,7 @@ class _Run:
         self.tool_names: list[str] = []
 
     def remaining(self) -> float:
+        """Seconds left before the analyst deadline, floored above zero so it is always a valid timeout."""
         return max(0.001, self.deadline - time.monotonic())
 
 
@@ -299,6 +303,10 @@ class ProviderAnalyst:
         self._siliconflow = config.base_url() == config.SILICONFLOW_BASE_URL
 
     def analyze(self, request: Mapping[str, Any]) -> dict[str, Any]:
+        """Run the model-backed analysis within ``ANALYST_TIMEOUT_SECONDS``.
+
+        Uses the MCP knowledge tools when available, otherwise a plain tool loop. A timeout is raised as ``AnalysisInvalid`` so the caller treats it like any failed analysis and keeps the previous one.
+        """
         from ..report.scribe.loop import _run_with_deadline, mcp_available
 
         run = _Run()

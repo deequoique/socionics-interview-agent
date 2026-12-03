@@ -69,6 +69,11 @@ def _interviewer_summary(out: Mapping[str, Any]) -> dict[str, Any]:
 
 
 class FreeInterviewCoordinator(InterviewCoordinator):
+    """Free-conversation coordinator: an interviewer replies every turn while an analyst runs in the background.
+
+    The analyst's output is picked up one turn late (see ``AnalystRunner``) so the reply is never delayed by analysis.
+    """
+
     def __init__(
         self,
         *,
@@ -101,6 +106,7 @@ class FreeInterviewCoordinator(InterviewCoordinator):
         self._answer_options: tuple[str, ...] = ()
 
     def close(self) -> None:
+        """Stop the background analyst worker, then release the base coordinator's resources."""
         self._analyst_runner.close()
         super().close()
 
@@ -110,6 +116,7 @@ class FreeInterviewCoordinator(InterviewCoordinator):
         return identity
 
     def safe_summary(self) -> dict[str, Any]:
+        """Base-class summary plus whether an analysis is still running (no user content)."""
         summary = super().safe_summary()
         summary["analyst_in_flight"] = self._analyst_runner.in_flight
         return summary
@@ -118,6 +125,10 @@ class FreeInterviewCoordinator(InterviewCoordinator):
 
     @_timed_turn
     def start(self, *, persist_opening: bool = False) -> InterviewResult:
+        """Open the conversation, or replay the last assistant message when resuming a saved session.
+
+        ``persist_opening`` stores the greeting as a real transcript turn (used by the web run registry); by default it is only returned, as in the CLI.
+        """
         self._drain_analyst()
         last = next((turn for turn in reversed(self.state.turns) if turn.speaker == "assistant"), None)
         if last is not None:
@@ -139,6 +150,10 @@ class FreeInterviewCoordinator(InterviewCoordinator):
 
     @_timed_turn
     def handle_user_input(self, value: Any, answer_kind: str | None = None) -> InterviewResult:
+        """Handle one user message: commands, guardrails, then the interviewer reply.
+
+        A message counts as a clicked choice only if it matches an option the last assistant message offered. The guardrail-redacted text is the only text stored or sent onward.
+        """
         self._drain_analyst()
         if not isinstance(value, str) or not value.strip():
             return self._error_result("input_required")
@@ -173,6 +188,7 @@ class FreeInterviewCoordinator(InterviewCoordinator):
         return self._converse(text, route)
 
     def resume_support(self) -> InterviewResult:
+        """Leave the support pause and continue the interview with a short neutral message."""
         if self.state.status != "paused_for_support":
             return self._error_result("support_pause_not_active")
         response = NaturalResponse(kind="conversation", text=ftexts.text(ftexts.RESUME_TEXT), style=self.context.style)

@@ -19,6 +19,8 @@ _FLAGS = {"i": re.IGNORECASE, "m": re.MULTILINE}
 
 @dataclass(frozen=True)
 class Rule:
+    """One compiled guardrail pattern and the reply it triggers."""
+
     rule_id: str
     category: str  # injection | off_scope | crisis
     reply_key: str  # key into ``Rules.replies`` (``category`` or ``category.subtype``)
@@ -27,6 +29,8 @@ class Rule:
 
 @dataclass(frozen=True)
 class Rules:
+    """A loaded rule set: patterns plus the user-facing replies and helpline text in both languages."""
+
     version: str
     rules: tuple[Rule, ...]
     replies: dict[str, str]
@@ -38,14 +42,17 @@ class Rules:
     helpline_text_en: str = ""
 
     def reply_text(self, key: str, lang: str) -> str:
+        """The reply for ``key``: English for ``lang == "en"``, otherwise Chinese."""
         table = self.replies_en if lang == "en" else self.replies
         return table[key]
 
     def helpline(self, lang: str) -> str:
+        """The helpline wording for the given language."""
         return self.helpline_text_en if lang == "en" else self.helpline_text
 
 
 def parse_rules(payload: dict) -> Rules:
+    """Validate a rules payload and compile it into ``Rules``; raises ``ValueError`` on any malformed field."""
     if not isinstance(payload, dict) or not isinstance(payload.get("version"), str):
         raise ValueError("guardrail rules: version required")
     replies = payload.get("replies")
@@ -88,5 +95,6 @@ def parse_rules(payload: dict) -> Rules:
 
 @lru_cache(maxsize=2)
 def load_rules(legacy: bool = False) -> Rules:
+    """Load the current rules file, or the frozen legacy one when ``legacy`` is true."""
     path = LEGACY_RULES_PATH if legacy else RULES_PATH
     return parse_rules(json.loads(path.read_text(encoding="utf-8")))

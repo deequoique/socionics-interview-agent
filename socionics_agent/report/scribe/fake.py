@@ -45,6 +45,7 @@ def tool_call_response(*calls: tuple[str, Mapping[str, Any]], content: str | Non
 
 
 def text_response(text: str) -> Any:
+    """A plain-text completion in the shape the loop expects, for scripting model replies in tests."""
     return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=text, tool_calls=None))], usage=None)
 
 
@@ -71,6 +72,7 @@ class ScriptedCompletions:
         self.requests: list[dict[str, Any]] = []
 
     def create(self, **request: Any) -> Any:
+        """Replay a fixed run: fetch the verdict type's profile, search once, then submit a basis citing the returned passage ids."""
         self.requests.append({"tools": request["tools"], "messages": list(request["messages"])})
         step = len(self.requests)
         verdict_type = self._input["verdict"]["type"]
@@ -100,5 +102,6 @@ class FakeScribe:
         self.completions: Any = None
 
     def run(self, scribe_input: Mapping[str, Any]) -> ScribeResult:
+        """Run the real scribe loop with a scripted model built from this input."""
         self.completions = self._factory(scribe_input)
         return ScribeLoop(self.completions, self.vendor, self.model).run(scribe_input)

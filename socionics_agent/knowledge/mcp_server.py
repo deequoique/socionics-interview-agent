@@ -29,6 +29,7 @@ def _unwrap(result: dict[str, Any]) -> dict[str, Any]:
 
 
 def build_server() -> MCPServer:
+    """Create the stdio MCP server exposing the theory tools; each tool is a thin wrapper over ``tools``."""
     server = MCPServer("socionics-theory")
 
     @server.tool()
@@ -60,6 +61,7 @@ def build_server() -> MCPServer:
 
 
 def main() -> None:
+    """Entry point: build the corpus eagerly, then serve the theory tools over stdio."""
     get_corpus()  # build eagerly so corpus errors surface at start-up
     build_server().run("stdio")
 

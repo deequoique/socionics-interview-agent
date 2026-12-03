@@ -511,7 +511,8 @@ class FactInterviewIntegrationTests(unittest.TestCase):
             text=True,
         )
         self.assertEqual(new_help.returncode, 0, new_help.stderr)
-        self.assertIn("fact-gated", new_help.stdout)
+        # The `interview` command runs the free-conversation coordinator (the graded path).
+        self.assertIn("free-conversation interview", " ".join(new_help.stdout.split()).lower())
         self.assertIn("old 24Q checkpoints are not migrated", " ".join(new_help.stdout.split()))
 
         old_help = subprocess.run(

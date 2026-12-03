@@ -72,10 +72,12 @@ POSITION_NAMES_BY_LANGUAGE = {"zh": POSITION_NAMES_ZH, "en": POSITION_NAMES_EN}
 
 
 def position_names() -> tuple[str, ...]:
+    """The eight Model A position names in the active language."""
     return locale.pick(POSITION_NAMES_BY_LANGUAGE)
 
 
 def element_doc_heading() -> str:
+    """The heading under which element documents are listed, in the active language."""
     return locale.pick(ELEMENT_DOC_HEADING_BY_LANGUAGE)
 
 
@@ -104,12 +106,15 @@ def probe_item_markers(item: Any) -> list[str]:
 
 @dataclass(frozen=True, slots=True)
 class Passage:
+    """One retrievable piece of theory text with a stable id, so that citations can be verified later."""
+
     id: str
     source: str
     title: str
     text: str
 
     def to_dict(self) -> dict[str, str]:
+        """The passage as returned by the theory tools (the ``source`` path is not exposed)."""
         return {"id": self.id, "title": self.title, "text": self.text}
 
 
@@ -308,6 +313,7 @@ def _probe_passages() -> list[Passage]:
 
 
 def build_corpus() -> tuple[Passage, ...]:
+    """Build the full corpus for the active language from the project docs, rules tables, type profiles and probe texts."""
     passages: list[Passage] = []
     for relative, slug, levels in locale.pick(DOC_SOURCES_BY_LANGUAGE):
         passages += _doc_passages(relative, slug, levels)
@@ -331,6 +337,7 @@ def get_corpus() -> tuple[Passage, ...]:
 
 
 def corpus_digest(passages: tuple[Passage, ...] | None = None) -> str:
+    """SHA-256 over passage ids and texts, so a run can record exactly which corpus version it used."""
     digest = hashlib.sha256()
     for passage in passages if passages is not None else get_corpus():
         digest.update(passage.id.encode("utf-8") + b"\0" + passage.text.encode("utf-8") + b"\0")

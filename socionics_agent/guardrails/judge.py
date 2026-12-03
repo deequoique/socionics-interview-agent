@@ -44,6 +44,7 @@ SYSTEM_PROMPT = judge_prompts.ZH  # zh alias for tests; calls use ``system_promp
 
 
 def system_prompt() -> str:
+    """The judge system prompt in the active interface language."""
     return pick({"zh": judge_prompts.ZH, "en": judge_prompts.EN})
 
 
@@ -55,6 +56,7 @@ def rationale_max() -> int:
 
 
 def output_schema() -> dict[str, Any]:
+    """Strict JSON schema for the judge's single verdict (label, confidence, short rationale)."""
     # ``rationale_zh`` is a historical name; its language follows the request language.
     return {
         "type": "object",
@@ -82,6 +84,11 @@ _DECISIONS = {
 
 @dataclass(frozen=True)
 class JudgeVerdict:
+    """The judge's classification of one message, with its confidence and call status.
+
+    A verdict only matters when ``flagged``; errors and timeouts never override the normal route.
+    """
+
     label: str = "none"
     confidence: float = 0.0
     rationale_zh: str = ""
@@ -90,10 +97,12 @@ class JudgeVerdict:
 
     @property
     def flagged(self) -> bool:
+        """True when the call succeeded and the confidence reaches the per-label threshold."""
         return (self.status == "ok" and self.label in THRESHOLDS
                 and self.confidence >= THRESHOLDS[self.label])
 
     def to_decision(self, text: str, pii_counts: dict[str, int] | None = None) -> GuardrailDecision:
+        """Convert a flagged label to a ``GuardrailDecision`` (block or pause) carrying the already-redacted ``text``."""
         action, category, reply_key = _DECISIONS[self.label]
         return GuardrailDecision(text, action, category, (f"judge.{self.label}",), reply_key,
                                  dict(pii_counts or {}))
@@ -135,6 +144,11 @@ def parse_verdict(raw: str | None) -> tuple[str, float, str]:
 
 
 class GuardrailJudge:
+    """LLM safety classifier that runs alongside the message router and can override its route when flagged.
+
+    It makes one bounded call per message and never raises, so a judge outage cannot stop the interview.
+    """
+
     def __init__(self, completions: Any, *, slot: Any | None = None) -> None:
         from ..report.panel.client import PanelistClient
         from ..report.panel.slots import GEMINI_SLOT
@@ -144,6 +158,7 @@ class GuardrailJudge:
 
     @classmethod
     def from_env(cls) -> "GuardrailJudge | None":
+        """Build a judge from the configured judge slot, or return ``None`` when none is configured (rules-only mode)."""
         from ..report.panel.client import slot_completions
         from ..report.panel.slots import judge_slot
 

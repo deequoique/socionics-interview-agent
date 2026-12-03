@@ -42,6 +42,7 @@ def evidence_quote(quote: str, bodies: Sequence[str]) -> str | None:
 
 
 def filter_evidence_quotes(quotes: Sequence[str], document: SubjectDocument) -> tuple[str, ...]:
+    """Keep only quotes found verbatim in the respondent's own text, returned as they appear in the document; question lines are dropped."""
     bodies = evidence_bodies(document)
     kept: list[str] = []
     for quote in quotes:

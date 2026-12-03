@@ -32,6 +32,11 @@ def tokenize(text: str) -> list[str]:
 
 
 class BM25Index:
+    """In-memory BM25 index over a fixed set of passages.
+
+    Term statistics are computed once at construction. Scoring is deterministic (ties break by passage id), so retrieval results are reproducible across runs.
+    """
+
     def __init__(self, passages: Sequence[Passage]) -> None:
         self._passages = tuple(passages)
         self._tfs = [Counter(tokenize(f"{p.title}\n{p.text}")) for p in self._passages]
@@ -46,6 +51,7 @@ class BM25Index:
         }
 
     def search(self, query: str, k: int = 5) -> list[tuple[Passage, float]]:
+        """The top ``k`` passages for ``query`` with their scores; passages that share no term with the query are not returned."""
         terms = sorted(set(tokenize(query)))
         if not terms or k <= 0:
             return []

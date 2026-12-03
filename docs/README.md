@@ -1,12 +1,9 @@
-# Project Documentation
+# Documentation
 
-## Theory references
+Start with the top-level [README.md](../README.md); [SUBMISSION.md](../SUBMISSION.md) explains how to run and reproduce everything.
 
-- [`theory/quadra-language-reference.md`](theory/quadra-language-reference.md) — Human-readable Quadra language signals, mappings, evidence boundaries, and conflict handling.
-- [`theory/information-theory-reference.md`](theory/information-theory-reference.md) — Information elements, 1D–4D evidence boundaries, and adaptive low-information routing.
+- [`results/`](results/) — evaluation results as `.md` summaries with the `.json` data: intent routing (`route-fewshot.v1`), guardrail red-team sets (`guardrails-redteam.*`) and the review-panel ablation before and after the robustness fixes (`panel-ablation.v1`, `panel-ablation.v2`).
+- [`theory/en/`](theory/en/) — the Socionics theory references used by the knowledge base and the MCP server, in English: information elements and evidence boundaries, Quadra language signals, and how types are displayed. [`theory/`](theory/) has the Chinese originals.
+- [`legacy/`](legacy/) — notes on the earlier 24-question and fact-gated runtime. That code is kept for reference and is not part of the graded submission.
 
-Runtime ownership is split into `socionics_agent/information_theory.py` for
-theory interpretation and `socionics_agent/quadra.py` for Quadra verification;
-neither module imports the provider loop.
-
-Machine-readable, versioned runtime rules live under [`data/rules/`](../data/rules/README.md). Trellis task folders contain planning history and link back to these project-owned files; they are not the canonical storage location for frozen runtime knowledge.
+Machine-readable runtime data (guardrail rules, red-team sets, few-shot examples, theory rules, demo personas) lives under [`../data/`](../data/). Design specs for each part of the system are in [`../.trellis/spec/backend/`](../.trellis/spec/backend/).

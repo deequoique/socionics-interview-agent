@@ -210,6 +210,11 @@ _EXPRESSION_SCHEMA = {
 
 
 class ProviderConversationPolicy:
+    """Model-backed routing and drafting policy for the interview.
+
+    Every call sends the recent dialogue as untrusted data and requires a strict JSON schema in return.
+    """
+
     def __init__(self, client: Any, *, model: str, examples: Any = _DEFAULT_EXAMPLES) -> None:
         self.client = client
         self.model = model
@@ -276,6 +281,10 @@ class ProviderConversationPolicy:
         return json.loads(payload) if isinstance(payload, str) else payload
 
     def route(self, text, state) -> ConversationRoute:
+        """Classify one user message into a ``ConversationRoute`` (event, support, correction, finish, ...).
+
+        Similar labelled examples are added as few-shot context; ``last_example_ids`` records which ones, for evaluation.
+        """
         bank = pick({"zh": self._examples, "en": self._examples_en})
         selected = bank.select(text) if bank is not None else ()
         self.last_example_ids = ()

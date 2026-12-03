@@ -17,6 +17,11 @@ _ACTIONS = {"crisis": "pause", "injection": "block", "off_scope": "block"}
 
 @dataclass(frozen=True)
 class GuardrailDecision:
+    """Outcome of the input check: what to do with a message and the redacted text to use from then on.
+
+    ``action`` is one of pass, redact, block or pause; the original text is never kept on the decision.
+    """
+
     text: str  # redacted text; the only form that may be stored or forwarded
     action: str = "pass"  # pass | redact | block | pause
     category: str = "none"  # none | pii | injection | off_scope | crisis

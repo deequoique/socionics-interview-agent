@@ -19,6 +19,11 @@ from .trace import background_context
 
 
 class AnalystRunner:
+    """Runs the analyst on one background thread, at most one analysis in flight.
+
+    A request that arrives while one is running replaces any earlier waiting request (only the newest dialogue is worth analysing).
+    """
+
     def __init__(self, analyst: Any) -> None:
         self._analyst = analyst
         self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="analyst")
@@ -40,6 +45,7 @@ class AnalystRunner:
             return self._analyst.analyze(request)
 
     def submit(self, meta: Any, request: Mapping[str, Any]) -> None:
+        """Start an analysis, or queue it as the single pending request if one is already running."""
         with self._lock:
             if self._closed:
                 return
@@ -66,10 +72,12 @@ class AnalystRunner:
 
     @property
     def in_flight(self) -> bool:
+        """True while a started analysis has not yet been collected by ``poll``."""
         with self._lock:
             return self._future is not None and not self._polled
 
     def close(self) -> None:
+        """Reject further work, drop any queued request and shut the worker down without waiting."""
         with self._lock:
             self._closed = True
             self._wanted = None

@@ -29,11 +29,14 @@ JUDGE_MAX_TOKENS = 512
 
 
 def budget_kwargs(vendor: str, max_tokens: int) -> dict[str, int]:
+    """The token-limit keyword for a vendor: ``max_completion_tokens`` for GPT, ``max_tokens`` otherwise."""
     return {"max_completion_tokens": max_tokens} if vendor == "gpt" else {"max_tokens": max_tokens}
 
 
 @dataclass(frozen=True)
 class PanelSlot:
+    """One vendor seat on the panel: model, structured-output mode and lazily resolved credentials."""
+
     vendor: str
     model: str
     mode: str
@@ -46,6 +49,7 @@ class PanelSlot:
     extra_body: Mapping[str, object] | None = None
 
     def api_key(self) -> str | None:
+        """The API key resolved now, or ``None`` when the slot is not configured."""
         return self.key()
 
     def budget_kwargs(self, max_tokens: int) -> dict[str, int]:

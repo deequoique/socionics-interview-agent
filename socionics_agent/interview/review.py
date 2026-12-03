@@ -34,10 +34,12 @@ SYSTEM_PROMPT = review_prompts.ZH  # zh alias for tests; calls use ``system_prom
 
 
 def system_prompt() -> str:
+    """The reviewer system prompt in the active interface language."""
     return pick({"zh": review_prompts.ZH, "en": review_prompts.EN})
 
 
 def build_review_request(turns: Sequence[Any], removed_texts: Sequence[str]) -> dict[str, Any]:
+    """Assemble the data-only request that asks for the review list; items the user already removed are passed so they are not suggested again."""
     return {
         "operation": "review_items",
         "dialogue": [
@@ -68,6 +70,7 @@ class DeterministicReviewer:
     model_version = "deterministic-reviewer.v1"
 
     def generate(self, request: Mapping[str, Any]) -> list[str]:
+        """Offline review items: one "you mentioned ..." line from the first clause of each of the longest user turns."""
         removed = set(request.get("removed_items", ()))
         users = [item["text"] for item in request["dialogue"] if item["speaker"] == "user"]
         longest = sorted(range(len(users)), key=lambda i: -len(users[i]))[:MAX_ITEMS]
@@ -81,12 +84,15 @@ class DeterministicReviewer:
 
 
 class ProviderReviewer:
+    """Model-backed reviewer that proposes the items the user confirms before the report."""
+
     def __init__(self, client: Any, *, model: str) -> None:
         self.client = client
         self.model = model
         self.model_version = model
 
     def generate(self, request: Mapping[str, Any]) -> list[str]:
+        """Ask the model for review items under a strict JSON schema and validate them before returning."""
         raw = self.client.responses.create(
             model=self.model, store=False,
             reasoning={"effort": config.reasoning_effort("response")},

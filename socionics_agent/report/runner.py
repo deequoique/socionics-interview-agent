@@ -168,6 +168,7 @@ class ReportRunner:
         self._stage_lock = threading.Lock()
 
     def current_stage(self, run_id: str) -> str | None:
+        """The coarse stage (document, panel, scribe, done) a run is in, or ``None`` if unknown; in-memory only, used by the loading page."""
         with self._stage_lock:
             return self._stages.get(run_id)
 
@@ -219,6 +220,7 @@ class ReportRunner:
             self._executor.submit(self._generate, row["run_id"])
 
     def close(self) -> None:
+        """Wait for the running generation to finish, drop queued ones and stop the worker."""
         self._executor.shutdown(wait=True, cancel_futures=True)
 
     # -- generation -------------------------------------------------------

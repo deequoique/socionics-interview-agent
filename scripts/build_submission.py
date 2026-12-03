@@ -35,6 +35,11 @@ EXCLUDED_PREFIXES = (
     # Internal planning in Chinese (task PRDs, research notes, course plan, video script) is
     # not code and the course asks for English; only the English design specs ship.
     ".trellis/", "docs/course-plan.zh.md", "docs/project-overview.zh.md", "docs/video-script.zh.md",
+    # Not for graders: AI-assistant instructions, an internal review of a teammate's draft, video assets,
+    # and old architecture docs of the fact-gated runtime that do not describe the graded system.
+    # docs/legacy/ ships: it documents the historical code that is still in the zip, and README links to it.
+    "AGENTS.md", "docs/video-deck-review.zh.md", "docs/video-assets/",
+    "docs/architecture/", "docs/diagrams/", "docs/fact-interview-evaluation.md",
 )
 # Kept despite the ".trellis/" prefix: the English code specs that SUBMISSION.md links to.
 KEPT_PREFIXES = (".trellis/spec/",)

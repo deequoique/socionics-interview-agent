@@ -72,6 +72,7 @@ def valid_cn_id(candidate: str) -> bool:
 
 
 def luhn_valid(digits: str) -> bool:
+    """Luhn checksum for 13-19 digit numbers; keeps ordinary long numbers from being redacted as bank cards."""
     if not digits.isdigit() or not 13 <= len(digits) <= 19:
         return False
     total = 0
@@ -87,6 +88,8 @@ def luhn_valid(digits: str) -> bool:
 
 @dataclass(frozen=True)
 class Redaction:
+    """Result of PII redaction: the text with placeholders and a count per PII kind (never the values)."""
+
     text: str
     counts: dict[str, int] = field(default_factory=dict)
 

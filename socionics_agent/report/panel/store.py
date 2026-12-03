@@ -63,6 +63,7 @@ def card_summary(
 
 
 def store(directory: Path, data: dict[str, Any]) -> None:
+    """Write the discussion to ``panel.json`` in the run's private directory, atomically."""
     _write_atomic(
         directory / "panel.json",
         json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8"),
@@ -70,6 +71,7 @@ def store(directory: Path, data: dict[str, Any]) -> None:
 
 
 def load(directory: Path) -> dict[str, Any] | None:
+    """Read ``panel.json``, or ``None`` if absent; raises ``ValueError`` for an unknown schema version."""
     path = directory / "panel.json"
     if not path.exists():
         return None

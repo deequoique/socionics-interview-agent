@@ -39,6 +39,7 @@ class FakePanelist:
         semantic_validator: SemanticValidator | None = None,
         normalizer: Any = None,
     ) -> PanelistResult:
+        """Return the next scripted answer after the same schema and semantic checks as the live client; scripted abstains and exhaustion raise ``PanelistAbstained``."""
         self.prompts.append((system, user))
         index = len(self.prompts) - 1
         if index >= len(self._script):

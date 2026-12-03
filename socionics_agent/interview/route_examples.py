@@ -36,6 +36,8 @@ _CONTEXT_KEYS = frozenset({"recent_facts", "in_final_review", "requested_field",
 
 @dataclass(frozen=True, slots=True)
 class RouteExample:
+    """One labelled routing example: a user message, its context and the expected route."""
+
     id: str
     kind: str
     user_text: str
@@ -43,6 +45,7 @@ class RouteExample:
     route: dict[str, Any]
 
     def to_request(self) -> dict[str, Any]:
+        """The example in the form sent to the model as few-shot context."""
         return {"id": self.id, "user_text": self.user_text, "context": self.context, "route": self.route}
 
 
@@ -74,6 +77,7 @@ def _validate(record: dict[str, Any]) -> RouteExample:
 
 
 def load_records(path: Path) -> tuple[RouteExample, ...]:
+    """Read a JSONL file of examples, validating each row and rejecting duplicate ids."""
     records = []
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         if line.strip():
@@ -84,6 +88,11 @@ def load_records(path: Path) -> tuple[RouteExample, ...]:
 
 
 class RouteExampleBank:
+    """A searchable bank of routing examples that picks the ones most similar to a new message.
+
+    Banks are cached per file so the JSONL is parsed once per process.
+    """
+
     _cache: dict[Path, "RouteExampleBank"] = {}
 
     def __init__(self, examples: tuple[RouteExample, ...]) -> None:
@@ -92,6 +101,7 @@ class RouteExampleBank:
 
     @classmethod
     def load(cls, path: Path = DEFAULT_EXAMPLES_PATH) -> "RouteExampleBank":
+        """The cached bank for a JSONL file (the default Chinese examples unless a path is given)."""
         key = Path(path).resolve()
         if key not in cls._cache:
             cls._cache[key] = cls(load_records(key))
@@ -137,4 +147,5 @@ class RouteExampleBank:
 
 
 def to_request_examples(selected: tuple[RouteExample, ...]) -> list[dict[str, Any]]:
+    """Convert selected examples to the request payload form."""
     return [example.to_request() for example in selected]

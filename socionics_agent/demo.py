@@ -48,6 +48,8 @@ def require_key() -> None:
 
 @dataclass
 class Reply:
+    """One exchange in a demo run: what the persona said, the AI's answer and any options it offered."""
+
     user: str
     assistant: str
     options: list[str]
@@ -106,9 +108,11 @@ class DemoSession:
         raise TimeoutError("demo run did not settle")
 
     def turns(self) -> list[dict[str, Any]]:
+        """The run's transcript turns as the web API returns them."""
         return self._get("/transcript")["turns"]
 
     def opening(self) -> dict[str, Any]:
+        """Wait (up to 120 s) for the AI's opening message and return it."""
         self._wait(lambda: bool(self.turns()), 120)
         return self.turns()[0]
 
@@ -134,6 +138,7 @@ class DemoSession:
         return Reply(text, last["text"], list(last.get("options") or []))
 
     def play_interview(self) -> list[Reply]:
+        """Play every scripted interview step of the persona in order and return the replies."""
         return [self.say(step["say"], step["answer_kind"]) for step in self.persona["interview"]]
 
     def finish(self) -> dict[str, Any]:
@@ -162,6 +167,10 @@ class DemoSession:
         return Reply(text, last["text"], [])
 
     def confirm_and_get_report(self, timeout: float = 900) -> dict[str, Any]:
+        """Confirm the review, then poll until the report is ready and return it.
+
+        Raises ``RuntimeError`` if generation failed (HTTP 409) and ``TimeoutError`` after ``timeout`` seconds.
+        """
         self._post(":review_confirm")
 
         def ready() -> bool:
@@ -175,9 +184,11 @@ class DemoSession:
         return self.client.get(f"/api/runs/{self.run_id}/report", headers=self._headers).json()
 
     def trace(self) -> dict[str, Any]:
+        """The run's content-free trace, as served to the web UI."""
         return self._get("/trace")
 
     def close(self) -> None:
+        """Shut down the app's run registry and report runner so no background threads outlive the demo."""
         self.app.state.run_registry.close_all()
         self.app.state.report_runner.close()
 

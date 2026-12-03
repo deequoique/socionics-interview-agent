@@ -60,6 +60,15 @@ class ExclusionTests(unittest.TestCase):
                      ".trellis/spec/backend/locale.md", "docs/a.md", "docs/theory/quadra-language-reference.md"]:
             self.assertFalse(build_submission.is_excluded(path), path)
 
+    def test_internal_and_historical_docs_are_excluded_but_graded_docs_stay(self):
+        for path in ["AGENTS.md", "docs/video-deck-review.zh.md", "docs/video-assets/deck.pptx",
+                     "docs/architecture/flow.md", "docs/diagrams/flow.svg",
+                     "docs/fact-interview-evaluation.md"]:
+            self.assertTrue(build_submission.is_excluded(path), path)
+        for path in ["README.md", "SUBMISSION.md", "docs/README.md", "docs/results/summary.md",
+                     "docs/legacy/pilot-runtime-readme.md"]:
+            self.assertFalse(build_submission.is_excluded(path), path)
+
 
 class BuildTests(_RepoCase):
     def test_clean_build_has_no_excluded_prefix_and_ignores_untracked_data(self):
